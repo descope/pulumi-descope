@@ -14,6 +14,7 @@ goBuildParallelism: 2
 testMasterAndReleaseWorkflows: false
 publish:
     cdn: false
+    nugetUser: ${{ secrets.NUGET_USER }}
 generate-nightly-test-workflow: true
 registryDocs: true
 publishRegistry: false
