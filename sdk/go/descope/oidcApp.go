@@ -18,6 +18,8 @@ type OidcApp struct {
 
 	// A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
 	ApprovedRedirectUrls pulumi.StringArrayOutput `pulumi:"approvedRedirectUrls"`
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds pulumi.StringArrayOutput `pulumi:"assignedRoleIds"`
 	// Disables the `authorizationCode` grant type for this application.
 	AuthorizationCodeDisabled pulumi.BoolOutput `pulumi:"authorizationCodeDisabled"`
 	// The URL that Descope notifies with a logout token when the user's session ends, as per the [OIDC Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) specification. Leave empty to disable back-channel logout notifications for this application.
@@ -112,6 +114,8 @@ func GetOidcApp(ctx *pulumi.Context,
 type oidcAppState struct {
 	// A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
 	ApprovedRedirectUrls []string `pulumi:"approvedRedirectUrls"`
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds []string `pulumi:"assignedRoleIds"`
 	// Disables the `authorizationCode` grant type for this application.
 	AuthorizationCodeDisabled *bool `pulumi:"authorizationCodeDisabled"`
 	// The URL that Descope notifies with a logout token when the user's session ends, as per the [OIDC Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) specification. Leave empty to disable back-channel logout notifications for this application.
@@ -167,6 +171,8 @@ type oidcAppState struct {
 type OidcAppState struct {
 	// A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
 	ApprovedRedirectUrls pulumi.StringArrayInput
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds pulumi.StringArrayInput
 	// Disables the `authorizationCode` grant type for this application.
 	AuthorizationCodeDisabled pulumi.BoolPtrInput
 	// The URL that Descope notifies with a logout token when the user's session ends, as per the [OIDC Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) specification. Leave empty to disable back-channel logout notifications for this application.
@@ -226,6 +232,8 @@ func (OidcAppState) ElementType() reflect.Type {
 type oidcAppArgs struct {
 	// A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
 	ApprovedRedirectUrls []string `pulumi:"approvedRedirectUrls"`
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds []string `pulumi:"assignedRoleIds"`
 	// Disables the `authorizationCode` grant type for this application.
 	AuthorizationCodeDisabled *bool `pulumi:"authorizationCodeDisabled"`
 	// The URL that Descope notifies with a logout token when the user's session ends, as per the [OIDC Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) specification. Leave empty to disable back-channel logout notifications for this application.
@@ -282,6 +290,8 @@ type oidcAppArgs struct {
 type OidcAppArgs struct {
 	// A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
 	ApprovedRedirectUrls pulumi.StringArrayInput
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds pulumi.StringArrayInput
 	// Disables the `authorizationCode` grant type for this application.
 	AuthorizationCodeDisabled pulumi.BoolPtrInput
 	// The URL that Descope notifies with a logout token when the user's session ends, as per the [OIDC Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) specification. Leave empty to disable back-channel logout notifications for this application.
@@ -424,6 +434,11 @@ func (o OidcAppOutput) ToOidcAppOutputWithContext(ctx context.Context) OidcAppOu
 // A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
 func (o OidcAppOutput) ApprovedRedirectUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OidcApp) pulumi.StringArrayOutput { return v.ApprovedRedirectUrls }).(pulumi.StringArrayOutput)
+}
+
+// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+func (o OidcAppOutput) AssignedRoleIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *OidcApp) pulumi.StringArrayOutput { return v.AssignedRoleIds }).(pulumi.StringArrayOutput)
 }
 
 // Disables the `authorizationCode` grant type for this application.

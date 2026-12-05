@@ -46,6 +46,8 @@ type SessionSettings struct {
 	SessionTokenResponseMethod pulumi.StringOutput `pulumi:"sessionTokenResponseMethod"`
 	// How long step up tokens remain valid before they expire.
 	StepUpTokenExpiration pulumi.StringOutput `pulumi:"stepUpTokenExpiration"`
+	// Whether a trusted device token's expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+	TrustedDeviceExtendOnTrustedLogin pulumi.BoolOutput `pulumi:"trustedDeviceExtendOnTrustedLogin"`
 	// How long trusted device tokens remain valid before they expire.
 	TrustedDeviceTokenExpiration pulumi.StringOutput `pulumi:"trustedDeviceTokenExpiration"`
 	// The ID of the JWT template used for user session tokens (e.g. `descope_jwt_template.example.id`).
@@ -115,6 +117,8 @@ type sessionSettingsState struct {
 	SessionTokenResponseMethod *string `pulumi:"sessionTokenResponseMethod"`
 	// How long step up tokens remain valid before they expire.
 	StepUpTokenExpiration *string `pulumi:"stepUpTokenExpiration"`
+	// Whether a trusted device token's expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+	TrustedDeviceExtendOnTrustedLogin *bool `pulumi:"trustedDeviceExtendOnTrustedLogin"`
 	// How long trusted device tokens remain valid before they expire.
 	TrustedDeviceTokenExpiration *string `pulumi:"trustedDeviceTokenExpiration"`
 	// The ID of the JWT template used for user session tokens (e.g. `descope_jwt_template.example.id`).
@@ -152,6 +156,8 @@ type SessionSettingsState struct {
 	SessionTokenResponseMethod pulumi.StringPtrInput
 	// How long step up tokens remain valid before they expire.
 	StepUpTokenExpiration pulumi.StringPtrInput
+	// Whether a trusted device token's expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+	TrustedDeviceExtendOnTrustedLogin pulumi.BoolPtrInput
 	// How long trusted device tokens remain valid before they expire.
 	TrustedDeviceTokenExpiration pulumi.StringPtrInput
 	// The ID of the JWT template used for user session tokens (e.g. `descope_jwt_template.example.id`).
@@ -193,6 +199,8 @@ type sessionSettingsArgs struct {
 	SessionTokenResponseMethod *string `pulumi:"sessionTokenResponseMethod"`
 	// How long step up tokens remain valid before they expire.
 	StepUpTokenExpiration *string `pulumi:"stepUpTokenExpiration"`
+	// Whether a trusted device token's expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+	TrustedDeviceExtendOnTrustedLogin *bool `pulumi:"trustedDeviceExtendOnTrustedLogin"`
 	// How long trusted device tokens remain valid before they expire.
 	TrustedDeviceTokenExpiration *string `pulumi:"trustedDeviceTokenExpiration"`
 	// The ID of the JWT template used for user session tokens (e.g. `descope_jwt_template.example.id`).
@@ -231,6 +239,8 @@ type SessionSettingsArgs struct {
 	SessionTokenResponseMethod pulumi.StringPtrInput
 	// How long step up tokens remain valid before they expire.
 	StepUpTokenExpiration pulumi.StringPtrInput
+	// Whether a trusted device token's expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+	TrustedDeviceExtendOnTrustedLogin pulumi.BoolPtrInput
 	// How long trusted device tokens remain valid before they expire.
 	TrustedDeviceTokenExpiration pulumi.StringPtrInput
 	// The ID of the JWT template used for user session tokens (e.g. `descope_jwt_template.example.id`).
@@ -397,6 +407,11 @@ func (o SessionSettingsOutput) SessionTokenResponseMethod() pulumi.StringOutput 
 // How long step up tokens remain valid before they expire.
 func (o SessionSettingsOutput) StepUpTokenExpiration() pulumi.StringOutput {
 	return o.ApplyT(func(v *SessionSettings) pulumi.StringOutput { return v.StepUpTokenExpiration }).(pulumi.StringOutput)
+}
+
+// Whether a trusted device token's expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+func (o SessionSettingsOutput) TrustedDeviceExtendOnTrustedLogin() pulumi.BoolOutput {
+	return o.ApplyT(func(v *SessionSettings) pulumi.BoolOutput { return v.TrustedDeviceExtendOnTrustedLogin }).(pulumi.BoolOutput)
 }
 
 // How long trusted device tokens remain valid before they expire.

@@ -697,7 +697,7 @@ class AuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs:
 class AuthAccessRuleConditionArgsDict(TypedDict):
     key: pulumi.Input[_builtins.str]
     """
-    The attribute the condition checks. One of `request.ip`, `request.country`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
+    The attribute the condition checks. One of `request.ip`, `request.country`, `request.asn`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
     """
     operator: pulumi.Input[_builtins.str]
     """
@@ -705,7 +705,7 @@ class AuthAccessRuleConditionArgsDict(TypedDict):
     """
     values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    The values to compare with. The `equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.<name>}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form and IP addresses in their shortest form.
+    The values to compare with. The `equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.<name>}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form, IP addresses in their shortest form and autonomous system numbers as positive numbers without leading zeros, e.g., `13335`.
     """
 
 @pulumi.input_type
@@ -715,9 +715,9 @@ class AuthAccessRuleConditionArgs:
                  operator: pulumi.Input[_builtins.str],
                  values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         """
-        :param pulumi.Input[_builtins.str] key: The attribute the condition checks. One of `request.ip`, `request.country`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
+        :param pulumi.Input[_builtins.str] key: The attribute the condition checks. One of `request.ip`, `request.country`, `request.asn`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
         :param pulumi.Input[_builtins.str] operator: How the attribute is compared with the values. One of `equal`, `notEqual`, `in`, `notIn`, `inCidr` or `notInCidr`. The CIDR operators are only supported with the `request.ip` key.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The values to compare with. The `equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.<name>}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form and IP addresses in their shortest form.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The values to compare with. The `equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.<name>}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form, IP addresses in their shortest form and autonomous system numbers as positive numbers without leading zeros, e.g., `13335`.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "operator", operator)
@@ -727,7 +727,7 @@ class AuthAccessRuleConditionArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[_builtins.str]:
         """
-        The attribute the condition checks. One of `request.ip`, `request.country`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
+        The attribute the condition checks. One of `request.ip`, `request.country`, `request.asn`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
         """
         return pulumi.get(self, "key")
 
@@ -751,7 +751,7 @@ class AuthAccessRuleConditionArgs:
     @pulumi.getter
     def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        The values to compare with. The `equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.<name>}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form and IP addresses in their shortest form.
+        The values to compare with. The `equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.<name>}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form, IP addresses in their shortest form and autonomous system numbers as positive numbers without leading zeros, e.g., `13335`.
         """
         return pulumi.get(self, "values")
 

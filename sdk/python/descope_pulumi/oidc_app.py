@@ -21,6 +21,7 @@ class OidcAppArgs:
     def __init__(__self__, *,
                  project_id: pulumi.Input[_builtins.str],
                  approved_redirect_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 assigned_role_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  authorization_code_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  backchannel_logout_url: pulumi.Input[Optional[_builtins.str]] = None,
                  claims: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -50,6 +51,7 @@ class OidcAppArgs:
 
         :param pulumi.Input[_builtins.str] project_id: The ID of the project that this application belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] approved_redirect_urls: A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] assigned_role_ids: The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
         :param pulumi.Input[_builtins.bool] authorization_code_disabled: Disables the `authorization_code` grant type for this application.
         :param pulumi.Input[_builtins.str] backchannel_logout_url: The URL that Descope notifies with a logout token when the user's session ends, as per the [OIDC Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) specification. Leave empty to disable back-channel logout notifications for this application.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] claims: A list of supported claims. e.g. `sub`, `email`, `exp`.
@@ -78,6 +80,8 @@ class OidcAppArgs:
         pulumi.set(__self__, "project_id", project_id)
         if approved_redirect_urls is not None:
             pulumi.set(__self__, "approved_redirect_urls", approved_redirect_urls)
+        if assigned_role_ids is not None:
+            pulumi.set(__self__, "assigned_role_ids", assigned_role_ids)
         if authorization_code_disabled is not None:
             pulumi.set(__self__, "authorization_code_disabled", authorization_code_disabled)
         if backchannel_logout_url is not None:
@@ -150,6 +154,18 @@ class OidcAppArgs:
     @approved_redirect_urls.setter
     def approved_redirect_urls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "approved_redirect_urls", value)
+
+    @_builtins.property
+    @pulumi.getter(name="assignedRoleIds")
+    def assigned_role_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+        """
+        return pulumi.get(self, "assigned_role_ids")
+
+    @assigned_role_ids.setter
+    def assigned_role_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "assigned_role_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="authorizationCodeDisabled")
@@ -444,6 +460,7 @@ class OidcAppArgs:
 class _OidcAppState:
     def __init__(__self__, *,
                  approved_redirect_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 assigned_role_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  authorization_code_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  backchannel_logout_url: pulumi.Input[Optional[_builtins.str]] = None,
                  claims: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -473,6 +490,7 @@ class _OidcAppState:
         Input properties used for looking up and filtering OidcApp resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] approved_redirect_urls: A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] assigned_role_ids: The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
         :param pulumi.Input[_builtins.bool] authorization_code_disabled: Disables the `authorization_code` grant type for this application.
         :param pulumi.Input[_builtins.str] backchannel_logout_url: The URL that Descope notifies with a logout token when the user's session ends, as per the [OIDC Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) specification. Leave empty to disable back-channel logout notifications for this application.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] claims: A list of supported claims. e.g. `sub`, `email`, `exp`.
@@ -501,6 +519,8 @@ class _OidcAppState:
         """
         if approved_redirect_urls is not None:
             pulumi.set(__self__, "approved_redirect_urls", approved_redirect_urls)
+        if assigned_role_ids is not None:
+            pulumi.set(__self__, "assigned_role_ids", assigned_role_ids)
         if authorization_code_disabled is not None:
             pulumi.set(__self__, "authorization_code_disabled", authorization_code_disabled)
         if backchannel_logout_url is not None:
@@ -563,6 +583,18 @@ class _OidcAppState:
     @approved_redirect_urls.setter
     def approved_redirect_urls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "approved_redirect_urls", value)
+
+    @_builtins.property
+    @pulumi.getter(name="assignedRoleIds")
+    def assigned_role_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+        """
+        return pulumi.get(self, "assigned_role_ids")
+
+    @assigned_role_ids.setter
+    def assigned_role_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "assigned_role_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="authorizationCodeDisabled")
@@ -872,6 +904,7 @@ class OidcApp(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  approved_redirect_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 assigned_role_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  authorization_code_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  backchannel_logout_url: pulumi.Input[Optional[_builtins.str]] = None,
                  claims: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -905,6 +938,7 @@ class OidcApp(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] approved_redirect_urls: A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] assigned_role_ids: The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
         :param pulumi.Input[_builtins.bool] authorization_code_disabled: Disables the `authorization_code` grant type for this application.
         :param pulumi.Input[_builtins.str] backchannel_logout_url: The URL that Descope notifies with a logout token when the user's session ends, as per the [OIDC Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) specification. Leave empty to disable back-channel logout notifications for this application.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] claims: A list of supported claims. e.g. `sub`, `email`, `exp`.
@@ -957,6 +991,7 @@ class OidcApp(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  approved_redirect_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 assigned_role_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  authorization_code_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  backchannel_logout_url: pulumi.Input[Optional[_builtins.str]] = None,
                  claims: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -992,6 +1027,7 @@ class OidcApp(pulumi.CustomResource):
             __props__ = OidcAppArgs.__new__(OidcAppArgs)
 
             __props__.__dict__["approved_redirect_urls"] = approved_redirect_urls
+            __props__.__dict__["assigned_role_ids"] = assigned_role_ids
             __props__.__dict__["authorization_code_disabled"] = authorization_code_disabled
             __props__.__dict__["backchannel_logout_url"] = backchannel_logout_url
             __props__.__dict__["claims"] = claims
@@ -1032,6 +1068,7 @@ class OidcApp(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             approved_redirect_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            assigned_role_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             authorization_code_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             backchannel_logout_url: pulumi.Input[Optional[_builtins.str]] = None,
             claims: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1065,6 +1102,7 @@ class OidcApp(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] approved_redirect_urls: A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] assigned_role_ids: The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
         :param pulumi.Input[_builtins.bool] authorization_code_disabled: Disables the `authorization_code` grant type for this application.
         :param pulumi.Input[_builtins.str] backchannel_logout_url: The URL that Descope notifies with a logout token when the user's session ends, as per the [OIDC Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) specification. Leave empty to disable back-channel logout notifications for this application.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] claims: A list of supported claims. e.g. `sub`, `email`, `exp`.
@@ -1096,6 +1134,7 @@ class OidcApp(pulumi.CustomResource):
         __props__ = _OidcAppState.__new__(_OidcAppState)
 
         __props__.__dict__["approved_redirect_urls"] = approved_redirect_urls
+        __props__.__dict__["assigned_role_ids"] = assigned_role_ids
         __props__.__dict__["authorization_code_disabled"] = authorization_code_disabled
         __props__.__dict__["backchannel_logout_url"] = backchannel_logout_url
         __props__.__dict__["claims"] = claims
@@ -1130,6 +1169,14 @@ class OidcApp(pulumi.CustomResource):
         A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
         """
         return pulumi.get(self, "approved_redirect_urls")
+
+    @_builtins.property
+    @pulumi.getter(name="assignedRoleIds")
+    def assigned_role_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+        """
+        return pulumi.get(self, "assigned_role_ids")
 
     @_builtins.property
     @pulumi.getter(name="authorizationCodeDisabled")

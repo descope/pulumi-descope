@@ -1241,11 +1241,11 @@ func (o AuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput) Tok
 }
 
 type AuthAccessRuleCondition struct {
-	// The attribute the condition checks. One of `request.ip`, `request.country`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
+	// The attribute the condition checks. One of `request.ip`, `request.country`, `request.asn`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
 	Key string `pulumi:"key"`
 	// How the attribute is compared with the values. One of `equal`, `notEqual`, `in`, `notIn`, `inCidr` or `notInCidr`. The CIDR operators are only supported with the `request.ip` key.
 	Operator string `pulumi:"operator"`
-	// The values to compare with. The `equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.<name>}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form and IP addresses in their shortest form.
+	// The values to compare with. The `equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.<name>}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form, IP addresses in their shortest form and autonomous system numbers as positive numbers without leading zeros, e.g., `13335`.
 	Values []string `pulumi:"values"`
 }
 
@@ -1261,11 +1261,11 @@ type AuthAccessRuleConditionInput interface {
 }
 
 type AuthAccessRuleConditionArgs struct {
-	// The attribute the condition checks. One of `request.ip`, `request.country`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
+	// The attribute the condition checks. One of `request.ip`, `request.country`, `request.asn`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
 	Key pulumi.StringInput `pulumi:"key"`
 	// How the attribute is compared with the values. One of `equal`, `notEqual`, `in`, `notIn`, `inCidr` or `notInCidr`. The CIDR operators are only supported with the `request.ip` key.
 	Operator pulumi.StringInput `pulumi:"operator"`
-	// The values to compare with. The `equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.<name>}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form and IP addresses in their shortest form.
+	// The values to compare with. The `equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.<name>}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form, IP addresses in their shortest form and autonomous system numbers as positive numbers without leading zeros, e.g., `13335`.
 	Values pulumi.StringArrayInput `pulumi:"values"`
 }
 
@@ -1320,7 +1320,7 @@ func (o AuthAccessRuleConditionOutput) ToAuthAccessRuleConditionOutputWithContex
 	return o
 }
 
-// The attribute the condition checks. One of `request.ip`, `request.country`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
+// The attribute the condition checks. One of `request.ip`, `request.country`, `request.asn`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
 func (o AuthAccessRuleConditionOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v AuthAccessRuleCondition) string { return v.Key }).(pulumi.StringOutput)
 }
@@ -1330,7 +1330,7 @@ func (o AuthAccessRuleConditionOutput) Operator() pulumi.StringOutput {
 	return o.ApplyT(func(v AuthAccessRuleCondition) string { return v.Operator }).(pulumi.StringOutput)
 }
 
-// The values to compare with. The `equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.<name>}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form and IP addresses in their shortest form.
+// The values to compare with. The `equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.<name>}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form, IP addresses in their shortest form and autonomous system numbers as positive numbers without leading zeros, e.g., `13335`.
 func (o AuthAccessRuleConditionOutput) Values() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v AuthAccessRuleCondition) []string { return v.Values }).(pulumi.StringArrayOutput)
 }

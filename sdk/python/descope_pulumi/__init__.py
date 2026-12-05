@@ -36,6 +36,7 @@ from .eight_by_eight_viber_connector import *
 from .eight_by_eight_whatsapp_connector import *
 from .elephant_connector import *
 from .email_template import *
+from .emailverification_settings import *
 from .embeddedlink_settings import *
 from .enchantedlink_settings import *
 from .engine import *
@@ -384,6 +385,14 @@ _utilities.register(
   "fqn": "descope_pulumi",
   "classes": {
    "descope:index/emailTemplate:EmailTemplate": "EmailTemplate"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/emailverificationSettings",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/emailverificationSettings:EmailverificationSettings": "EmailverificationSettings"
   }
  },
  {

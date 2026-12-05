@@ -96,6 +96,10 @@ export class SessionSettings extends pulumi.CustomResource {
      */
     declare public readonly stepUpTokenExpiration: pulumi.Output<string>;
     /**
+     * Whether a trusted device token's expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+     */
+    declare public readonly trustedDeviceExtendOnTrustedLogin: pulumi.Output<boolean>;
+    /**
      * How long trusted device tokens remain valid before they expire.
      */
     declare public readonly trustedDeviceTokenExpiration: pulumi.Output<string>;
@@ -132,6 +136,7 @@ export class SessionSettings extends pulumi.CustomResource {
             resourceInputs["sessionTokenExpiration"] = state?.sessionTokenExpiration;
             resourceInputs["sessionTokenResponseMethod"] = state?.sessionTokenResponseMethod;
             resourceInputs["stepUpTokenExpiration"] = state?.stepUpTokenExpiration;
+            resourceInputs["trustedDeviceExtendOnTrustedLogin"] = state?.trustedDeviceExtendOnTrustedLogin;
             resourceInputs["trustedDeviceTokenExpiration"] = state?.trustedDeviceTokenExpiration;
             resourceInputs["userJwtTemplate"] = state?.userJwtTemplate;
         } else {
@@ -154,6 +159,7 @@ export class SessionSettings extends pulumi.CustomResource {
             resourceInputs["sessionTokenExpiration"] = args?.sessionTokenExpiration;
             resourceInputs["sessionTokenResponseMethod"] = args?.sessionTokenResponseMethod;
             resourceInputs["stepUpTokenExpiration"] = args?.stepUpTokenExpiration;
+            resourceInputs["trustedDeviceExtendOnTrustedLogin"] = args?.trustedDeviceExtendOnTrustedLogin;
             resourceInputs["trustedDeviceTokenExpiration"] = args?.trustedDeviceTokenExpiration;
             resourceInputs["userJwtTemplate"] = args?.userJwtTemplate;
         }
@@ -226,6 +232,10 @@ export interface SessionSettingsState {
      * How long step up tokens remain valid before they expire.
      */
     stepUpTokenExpiration?: pulumi.Input<string | undefined>;
+    /**
+     * Whether a trusted device token's expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+     */
+    trustedDeviceExtendOnTrustedLogin?: pulumi.Input<boolean | undefined>;
     /**
      * How long trusted device tokens remain valid before they expire.
      */
@@ -300,6 +310,10 @@ export interface SessionSettingsArgs {
      * How long step up tokens remain valid before they expire.
      */
     stepUpTokenExpiration?: pulumi.Input<string | undefined>;
+    /**
+     * Whether a trusted device token's expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+     */
+    trustedDeviceExtendOnTrustedLogin?: pulumi.Input<boolean | undefined>;
     /**
      * How long trusted device tokens remain valid before they expire.
      */

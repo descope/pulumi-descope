@@ -38,6 +38,10 @@ export class WsfedApp extends pulumi.CustomResource {
     }
 
     /**
+     * The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     */
+    declare public readonly assignedRoleIds: pulumi.Output<string[]>;
+    /**
      * A list of attribute mappings from Descope user attributes to WS-Fed assertion attributes.
      */
     declare public readonly attributeMappings: pulumi.Output<outputs.WsfedAppAttributeMapping[]>;
@@ -115,6 +119,7 @@ export class WsfedApp extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as WsfedAppState | undefined;
+            resourceInputs["assignedRoleIds"] = state?.assignedRoleIds;
             resourceInputs["attributeMappings"] = state?.attributeMappings;
             resourceInputs["deletionProtection"] = state?.deletionProtection;
             resourceInputs["description"] = state?.description;
@@ -136,6 +141,7 @@ export class WsfedApp extends pulumi.CustomResource {
             if (args?.projectId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'projectId'");
             }
+            resourceInputs["assignedRoleIds"] = args?.assignedRoleIds;
             resourceInputs["attributeMappings"] = args?.attributeMappings;
             resourceInputs["deletionProtection"] = args?.deletionProtection;
             resourceInputs["description"] = args?.description;
@@ -162,6 +168,10 @@ export class WsfedApp extends pulumi.CustomResource {
  * Input properties used for looking up and filtering WsfedApp resources.
  */
 export interface WsfedAppState {
+    /**
+     * The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     */
+    assignedRoleIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * A list of attribute mappings from Descope user attributes to WS-Fed assertion attributes.
      */
@@ -232,6 +242,10 @@ export interface WsfedAppState {
  * The set of arguments for constructing a WsfedApp resource.
  */
 export interface WsfedAppArgs {
+    /**
+     * The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     */
+    assignedRoleIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * A list of attribute mappings from Descope user attributes to WS-Fed assertion attributes.
      */

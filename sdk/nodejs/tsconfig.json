@@ -51,6 +51,7 @@
         "eightByEightWhatsappConnector.ts",
         "elephantConnector.ts",
         "emailTemplate.ts",
+        "emailverificationSettings.ts",
         "embeddedlinkSettings.ts",
         "enchantedlinkSettings.ts",
         "engine.ts",

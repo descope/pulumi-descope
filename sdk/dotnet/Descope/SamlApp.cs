@@ -23,6 +23,12 @@ namespace Descope.Pulumi.Descope
         public Output<ImmutableArray<string>> AcsAllowedCallbackUrls { get; private set; } = null!;
 
         /// <summary>
+        /// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `Id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+        /// </summary>
+        [Output("assignedRoleIds")]
+        public Output<ImmutableArray<string>> AssignedRoleIds { get; private set; } = null!;
+
+        /// <summary>
         /// A list of attribute mappings from Descope user attributes to SAML assertion attributes.
         /// </summary>
         [Output("attributeMappings")]
@@ -231,6 +237,18 @@ namespace Descope.Pulumi.Descope
             set => _acsAllowedCallbackUrls = value;
         }
 
+        [Input("assignedRoleIds")]
+        private InputList<string>? _assignedRoleIds;
+
+        /// <summary>
+        /// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `Id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+        /// </summary>
+        public InputList<string> AssignedRoleIds
+        {
+            get => _assignedRoleIds ?? (_assignedRoleIds = new InputList<string>());
+            set => _assignedRoleIds = value;
+        }
+
         [Input("attributeMappings")]
         private InputList<Inputs.SamlAppAttributeMappingArgs>? _attributeMappings;
 
@@ -399,6 +417,18 @@ namespace Descope.Pulumi.Descope
         {
             get => _acsAllowedCallbackUrls ?? (_acsAllowedCallbackUrls = new InputList<string>());
             set => _acsAllowedCallbackUrls = value;
+        }
+
+        [Input("assignedRoleIds")]
+        private InputList<string>? _assignedRoleIds;
+
+        /// <summary>
+        /// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `Id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+        /// </summary>
+        public InputList<string> AssignedRoleIds
+        {
+            get => _assignedRoleIds ?? (_assignedRoleIds = new InputList<string>());
+            set => _assignedRoleIds = value;
         }
 
         [Input("attributeMappings")]
