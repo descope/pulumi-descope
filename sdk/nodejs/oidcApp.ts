@@ -40,6 +40,10 @@ export class OidcApp extends pulumi.CustomResource {
      */
     declare public readonly approvedRedirectUrls: pulumi.Output<string[]>;
     /**
+     * The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     */
+    declare public readonly assignedRoleIds: pulumi.Output<string[]>;
+    /**
      * Disables the `authorizationCode` grant type for this application.
      */
     declare public readonly authorizationCodeDisabled: pulumi.Output<boolean>;
@@ -154,6 +158,7 @@ export class OidcApp extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as OidcAppState | undefined;
             resourceInputs["approvedRedirectUrls"] = state?.approvedRedirectUrls;
+            resourceInputs["assignedRoleIds"] = state?.assignedRoleIds;
             resourceInputs["authorizationCodeDisabled"] = state?.authorizationCodeDisabled;
             resourceInputs["backchannelLogoutUrl"] = state?.backchannelLogoutUrl;
             resourceInputs["claims"] = state?.claims;
@@ -185,6 +190,7 @@ export class OidcApp extends pulumi.CustomResource {
                 throw new Error("Missing required property 'projectId'");
             }
             resourceInputs["approvedRedirectUrls"] = args?.approvedRedirectUrls;
+            resourceInputs["assignedRoleIds"] = args?.assignedRoleIds;
             resourceInputs["authorizationCodeDisabled"] = args?.authorizationCodeDisabled;
             resourceInputs["backchannelLogoutUrl"] = args?.backchannelLogoutUrl;
             resourceInputs["claims"] = args?.claims;
@@ -226,6 +232,10 @@ export interface OidcAppState {
      * A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
      */
     approvedRedirectUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     */
+    assignedRoleIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Disables the `authorizationCode` grant type for this application.
      */
@@ -336,6 +346,10 @@ export interface OidcAppArgs {
      * A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.
      */
     approvedRedirectUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     */
+    assignedRoleIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Disables the `authorizationCode` grant type for this application.
      */

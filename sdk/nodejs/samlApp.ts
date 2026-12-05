@@ -42,6 +42,10 @@ export class SamlApp extends pulumi.CustomResource {
      */
     declare public readonly acsAllowedCallbackUrls: pulumi.Output<string[]>;
     /**
+     * The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     */
+    declare public readonly assignedRoleIds: pulumi.Output<string[]>;
+    /**
      * A list of attribute mappings from Descope user attributes to SAML assertion attributes.
      */
     declare public readonly attributeMappings: pulumi.Output<outputs.SamlAppAttributeMapping[]>;
@@ -156,6 +160,7 @@ export class SamlApp extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as SamlAppState | undefined;
             resourceInputs["acsAllowedCallbackUrls"] = state?.acsAllowedCallbackUrls;
+            resourceInputs["assignedRoleIds"] = state?.assignedRoleIds;
             resourceInputs["attributeMappings"] = state?.attributeMappings;
             resourceInputs["defaultRelayState"] = state?.defaultRelayState;
             resourceInputs["defaultSignatureAlgorithm"] = state?.defaultSignatureAlgorithm;
@@ -187,6 +192,7 @@ export class SamlApp extends pulumi.CustomResource {
                 throw new Error("Missing required property 'projectId'");
             }
             resourceInputs["acsAllowedCallbackUrls"] = args?.acsAllowedCallbackUrls;
+            resourceInputs["assignedRoleIds"] = args?.assignedRoleIds;
             resourceInputs["attributeMappings"] = args?.attributeMappings;
             resourceInputs["defaultRelayState"] = args?.defaultRelayState;
             resourceInputs["defaultSignatureAlgorithm"] = args?.defaultSignatureAlgorithm;
@@ -226,6 +232,10 @@ export interface SamlAppState {
      * A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
      */
     acsAllowedCallbackUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     */
+    assignedRoleIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * A list of attribute mappings from Descope user attributes to SAML assertion attributes.
      */
@@ -336,6 +346,10 @@ export interface SamlAppArgs {
      * A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
      */
     acsAllowedCallbackUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     */
+    assignedRoleIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * A list of attribute mappings from Descope user attributes to SAML assertion attributes.
      */

@@ -10,10 +10,10 @@ github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSs
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.1 h1:5RVFMOWjMyRy8cARdy79nAmgYw3hK/4HUq48LQ6Wwqo=
 github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.1/go.mod h1:ZXNYxsqcloTdSy/rNShjYzMhyjf0LaoftYK0p+A3h40=
-github.com/descope/go-sdk v1.41.0 h1:CwmrzNVkpG25ei8PHKsU6vlvfGewtsZOfnbHyJrmUwo=
-github.com/descope/go-sdk v1.41.0/go.mod h1:SBYkqKAjhjCBiCSGunWTO2SQZg4nEqAQ7LZSXVkjdhc=
-github.com/descope/terraform-provider-descope v1.3.0 h1:6QLLw5Kzy1XDp2gJtF4U9MrEmAXUf9jIYuXknhxIHg0=
-github.com/descope/terraform-provider-descope v1.3.0/go.mod h1:nVYD0MKRZauKeKZ4p6c0WOiI8wvKqaxyx1TYiyaBys8=
+github.com/descope/go-sdk v1.41.1 h1:ymHD0xsEOPcFI4PA5plZSLHOAmRUzmWPzw42jDUjklI=
+github.com/descope/go-sdk v1.41.1/go.mod h1:SBYkqKAjhjCBiCSGunWTO2SQZg4nEqAQ7LZSXVkjdhc=
+github.com/descope/terraform-provider-descope v1.4.0 h1:9ijq8tA/yO2QkNJqcBi9mpv81iQdJDirSjFndK2kNDE=
+github.com/descope/terraform-provider-descope v1.4.0/go.mod h1:Hp2jelWVPCUhLELYYrXBZ5gWHJp/DghNFbfgSR2ldkw=
 github.com/fatih/color v1.13.0/go.mod h1:kLAiJbzzSOZDVNGyDpeOxJ47H46qBXwg5ILebYFFOfk=
 github.com/fatih/color v1.18.0 h1:S8gINlzdQ840/4pfAwic/ZE0djQEH3wM94VfqLTZcOM=
 github.com/fatih/color v1.18.0/go.mod h1:4FelSpRwEGDpQ12mAdzqdOukCy4u8WUtOY6lkT/6HfU=

@@ -40,6 +40,20 @@ public class SamlApp extends com.pulumi.resources.CustomResource {
         return this.acsAllowedCallbackUrls;
     }
     /**
+     * The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     * 
+     */
+    @Export(name="assignedRoleIds", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> assignedRoleIds;
+
+    /**
+     * @return The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     * 
+     */
+    public Output<List<String>> assignedRoleIds() {
+        return this.assignedRoleIds;
+    }
+    /**
      * A list of attribute mappings from Descope user attributes to SAML assertion attributes.
      * 
      */

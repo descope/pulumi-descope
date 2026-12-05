@@ -291,7 +291,7 @@
             "properties": {
                 "key": {
                     "type": "string",
-                    "description": "The attribute the condition checks. One of `request.ip`, `request.country`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.\n"
+                    "description": "The attribute the condition checks. One of `request.ip`, `request.country`, `request.asn`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.\n"
                 },
                 "operator": {
                     "type": "string",
@@ -302,7 +302,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "The values to compare with. The \u003cspan pulumi-lang-nodejs=\"`equal`\" pulumi-lang-dotnet=\"`Equal`\" pulumi-lang-go=\"`equal`\" pulumi-lang-python=\"`equal`\" pulumi-lang-yaml=\"`equal`\" pulumi-lang-java=\"`equal`\" pulumi-lang-hcl=\"`equal`\"\u003e`equal`\u003c/span\u003e, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With \u003cspan pulumi-lang-nodejs=\"`equal`\" pulumi-lang-dotnet=\"`Equal`\" pulumi-lang-go=\"`equal`\" pulumi-lang-python=\"`equal`\" pulumi-lang-yaml=\"`equal`\" pulumi-lang-java=\"`equal`\" pulumi-lang-hcl=\"`equal`\"\u003e`equal`\u003c/span\u003e and `notEqual` the value may instead be a reference of the form `{{jwtClaims.\u003cname\u003e}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form and IP addresses in their shortest form.\n"
+                    "description": "The values to compare with. The \u003cspan pulumi-lang-nodejs=\"`equal`\" pulumi-lang-dotnet=\"`Equal`\" pulumi-lang-go=\"`equal`\" pulumi-lang-python=\"`equal`\" pulumi-lang-yaml=\"`equal`\" pulumi-lang-java=\"`equal`\" pulumi-lang-hcl=\"`equal`\"\u003e`equal`\u003c/span\u003e, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With \u003cspan pulumi-lang-nodejs=\"`equal`\" pulumi-lang-dotnet=\"`Equal`\" pulumi-lang-go=\"`equal`\" pulumi-lang-python=\"`equal`\" pulumi-lang-yaml=\"`equal`\" pulumi-lang-java=\"`equal`\" pulumi-lang-hcl=\"`equal`\"\u003e`equal`\u003c/span\u003e and `notEqual` the value may instead be a reference of the form `{{jwtClaims.\u003cname\u003e}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form, IP addresses in their shortest form and autonomous system numbers as positive numbers without leading zeros, e.g., \u003cspan pulumi-lang-nodejs=\"`13335`\" pulumi-lang-dotnet=\"`13335`\" pulumi-lang-go=\"`13335`\" pulumi-lang-python=\"`13335`\" pulumi-lang-yaml=\"`13335`\" pulumi-lang-java=\"`13335`\" pulumi-lang-hcl=\"`13335`\"\u003e`13335`\u003c/span\u003e.\n"
                 }
             },
             "type": "object",
@@ -6637,6 +6637,50 @@
                 "type": "object"
             }
         },
+        "descope:index/emailverificationSettings:EmailverificationSettings": {
+            "description": "Manages the project-level email verification authentication settings (beta). This is a singleton resource, and its id is always the project ID.\n",
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether flows can sign users in with an email verification token, a proof from the user's email provider that the browser hands the flow instead of a code. Email verification is in beta and can only be enabled for projects it is available to.\n"
+                },
+                "projectId": {
+                    "type": "string",
+                    "description": "The ID of the project that these settings belong to. Changing this value will require the resource to be deleted and recreated.\n"
+                }
+            },
+            "required": [
+                "enabled",
+                "projectId"
+            ],
+            "inputProperties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether flows can sign users in with an email verification token, a proof from the user's email provider that the browser hands the flow instead of a code. Email verification is in beta and can only be enabled for projects it is available to.\n"
+                },
+                "projectId": {
+                    "type": "string",
+                    "description": "The ID of the project that these settings belong to. Changing this value will require the resource to be deleted and recreated.\n"
+                }
+            },
+            "requiredInputs": [
+                "projectId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering EmailverificationSettings resources.\n",
+                "properties": {
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether flows can sign users in with an email verification token, a proof from the user's email provider that the browser hands the flow instead of a code. Email verification is in beta and can only be enabled for projects it is available to.\n"
+                    },
+                    "projectId": {
+                        "type": "string",
+                        "description": "The ID of the project that these settings belong to. Changing this value will require the resource to be deleted and recreated.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "descope:index/embeddedlinkSettings:EmbeddedlinkSettings": {
             "description": "Manages the project-level embedded link authentication settings. This is a singleton resource, and its id is always the project ID.\n",
             "properties": {
@@ -12698,6 +12742,13 @@
                     },
                     "description": "A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.\n"
                 },
+                "assignedRoleIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e attribute of \u003cspan pulumi-lang-nodejs=\"`descope.Role`\" pulumi-lang-dotnet=\"`descope.Role`\" pulumi-lang-go=\"`Role`\" pulumi-lang-python=\"`Role`\" pulumi-lang-yaml=\"`descope.Role`\" pulumi-lang-java=\"`descope.Role`\" pulumi-lang-hcl=\"`descope_role`\"\u003e`descope.Role`\u003c/span\u003e resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.\n"
+                },
                 "authorizationCodeDisabled": {
                     "type": "boolean",
                     "description": "Disables the \u003cspan pulumi-lang-nodejs=\"`authorizationCode`\" pulumi-lang-dotnet=\"`AuthorizationCode`\" pulumi-lang-go=\"`authorizationCode`\" pulumi-lang-python=\"`authorization_code`\" pulumi-lang-yaml=\"`authorizationCode`\" pulumi-lang-java=\"`authorizationCode`\" pulumi-lang-hcl=\"`authorization_code`\"\u003e`authorizationCode`\u003c/span\u003e grant type for this application.\n"
@@ -12805,6 +12856,7 @@
             },
             "required": [
                 "approvedRedirectUrls",
+                "assignedRoleIds",
                 "authorizationCodeDisabled",
                 "backchannelLogoutUrl",
                 "claims",
@@ -12837,6 +12889,13 @@
                         "type": "string"
                     },
                     "description": "A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.\n"
+                },
+                "assignedRoleIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e attribute of \u003cspan pulumi-lang-nodejs=\"`descope.Role`\" pulumi-lang-dotnet=\"`descope.Role`\" pulumi-lang-go=\"`Role`\" pulumi-lang-python=\"`Role`\" pulumi-lang-yaml=\"`descope.Role`\" pulumi-lang-java=\"`descope.Role`\" pulumi-lang-hcl=\"`descope_role`\"\u003e`descope.Role`\u003c/span\u003e resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.\n"
                 },
                 "authorizationCodeDisabled": {
                     "type": "boolean",
@@ -12955,6 +13014,13 @@
                             "type": "string"
                         },
                         "description": "A list of approved redirect URLs for this application (supports `*` wildcards). When set, redirect URIs are validated against this per-app list; when empty, validation falls back to the project's approved/trusted domains.\n"
+                    },
+                    "assignedRoleIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e attribute of \u003cspan pulumi-lang-nodejs=\"`descope.Role`\" pulumi-lang-dotnet=\"`descope.Role`\" pulumi-lang-go=\"`Role`\" pulumi-lang-python=\"`Role`\" pulumi-lang-yaml=\"`descope.Role`\" pulumi-lang-java=\"`descope.Role`\" pulumi-lang-hcl=\"`descope_role`\"\u003e`descope.Role`\u003c/span\u003e resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.\n"
                     },
                     "authorizationCodeDisabled": {
                         "type": "boolean",
@@ -16119,6 +16185,13 @@
                     },
                     "description": "A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.\n"
                 },
+                "assignedRoleIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e attribute of \u003cspan pulumi-lang-nodejs=\"`descope.Role`\" pulumi-lang-dotnet=\"`descope.Role`\" pulumi-lang-go=\"`Role`\" pulumi-lang-python=\"`Role`\" pulumi-lang-yaml=\"`descope.Role`\" pulumi-lang-java=\"`descope.Role`\" pulumi-lang-hcl=\"`descope_role`\"\u003e`descope.Role`\u003c/span\u003e resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.\n"
+                },
                 "attributeMappings": {
                     "type": "array",
                     "items": {
@@ -16225,6 +16298,7 @@
             },
             "required": [
                 "acsAllowedCallbackUrls",
+                "assignedRoleIds",
                 "attributeMappings",
                 "defaultRelayState",
                 "defaultSignatureAlgorithm",
@@ -16257,6 +16331,13 @@
                         "type": "string"
                     },
                     "description": "A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.\n"
+                },
+                "assignedRoleIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e attribute of \u003cspan pulumi-lang-nodejs=\"`descope.Role`\" pulumi-lang-dotnet=\"`descope.Role`\" pulumi-lang-go=\"`Role`\" pulumi-lang-python=\"`Role`\" pulumi-lang-yaml=\"`descope.Role`\" pulumi-lang-java=\"`descope.Role`\" pulumi-lang-hcl=\"`descope_role`\"\u003e`descope.Role`\u003c/span\u003e resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.\n"
                 },
                 "attributeMappings": {
                     "type": "array",
@@ -16370,6 +16451,13 @@
                             "type": "string"
                         },
                         "description": "A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.\n"
+                    },
+                    "assignedRoleIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e attribute of \u003cspan pulumi-lang-nodejs=\"`descope.Role`\" pulumi-lang-dotnet=\"`descope.Role`\" pulumi-lang-go=\"`Role`\" pulumi-lang-python=\"`Role`\" pulumi-lang-yaml=\"`descope.Role`\" pulumi-lang-java=\"`descope.Role`\" pulumi-lang-hcl=\"`descope_role`\"\u003e`descope.Role`\u003c/span\u003e resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.\n"
                     },
                     "attributeMappings": {
                         "type": "array",
@@ -17456,6 +17544,10 @@
                     "type": "string",
                     "description": "How long step up tokens remain valid before they expire.\n"
                 },
+                "trustedDeviceExtendOnTrustedLogin": {
+                    "type": "boolean",
+                    "description": "Whether a trusted device token's expiration is reset to \u003cspan pulumi-lang-nodejs=\"`trustedDeviceTokenExpiration`\" pulumi-lang-dotnet=\"`TrustedDeviceTokenExpiration`\" pulumi-lang-go=\"`trustedDeviceTokenExpiration`\" pulumi-lang-python=\"`trusted_device_token_expiration`\" pulumi-lang-yaml=\"`trustedDeviceTokenExpiration`\" pulumi-lang-java=\"`trustedDeviceTokenExpiration`\" pulumi-lang-hcl=\"`trusted_device_token_expiration`\"\u003e`trustedDeviceTokenExpiration`\u003c/span\u003e on each login from that device, in any flow. Applies to existing trusted devices as well.\n"
+                },
                 "trustedDeviceTokenExpiration": {
                     "type": "string",
                     "description": "How long trusted device tokens remain valid before they expire.\n"
@@ -17481,6 +17573,7 @@
                 "sessionTokenExpiration",
                 "sessionTokenResponseMethod",
                 "stepUpTokenExpiration",
+                "trustedDeviceExtendOnTrustedLogin",
                 "trustedDeviceTokenExpiration",
                 "userJwtTemplate"
             ],
@@ -17544,6 +17637,10 @@
                 "stepUpTokenExpiration": {
                     "type": "string",
                     "description": "How long step up tokens remain valid before they expire.\n"
+                },
+                "trustedDeviceExtendOnTrustedLogin": {
+                    "type": "boolean",
+                    "description": "Whether a trusted device token's expiration is reset to \u003cspan pulumi-lang-nodejs=\"`trustedDeviceTokenExpiration`\" pulumi-lang-dotnet=\"`TrustedDeviceTokenExpiration`\" pulumi-lang-go=\"`trustedDeviceTokenExpiration`\" pulumi-lang-python=\"`trusted_device_token_expiration`\" pulumi-lang-yaml=\"`trustedDeviceTokenExpiration`\" pulumi-lang-java=\"`trustedDeviceTokenExpiration`\" pulumi-lang-hcl=\"`trusted_device_token_expiration`\"\u003e`trustedDeviceTokenExpiration`\u003c/span\u003e on each login from that device, in any flow. Applies to existing trusted devices as well.\n"
                 },
                 "trustedDeviceTokenExpiration": {
                     "type": "string",
@@ -17619,6 +17716,10 @@
                     "stepUpTokenExpiration": {
                         "type": "string",
                         "description": "How long step up tokens remain valid before they expire.\n"
+                    },
+                    "trustedDeviceExtendOnTrustedLogin": {
+                        "type": "boolean",
+                        "description": "Whether a trusted device token's expiration is reset to \u003cspan pulumi-lang-nodejs=\"`trustedDeviceTokenExpiration`\" pulumi-lang-dotnet=\"`TrustedDeviceTokenExpiration`\" pulumi-lang-go=\"`trustedDeviceTokenExpiration`\" pulumi-lang-python=\"`trusted_device_token_expiration`\" pulumi-lang-yaml=\"`trustedDeviceTokenExpiration`\" pulumi-lang-java=\"`trustedDeviceTokenExpiration`\" pulumi-lang-hcl=\"`trusted_device_token_expiration`\"\u003e`trustedDeviceTokenExpiration`\u003c/span\u003e on each login from that device, in any flow. Applies to existing trusted devices as well.\n"
                     },
                     "trustedDeviceTokenExpiration": {
                         "type": "string",
@@ -21136,6 +21237,13 @@
         "descope:index/wsfedApp:WsfedApp": {
             "description": "Manages a single WS-Federation federated application where Descope acts as the identity provider.\n",
             "properties": {
+                "assignedRoleIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e attribute of \u003cspan pulumi-lang-nodejs=\"`descope.Role`\" pulumi-lang-dotnet=\"`descope.Role`\" pulumi-lang-go=\"`Role`\" pulumi-lang-python=\"`Role`\" pulumi-lang-yaml=\"`descope.Role`\" pulumi-lang-java=\"`descope.Role`\" pulumi-lang-hcl=\"`descope_role`\"\u003e`descope.Role`\u003c/span\u003e resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.\n"
+                },
                 "attributeMappings": {
                     "type": "array",
                     "items": {
@@ -21211,6 +21319,7 @@
                 }
             },
             "required": [
+                "assignedRoleIds",
                 "attributeMappings",
                 "description",
                 "disabled",
@@ -21228,6 +21337,13 @@
                 "replyUrl"
             ],
             "inputProperties": {
+                "assignedRoleIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e attribute of \u003cspan pulumi-lang-nodejs=\"`descope.Role`\" pulumi-lang-dotnet=\"`descope.Role`\" pulumi-lang-go=\"`Role`\" pulumi-lang-python=\"`Role`\" pulumi-lang-yaml=\"`descope.Role`\" pulumi-lang-java=\"`descope.Role`\" pulumi-lang-hcl=\"`descope_role`\"\u003e`descope.Role`\u003c/span\u003e resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.\n"
+                },
                 "attributeMappings": {
                     "type": "array",
                     "items": {
@@ -21308,6 +21424,13 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering WsfedApp resources.\n",
                 "properties": {
+                    "assignedRoleIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e attribute of \u003cspan pulumi-lang-nodejs=\"`descope.Role`\" pulumi-lang-dotnet=\"`descope.Role`\" pulumi-lang-go=\"`Role`\" pulumi-lang-python=\"`Role`\" pulumi-lang-yaml=\"`descope.Role`\" pulumi-lang-java=\"`descope.Role`\" pulumi-lang-hcl=\"`descope_role`\"\u003e`descope.Role`\u003c/span\u003e resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.\n"
+                    },
                     "attributeMappings": {
                         "type": "array",
                         "items": {

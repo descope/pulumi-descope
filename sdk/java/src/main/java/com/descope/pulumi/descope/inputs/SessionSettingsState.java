@@ -242,6 +242,21 @@ public final class SessionSettingsState extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * Whether a trusted device token&#39;s expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+     * 
+     */
+    @Import(name="trustedDeviceExtendOnTrustedLogin")
+    private @Nullable Output<Boolean> trustedDeviceExtendOnTrustedLogin;
+
+    /**
+     * @return Whether a trusted device token&#39;s expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+     * 
+     */
+    public Optional<Output<Boolean>> trustedDeviceExtendOnTrustedLogin() {
+        return Optional.ofNullable(this.trustedDeviceExtendOnTrustedLogin);
+    }
+
+    /**
      * How long trusted device tokens remain valid before they expire.
      * 
      */
@@ -289,6 +304,7 @@ public final class SessionSettingsState extends com.pulumi.resources.ResourceArg
         this.sessionTokenExpiration = $.sessionTokenExpiration;
         this.sessionTokenResponseMethod = $.sessionTokenResponseMethod;
         this.stepUpTokenExpiration = $.stepUpTokenExpiration;
+        this.trustedDeviceExtendOnTrustedLogin = $.trustedDeviceExtendOnTrustedLogin;
         this.trustedDeviceTokenExpiration = $.trustedDeviceTokenExpiration;
         this.userJwtTemplate = $.userJwtTemplate;
     }
@@ -624,6 +640,27 @@ public final class SessionSettingsState extends com.pulumi.resources.ResourceArg
          */
         public Builder stepUpTokenExpiration(String stepUpTokenExpiration) {
             return stepUpTokenExpiration(Output.of(stepUpTokenExpiration));
+        }
+
+        /**
+         * @param trustedDeviceExtendOnTrustedLogin Whether a trusted device token&#39;s expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder trustedDeviceExtendOnTrustedLogin(@Nullable Output<Boolean> trustedDeviceExtendOnTrustedLogin) {
+            $.trustedDeviceExtendOnTrustedLogin = trustedDeviceExtendOnTrustedLogin;
+            return this;
+        }
+
+        /**
+         * @param trustedDeviceExtendOnTrustedLogin Whether a trusted device token&#39;s expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder trustedDeviceExtendOnTrustedLogin(Boolean trustedDeviceExtendOnTrustedLogin) {
+            return trustedDeviceExtendOnTrustedLogin(Output.of(trustedDeviceExtendOnTrustedLogin));
         }
 
         /**

@@ -18,6 +18,8 @@ type SamlApp struct {
 
 	// A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
 	AcsAllowedCallbackUrls pulumi.StringArrayOutput `pulumi:"acsAllowedCallbackUrls"`
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds pulumi.StringArrayOutput `pulumi:"assignedRoleIds"`
 	// A list of attribute mappings from Descope user attributes to SAML assertion attributes.
 	AttributeMappings SamlAppAttributeMappingArrayOutput `pulumi:"attributeMappings"`
 	// The default relay state. When using IdP-initiated authentication, this value may be used as a URL to a resource in the Service Provider.
@@ -105,6 +107,8 @@ func GetSamlApp(ctx *pulumi.Context,
 type samlAppState struct {
 	// A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
 	AcsAllowedCallbackUrls []string `pulumi:"acsAllowedCallbackUrls"`
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds []string `pulumi:"assignedRoleIds"`
 	// A list of attribute mappings from Descope user attributes to SAML assertion attributes.
 	AttributeMappings []SamlAppAttributeMapping `pulumi:"attributeMappings"`
 	// The default relay state. When using IdP-initiated authentication, this value may be used as a URL to a resource in the Service Provider.
@@ -160,6 +164,8 @@ type samlAppState struct {
 type SamlAppState struct {
 	// A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
 	AcsAllowedCallbackUrls pulumi.StringArrayInput
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds pulumi.StringArrayInput
 	// A list of attribute mappings from Descope user attributes to SAML assertion attributes.
 	AttributeMappings SamlAppAttributeMappingArrayInput
 	// The default relay state. When using IdP-initiated authentication, this value may be used as a URL to a resource in the Service Provider.
@@ -219,6 +225,8 @@ func (SamlAppState) ElementType() reflect.Type {
 type samlAppArgs struct {
 	// A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
 	AcsAllowedCallbackUrls []string `pulumi:"acsAllowedCallbackUrls"`
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds []string `pulumi:"assignedRoleIds"`
 	// A list of attribute mappings from Descope user attributes to SAML assertion attributes.
 	AttributeMappings []SamlAppAttributeMapping `pulumi:"attributeMappings"`
 	// The default relay state. When using IdP-initiated authentication, this value may be used as a URL to a resource in the Service Provider.
@@ -273,6 +281,8 @@ type samlAppArgs struct {
 type SamlAppArgs struct {
 	// A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
 	AcsAllowedCallbackUrls pulumi.StringArrayInput
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds pulumi.StringArrayInput
 	// A list of attribute mappings from Descope user attributes to SAML assertion attributes.
 	AttributeMappings SamlAppAttributeMappingArrayInput
 	// The default relay state. When using IdP-initiated authentication, this value may be used as a URL to a resource in the Service Provider.
@@ -413,6 +423,11 @@ func (o SamlAppOutput) ToSamlAppOutputWithContext(ctx context.Context) SamlAppOu
 // A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
 func (o SamlAppOutput) AcsAllowedCallbackUrls() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SamlApp) pulumi.StringArrayOutput { return v.AcsAllowedCallbackUrls }).(pulumi.StringArrayOutput)
+}
+
+// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+func (o SamlAppOutput) AssignedRoleIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SamlApp) pulumi.StringArrayOutput { return v.AssignedRoleIds }).(pulumi.StringArrayOutput)
 }
 
 // A list of attribute mappings from Descope user attributes to SAML assertion attributes.

@@ -231,6 +231,20 @@ public class SessionSettings extends com.pulumi.resources.CustomResource {
         return this.stepUpTokenExpiration;
     }
     /**
+     * Whether a trusted device token&#39;s expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+     * 
+     */
+    @Export(name="trustedDeviceExtendOnTrustedLogin", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> trustedDeviceExtendOnTrustedLogin;
+
+    /**
+     * @return Whether a trusted device token&#39;s expiration is reset to `trustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+     * 
+     */
+    public Output<Boolean> trustedDeviceExtendOnTrustedLogin() {
+        return this.trustedDeviceExtendOnTrustedLogin;
+    }
+    /**
      * How long trusted device tokens remain valid before they expire.
      * 
      */

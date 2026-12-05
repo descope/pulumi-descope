@@ -155,6 +155,11 @@ export type EmailTemplate = import("./emailTemplate").EmailTemplate;
 export const EmailTemplate: typeof import("./emailTemplate").EmailTemplate = null as any;
 utilities.lazyLoad(exports, ["EmailTemplate"], () => require("./emailTemplate"));
 
+export { EmailverificationSettingsArgs, EmailverificationSettingsState } from "./emailverificationSettings";
+export type EmailverificationSettings = import("./emailverificationSettings").EmailverificationSettings;
+export const EmailverificationSettings: typeof import("./emailverificationSettings").EmailverificationSettings = null as any;
+utilities.lazyLoad(exports, ["EmailverificationSettings"], () => require("./emailverificationSettings"));
+
 export { EmbeddedlinkSettingsArgs, EmbeddedlinkSettingsState } from "./embeddedlinkSettings";
 export type EmbeddedlinkSettings = import("./embeddedlinkSettings").EmbeddedlinkSettings;
 export const EmbeddedlinkSettings: typeof import("./embeddedlinkSettings").EmbeddedlinkSettings = null as any;
@@ -712,6 +717,8 @@ const _module = {
                 return new ElephantConnector(name, <any>undefined, { urn })
             case "descope:index/emailTemplate:EmailTemplate":
                 return new EmailTemplate(name, <any>undefined, { urn })
+            case "descope:index/emailverificationSettings:EmailverificationSettings":
+                return new EmailverificationSettings(name, <any>undefined, { urn })
             case "descope:index/embeddedlinkSettings:EmbeddedlinkSettings":
                 return new EmbeddedlinkSettings(name, <any>undefined, { urn })
             case "descope:index/enchantedlinkSettings:EnchantedlinkSettings":
@@ -939,6 +946,7 @@ pulumi.runtime.registerResourceModule("descope", "index/eightByEightViberConnect
 pulumi.runtime.registerResourceModule("descope", "index/eightByEightWhatsappConnector", _module)
 pulumi.runtime.registerResourceModule("descope", "index/elephantConnector", _module)
 pulumi.runtime.registerResourceModule("descope", "index/emailTemplate", _module)
+pulumi.runtime.registerResourceModule("descope", "index/emailverificationSettings", _module)
 pulumi.runtime.registerResourceModule("descope", "index/embeddedlinkSettings", _module)
 pulumi.runtime.registerResourceModule("descope", "index/enchantedlinkSettings", _module)
 pulumi.runtime.registerResourceModule("descope", "index/engine", _module)

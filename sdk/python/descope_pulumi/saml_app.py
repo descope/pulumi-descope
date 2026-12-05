@@ -23,6 +23,7 @@ class SamlAppArgs:
     def __init__(__self__, *,
                  project_id: pulumi.Input[_builtins.str],
                  acs_allowed_callback_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 assigned_role_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  attribute_mappings: pulumi.Input[Optional[Sequence[pulumi.Input['SamlAppAttributeMappingArgs']]]] = None,
                  default_relay_state: pulumi.Input[Optional[_builtins.str]] = None,
                  default_signature_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
@@ -51,6 +52,7 @@ class SamlAppArgs:
 
         :param pulumi.Input[_builtins.str] project_id: The ID of the project that this application belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] acs_allowed_callback_urls: A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] assigned_role_ids: The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
         :param pulumi.Input[Sequence[pulumi.Input['SamlAppAttributeMappingArgs']]] attribute_mappings: A list of attribute mappings from Descope user attributes to SAML assertion attributes.
         :param pulumi.Input[_builtins.str] default_relay_state: The default relay state. When using IdP-initiated authentication, this value may be used as a URL to a resource in the Service Provider.
         :param pulumi.Input[_builtins.str] default_signature_algorithm: The signature algorithm used to sign SAML responses. Choose one of `""` (default, SHA-1) or `"sha256"` (SHA-256). Only applies to IdP-initiated flows — SP-initiated flows use the algorithm specified in the SP's SAML request.
@@ -78,6 +80,8 @@ class SamlAppArgs:
         pulumi.set(__self__, "project_id", project_id)
         if acs_allowed_callback_urls is not None:
             pulumi.set(__self__, "acs_allowed_callback_urls", acs_allowed_callback_urls)
+        if assigned_role_ids is not None:
+            pulumi.set(__self__, "assigned_role_ids", assigned_role_ids)
         if attribute_mappings is not None:
             pulumi.set(__self__, "attribute_mappings", attribute_mappings)
         if default_relay_state is not None:
@@ -148,6 +152,18 @@ class SamlAppArgs:
     @acs_allowed_callback_urls.setter
     def acs_allowed_callback_urls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "acs_allowed_callback_urls", value)
+
+    @_builtins.property
+    @pulumi.getter(name="assignedRoleIds")
+    def assigned_role_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+        """
+        return pulumi.get(self, "assigned_role_ids")
+
+    @assigned_role_ids.setter
+    def assigned_role_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "assigned_role_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="attributeMappings")
@@ -430,6 +446,7 @@ class SamlAppArgs:
 class _SamlAppState:
     def __init__(__self__, *,
                  acs_allowed_callback_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 assigned_role_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  attribute_mappings: pulumi.Input[Optional[Sequence[pulumi.Input['SamlAppAttributeMappingArgs']]]] = None,
                  default_relay_state: pulumi.Input[Optional[_builtins.str]] = None,
                  default_signature_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
@@ -459,6 +476,7 @@ class _SamlAppState:
         Input properties used for looking up and filtering SamlApp resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] acs_allowed_callback_urls: A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] assigned_role_ids: The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
         :param pulumi.Input[Sequence[pulumi.Input['SamlAppAttributeMappingArgs']]] attribute_mappings: A list of attribute mappings from Descope user attributes to SAML assertion attributes.
         :param pulumi.Input[_builtins.str] default_relay_state: The default relay state. When using IdP-initiated authentication, this value may be used as a URL to a resource in the Service Provider.
         :param pulumi.Input[_builtins.str] default_signature_algorithm: The signature algorithm used to sign SAML responses. Choose one of `""` (default, SHA-1) or `"sha256"` (SHA-256). Only applies to IdP-initiated flows — SP-initiated flows use the algorithm specified in the SP's SAML request.
@@ -487,6 +505,8 @@ class _SamlAppState:
         """
         if acs_allowed_callback_urls is not None:
             pulumi.set(__self__, "acs_allowed_callback_urls", acs_allowed_callback_urls)
+        if assigned_role_ids is not None:
+            pulumi.set(__self__, "assigned_role_ids", assigned_role_ids)
         if attribute_mappings is not None:
             pulumi.set(__self__, "attribute_mappings", attribute_mappings)
         if default_relay_state is not None:
@@ -549,6 +569,18 @@ class _SamlAppState:
     @acs_allowed_callback_urls.setter
     def acs_allowed_callback_urls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "acs_allowed_callback_urls", value)
+
+    @_builtins.property
+    @pulumi.getter(name="assignedRoleIds")
+    def assigned_role_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+        """
+        return pulumi.get(self, "assigned_role_ids")
+
+    @assigned_role_ids.setter
+    def assigned_role_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "assigned_role_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="attributeMappings")
@@ -858,6 +890,7 @@ class SamlApp(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  acs_allowed_callback_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 assigned_role_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  attribute_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SamlAppAttributeMappingArgs', 'SamlAppAttributeMappingArgsDict', 'outputs.SamlAppAttributeMapping']]]]] = None,
                  default_relay_state: pulumi.Input[Optional[_builtins.str]] = None,
                  default_signature_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
@@ -890,6 +923,7 @@ class SamlApp(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] acs_allowed_callback_urls: A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] assigned_role_ids: The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SamlAppAttributeMappingArgs', 'SamlAppAttributeMappingArgsDict', 'outputs.SamlAppAttributeMapping']]]] attribute_mappings: A list of attribute mappings from Descope user attributes to SAML assertion attributes.
         :param pulumi.Input[_builtins.str] default_relay_state: The default relay state. When using IdP-initiated authentication, this value may be used as a URL to a resource in the Service Provider.
         :param pulumi.Input[_builtins.str] default_signature_algorithm: The signature algorithm used to sign SAML responses. Choose one of `""` (default, SHA-1) or `"sha256"` (SHA-256). Only applies to IdP-initiated flows — SP-initiated flows use the algorithm specified in the SP's SAML request.
@@ -941,6 +975,7 @@ class SamlApp(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  acs_allowed_callback_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 assigned_role_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  attribute_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SamlAppAttributeMappingArgs', 'SamlAppAttributeMappingArgsDict', 'outputs.SamlAppAttributeMapping']]]]] = None,
                  default_relay_state: pulumi.Input[Optional[_builtins.str]] = None,
                  default_signature_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
@@ -975,6 +1010,7 @@ class SamlApp(pulumi.CustomResource):
             __props__ = SamlAppArgs.__new__(SamlAppArgs)
 
             __props__.__dict__["acs_allowed_callback_urls"] = acs_allowed_callback_urls
+            __props__.__dict__["assigned_role_ids"] = assigned_role_ids
             __props__.__dict__["attribute_mappings"] = attribute_mappings
             __props__.__dict__["default_relay_state"] = default_relay_state
             __props__.__dict__["default_signature_algorithm"] = default_signature_algorithm
@@ -1013,6 +1049,7 @@ class SamlApp(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             acs_allowed_callback_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            assigned_role_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             attribute_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SamlAppAttributeMappingArgs', 'SamlAppAttributeMappingArgsDict', 'outputs.SamlAppAttributeMapping']]]]] = None,
             default_relay_state: pulumi.Input[Optional[_builtins.str]] = None,
             default_signature_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1046,6 +1083,7 @@ class SamlApp(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] acs_allowed_callback_urls: A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] assigned_role_ids: The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SamlAppAttributeMappingArgs', 'SamlAppAttributeMappingArgsDict', 'outputs.SamlAppAttributeMapping']]]] attribute_mappings: A list of attribute mappings from Descope user attributes to SAML assertion attributes.
         :param pulumi.Input[_builtins.str] default_relay_state: The default relay state. When using IdP-initiated authentication, this value may be used as a URL to a resource in the Service Provider.
         :param pulumi.Input[_builtins.str] default_signature_algorithm: The signature algorithm used to sign SAML responses. Choose one of `""` (default, SHA-1) or `"sha256"` (SHA-256). Only applies to IdP-initiated flows — SP-initiated flows use the algorithm specified in the SP's SAML request.
@@ -1077,6 +1115,7 @@ class SamlApp(pulumi.CustomResource):
         __props__ = _SamlAppState.__new__(_SamlAppState)
 
         __props__.__dict__["acs_allowed_callback_urls"] = acs_allowed_callback_urls
+        __props__.__dict__["assigned_role_ids"] = assigned_role_ids
         __props__.__dict__["attribute_mappings"] = attribute_mappings
         __props__.__dict__["default_relay_state"] = default_relay_state
         __props__.__dict__["default_signature_algorithm"] = default_signature_algorithm
@@ -1111,6 +1150,14 @@ class SamlApp(pulumi.CustomResource):
         A list of allowed ACS callback URLS. This configuration is used when the default ACS URL value is unreachable. Supports wildcards.
         """
         return pulumi.get(self, "acs_allowed_callback_urls")
+
+    @_builtins.property
+    @pulumi.getter(name="assignedRoleIds")
+    def assigned_role_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+        """
+        return pulumi.get(self, "assigned_role_ids")
 
     @_builtins.property
     @pulumi.getter(name="attributeMappings")

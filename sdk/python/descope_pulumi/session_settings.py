@@ -34,6 +34,7 @@ class SessionSettingsArgs:
                  session_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
                  session_token_response_method: pulumi.Input[Optional[_builtins.str]] = None,
                  step_up_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
+                 trusted_device_extend_on_trusted_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  trusted_device_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
                  user_jwt_template: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -54,6 +55,7 @@ class SessionSettingsArgs:
         :param pulumi.Input[_builtins.str] session_token_expiration: How long session tokens remain valid before they expire.
         :param pulumi.Input[_builtins.str] session_token_response_method: How session tokens are managed by the Descope SDKs, either `response_body` or `cookies`.
         :param pulumi.Input[_builtins.str] step_up_token_expiration: How long step up tokens remain valid before they expire.
+        :param pulumi.Input[_builtins.bool] trusted_device_extend_on_trusted_login: Whether a trusted device token's expiration is reset to `trusted_device_token_expiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
         :param pulumi.Input[_builtins.str] trusted_device_token_expiration: How long trusted device tokens remain valid before they expire.
         :param pulumi.Input[_builtins.str] user_jwt_template: The ID of the JWT template used for user session tokens (e.g. `descope_jwt_template.example.id`).
         """
@@ -86,6 +88,8 @@ class SessionSettingsArgs:
             pulumi.set(__self__, "session_token_response_method", session_token_response_method)
         if step_up_token_expiration is not None:
             pulumi.set(__self__, "step_up_token_expiration", step_up_token_expiration)
+        if trusted_device_extend_on_trusted_login is not None:
+            pulumi.set(__self__, "trusted_device_extend_on_trusted_login", trusted_device_extend_on_trusted_login)
         if trusted_device_token_expiration is not None:
             pulumi.set(__self__, "trusted_device_token_expiration", trusted_device_token_expiration)
         if user_jwt_template is not None:
@@ -272,6 +276,18 @@ class SessionSettingsArgs:
         pulumi.set(self, "step_up_token_expiration", value)
 
     @_builtins.property
+    @pulumi.getter(name="trustedDeviceExtendOnTrustedLogin")
+    def trusted_device_extend_on_trusted_login(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether a trusted device token's expiration is reset to `trusted_device_token_expiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+        """
+        return pulumi.get(self, "trusted_device_extend_on_trusted_login")
+
+    @trusted_device_extend_on_trusted_login.setter
+    def trusted_device_extend_on_trusted_login(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "trusted_device_extend_on_trusted_login", value)
+
+    @_builtins.property
     @pulumi.getter(name="trustedDeviceTokenExpiration")
     def trusted_device_token_expiration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -314,6 +330,7 @@ class _SessionSettingsState:
                  session_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
                  session_token_response_method: pulumi.Input[Optional[_builtins.str]] = None,
                  step_up_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
+                 trusted_device_extend_on_trusted_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  trusted_device_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
                  user_jwt_template: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -334,6 +351,7 @@ class _SessionSettingsState:
         :param pulumi.Input[_builtins.str] session_token_expiration: How long session tokens remain valid before they expire.
         :param pulumi.Input[_builtins.str] session_token_response_method: How session tokens are managed by the Descope SDKs, either `response_body` or `cookies`.
         :param pulumi.Input[_builtins.str] step_up_token_expiration: How long step up tokens remain valid before they expire.
+        :param pulumi.Input[_builtins.bool] trusted_device_extend_on_trusted_login: Whether a trusted device token's expiration is reset to `trusted_device_token_expiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
         :param pulumi.Input[_builtins.str] trusted_device_token_expiration: How long trusted device tokens remain valid before they expire.
         :param pulumi.Input[_builtins.str] user_jwt_template: The ID of the JWT template used for user session tokens (e.g. `descope_jwt_template.example.id`).
         """
@@ -367,6 +385,8 @@ class _SessionSettingsState:
             pulumi.set(__self__, "session_token_response_method", session_token_response_method)
         if step_up_token_expiration is not None:
             pulumi.set(__self__, "step_up_token_expiration", step_up_token_expiration)
+        if trusted_device_extend_on_trusted_login is not None:
+            pulumi.set(__self__, "trusted_device_extend_on_trusted_login", trusted_device_extend_on_trusted_login)
         if trusted_device_token_expiration is not None:
             pulumi.set(__self__, "trusted_device_token_expiration", trusted_device_token_expiration)
         if user_jwt_template is not None:
@@ -553,6 +573,18 @@ class _SessionSettingsState:
         pulumi.set(self, "step_up_token_expiration", value)
 
     @_builtins.property
+    @pulumi.getter(name="trustedDeviceExtendOnTrustedLogin")
+    def trusted_device_extend_on_trusted_login(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether a trusted device token's expiration is reset to `trusted_device_token_expiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+        """
+        return pulumi.get(self, "trusted_device_extend_on_trusted_login")
+
+    @trusted_device_extend_on_trusted_login.setter
+    def trusted_device_extend_on_trusted_login(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "trusted_device_extend_on_trusted_login", value)
+
+    @_builtins.property
     @pulumi.getter(name="trustedDeviceTokenExpiration")
     def trusted_device_token_expiration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -598,6 +630,7 @@ class SessionSettings(pulumi.CustomResource):
                  session_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
                  session_token_response_method: pulumi.Input[Optional[_builtins.str]] = None,
                  step_up_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
+                 trusted_device_extend_on_trusted_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  trusted_device_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
                  user_jwt_template: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -622,6 +655,7 @@ class SessionSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] session_token_expiration: How long session tokens remain valid before they expire.
         :param pulumi.Input[_builtins.str] session_token_response_method: How session tokens are managed by the Descope SDKs, either `response_body` or `cookies`.
         :param pulumi.Input[_builtins.str] step_up_token_expiration: How long step up tokens remain valid before they expire.
+        :param pulumi.Input[_builtins.bool] trusted_device_extend_on_trusted_login: Whether a trusted device token's expiration is reset to `trusted_device_token_expiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
         :param pulumi.Input[_builtins.str] trusted_device_token_expiration: How long trusted device tokens remain valid before they expire.
         :param pulumi.Input[_builtins.str] user_jwt_template: The ID of the JWT template used for user session tokens (e.g. `descope_jwt_template.example.id`).
         """
@@ -665,6 +699,7 @@ class SessionSettings(pulumi.CustomResource):
                  session_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
                  session_token_response_method: pulumi.Input[Optional[_builtins.str]] = None,
                  step_up_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
+                 trusted_device_extend_on_trusted_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  trusted_device_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
                  user_jwt_template: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -693,6 +728,7 @@ class SessionSettings(pulumi.CustomResource):
             __props__.__dict__["session_token_expiration"] = session_token_expiration
             __props__.__dict__["session_token_response_method"] = session_token_response_method
             __props__.__dict__["step_up_token_expiration"] = step_up_token_expiration
+            __props__.__dict__["trusted_device_extend_on_trusted_login"] = trusted_device_extend_on_trusted_login
             __props__.__dict__["trusted_device_token_expiration"] = trusted_device_token_expiration
             __props__.__dict__["user_jwt_template"] = user_jwt_template
         super(SessionSettings, __self__).__init__(
@@ -720,6 +756,7 @@ class SessionSettings(pulumi.CustomResource):
             session_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
             session_token_response_method: pulumi.Input[Optional[_builtins.str]] = None,
             step_up_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
+            trusted_device_extend_on_trusted_login: pulumi.Input[Optional[_builtins.bool]] = None,
             trusted_device_token_expiration: pulumi.Input[Optional[_builtins.str]] = None,
             user_jwt_template: pulumi.Input[Optional[_builtins.str]] = None) -> 'SessionSettings':
         """
@@ -744,6 +781,7 @@ class SessionSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] session_token_expiration: How long session tokens remain valid before they expire.
         :param pulumi.Input[_builtins.str] session_token_response_method: How session tokens are managed by the Descope SDKs, either `response_body` or `cookies`.
         :param pulumi.Input[_builtins.str] step_up_token_expiration: How long step up tokens remain valid before they expire.
+        :param pulumi.Input[_builtins.bool] trusted_device_extend_on_trusted_login: Whether a trusted device token's expiration is reset to `trusted_device_token_expiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
         :param pulumi.Input[_builtins.str] trusted_device_token_expiration: How long trusted device tokens remain valid before they expire.
         :param pulumi.Input[_builtins.str] user_jwt_template: The ID of the JWT template used for user session tokens (e.g. `descope_jwt_template.example.id`).
         """
@@ -766,6 +804,7 @@ class SessionSettings(pulumi.CustomResource):
         __props__.__dict__["session_token_expiration"] = session_token_expiration
         __props__.__dict__["session_token_response_method"] = session_token_response_method
         __props__.__dict__["step_up_token_expiration"] = step_up_token_expiration
+        __props__.__dict__["trusted_device_extend_on_trusted_login"] = trusted_device_extend_on_trusted_login
         __props__.__dict__["trusted_device_token_expiration"] = trusted_device_token_expiration
         __props__.__dict__["user_jwt_template"] = user_jwt_template
         return SessionSettings(resource_name, opts=opts, __props__=__props__)
@@ -889,6 +928,14 @@ class SessionSettings(pulumi.CustomResource):
         How long step up tokens remain valid before they expire.
         """
         return pulumi.get(self, "step_up_token_expiration")
+
+    @_builtins.property
+    @pulumi.getter(name="trustedDeviceExtendOnTrustedLogin")
+    def trusted_device_extend_on_trusted_login(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether a trusted device token's expiration is reset to `trusted_device_token_expiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+        """
+        return pulumi.get(self, "trusted_device_extend_on_trusted_login")
 
     @_builtins.property
     @pulumi.getter(name="trustedDeviceTokenExpiration")

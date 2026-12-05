@@ -14,7 +14,7 @@ namespace Descope.Pulumi.Descope.Inputs
     public sealed class AuthAccessRuleConditionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The attribute the condition checks. One of `request.ip`, `request.country`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
+        /// The attribute the condition checks. One of `request.ip`, `request.country`, `request.asn`, `user.email`, `user.emailDomain`, `user.loginId` or `user.phone`.
         /// </summary>
         [Input("key", required: true)]
         public Input<string> Key { get; set; } = null!;
@@ -29,7 +29,7 @@ namespace Descope.Pulumi.Descope.Inputs
         private InputList<string>? _values;
 
         /// <summary>
-        /// The values to compare with. The `Equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `Equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.&lt;name&gt;}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form and IP addresses in their shortest form.
+        /// The values to compare with. The `Equal`, `notEqual`, `inCidr` and `notInCidr` operators take exactly one value. With `Equal` and `notEqual` the value may instead be a reference of the form `{{jwtClaims.&lt;name&gt;}}`, which compares the attribute with that custom claim of the token the user presented. An absent claim never matches. Values must be in canonical form: lowercase emails and domains, uppercase country codes, phone numbers in E.164 form, IP addresses in their shortest form and autonomous system numbers as positive numbers without leading zeros, e.g., `13335`.
         /// </summary>
         public InputList<string> Values
         {

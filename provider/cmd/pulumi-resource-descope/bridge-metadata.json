@@ -294,6 +294,10 @@
                 "current": "descope:index/emailTemplate:EmailTemplate",
                 "majorVersion": 1
             },
+            "descope_emailverification_settings": {
+                "current": "descope:index/emailverificationSettings:EmailverificationSettings",
+                "majorVersion": 1
+            },
             "descope_embeddedlink_settings": {
                 "current": "descope:index/embeddedlinkSettings:EmbeddedlinkSettings",
                 "majorVersion": 1
@@ -639,6 +643,9 @@
                     "approved_redirect_urls": {
                         "maxItemsOne": false
                     },
+                    "assigned_role_ids": {
+                        "maxItemsOne": false
+                    },
                     "claims": {
                         "maxItemsOne": false
                     }
@@ -793,6 +800,9 @@
                 "majorVersion": 1,
                 "fields": {
                     "acs_allowed_callback_urls": {
+                        "maxItemsOne": false
+                    },
+                    "assigned_role_ids": {
                         "maxItemsOne": false
                     },
                     "attribute_mapping": {
@@ -1047,6 +1057,9 @@
                 "current": "descope:index/wsfedApp:WsfedApp",
                 "majorVersion": 1,
                 "fields": {
+                    "assigned_role_ids": {
+                        "maxItemsOne": false
+                    },
                     "attribute_mapping": {
                         "maxItemsOne": false
                     },
@@ -1114,6 +1127,7 @@
             "descope_eight_by_eight_whatsapp_connector": {},
             "descope_elephant_connector": {},
             "descope_email_template": {},
+            "descope_emailverification_settings": {},
             "descope_embeddedlink_settings": {},
             "descope_enchantedlink_settings": {},
             "descope_engine": {},

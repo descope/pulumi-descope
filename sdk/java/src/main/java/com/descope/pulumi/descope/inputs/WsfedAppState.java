@@ -20,6 +20,21 @@ public final class WsfedAppState extends com.pulumi.resources.ResourceArgs {
     public static final WsfedAppState Empty = new WsfedAppState();
 
     /**
+     * The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     * 
+     */
+    @Import(name="assignedRoleIds")
+    private @Nullable Output<List<String>> assignedRoleIds;
+
+    /**
+     * @return The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+     * 
+     */
+    public Optional<Output<List<String>>> assignedRoleIds() {
+        return Optional.ofNullable(this.assignedRoleIds);
+    }
+
+    /**
      * A list of attribute mappings from Descope user attributes to WS-Fed assertion attributes.
      * 
      */
@@ -262,6 +277,7 @@ public final class WsfedAppState extends com.pulumi.resources.ResourceArgs {
     private WsfedAppState() {}
 
     private WsfedAppState(WsfedAppState $) {
+        this.assignedRoleIds = $.assignedRoleIds;
         this.attributeMappings = $.attributeMappings;
         this.deletionProtection = $.deletionProtection;
         this.description = $.description;
@@ -296,6 +312,37 @@ public final class WsfedAppState extends com.pulumi.resources.ResourceArgs {
 
         public Builder(WsfedAppState defaults) {
             $ = new WsfedAppState(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param assignedRoleIds The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder assignedRoleIds(@Nullable Output<List<String>> assignedRoleIds) {
+            $.assignedRoleIds = assignedRoleIds;
+            return this;
+        }
+
+        /**
+         * @param assignedRoleIds The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder assignedRoleIds(List<String> assignedRoleIds) {
+            return assignedRoleIds(Output.of(assignedRoleIds));
+        }
+
+        /**
+         * @param assignedRoleIds The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `descope.Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder assignedRoleIds(String... assignedRoleIds) {
+            return assignedRoleIds(List.of(assignedRoleIds));
         }
 
         /**

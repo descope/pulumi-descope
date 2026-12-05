@@ -16,6 +16,8 @@ import (
 type WsfedApp struct {
 	pulumi.CustomResourceState
 
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds pulumi.StringArrayOutput `pulumi:"assignedRoleIds"`
 	// A list of attribute mappings from Descope user attributes to WS-Fed assertion attributes.
 	AttributeMappings WsfedAppAttributeMappingArrayOutput `pulumi:"attributeMappings"`
 	// Protects the application from being accidentally destroyed or replaced. Destroying or replacing a federated application breaks the service provider's configured integration, so these applications are protected by default. To allow the resource to be destroyed or replaced, for example in ephemeral test environments, set this attribute to `false` and apply the change first.
@@ -83,6 +85,8 @@ func GetWsfedApp(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering WsfedApp resources.
 type wsfedAppState struct {
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds []string `pulumi:"assignedRoleIds"`
 	// A list of attribute mappings from Descope user attributes to WS-Fed assertion attributes.
 	AttributeMappings []WsfedAppAttributeMapping `pulumi:"attributeMappings"`
 	// Protects the application from being accidentally destroyed or replaced. Destroying or replacing a federated application breaks the service provider's configured integration, so these applications are protected by default. To allow the resource to be destroyed or replaced, for example in ephemeral test environments, set this attribute to `false` and apply the change first.
@@ -118,6 +122,8 @@ type wsfedAppState struct {
 }
 
 type WsfedAppState struct {
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds pulumi.StringArrayInput
 	// A list of attribute mappings from Descope user attributes to WS-Fed assertion attributes.
 	AttributeMappings WsfedAppAttributeMappingArrayInput
 	// Protects the application from being accidentally destroyed or replaced. Destroying or replacing a federated application breaks the service provider's configured integration, so these applications are protected by default. To allow the resource to be destroyed or replaced, for example in ephemeral test environments, set this attribute to `false` and apply the change first.
@@ -157,6 +163,8 @@ func (WsfedAppState) ElementType() reflect.Type {
 }
 
 type wsfedAppArgs struct {
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds []string `pulumi:"assignedRoleIds"`
 	// A list of attribute mappings from Descope user attributes to WS-Fed assertion attributes.
 	AttributeMappings []WsfedAppAttributeMapping `pulumi:"attributeMappings"`
 	// Protects the application from being accidentally destroyed or replaced. Destroying or replacing a federated application breaks the service provider's configured integration, so these applications are protected by default. To allow the resource to be destroyed or replaced, for example in ephemeral test environments, set this attribute to `false` and apply the change first.
@@ -193,6 +201,8 @@ type wsfedAppArgs struct {
 
 // The set of arguments for constructing a WsfedApp resource.
 type WsfedAppArgs struct {
+	// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+	AssignedRoleIds pulumi.StringArrayInput
 	// A list of attribute mappings from Descope user attributes to WS-Fed assertion attributes.
 	AttributeMappings WsfedAppAttributeMappingArrayInput
 	// Protects the application from being accidentally destroyed or replaced. Destroying or replacing a federated application breaks the service provider's configured integration, so these applications are protected by default. To allow the resource to be destroyed or replaced, for example in ephemeral test environments, set this attribute to `false` and apply the change first.
@@ -312,6 +322,11 @@ func (o WsfedAppOutput) ToWsfedAppOutput() WsfedAppOutput {
 
 func (o WsfedAppOutput) ToWsfedAppOutputWithContext(ctx context.Context) WsfedAppOutput {
 	return o
+}
+
+// The IDs of project-level roles that grant access to this application. Users holding any of these roles can access the application, in addition to users assigned to it directly or through their tenant. Reference the `id` attribute of `Role` resources (e.g., `descope_role.example.id`). Tenant-scoped roles are not supported.
+func (o WsfedAppOutput) AssignedRoleIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WsfedApp) pulumi.StringArrayOutput { return v.AssignedRoleIds }).(pulumi.StringArrayOutput)
 }
 
 // A list of attribute mappings from Descope user attributes to WS-Fed assertion attributes.

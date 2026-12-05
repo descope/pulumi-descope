@@ -107,6 +107,12 @@ namespace Descope.Pulumi.Descope
         public Output<string> StepUpTokenExpiration { get; private set; } = null!;
 
         /// <summary>
+        /// Whether a trusted device token's expiration is reset to `TrustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+        /// </summary>
+        [Output("trustedDeviceExtendOnTrustedLogin")]
+        public Output<bool> TrustedDeviceExtendOnTrustedLogin { get; private set; } = null!;
+
+        /// <summary>
         /// How long trusted device tokens remain valid before they expire.
         /// </summary>
         [Output("trustedDeviceTokenExpiration")]
@@ -256,6 +262,12 @@ namespace Descope.Pulumi.Descope
         public Input<string>? StepUpTokenExpiration { get; set; }
 
         /// <summary>
+        /// Whether a trusted device token's expiration is reset to `TrustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+        /// </summary>
+        [Input("trustedDeviceExtendOnTrustedLogin")]
+        public Input<bool>? TrustedDeviceExtendOnTrustedLogin { get; set; }
+
+        /// <summary>
         /// How long trusted device tokens remain valid before they expire.
         /// </summary>
         [Input("trustedDeviceTokenExpiration")]
@@ -364,6 +376,12 @@ namespace Descope.Pulumi.Descope
         /// </summary>
         [Input("stepUpTokenExpiration")]
         public Input<string>? StepUpTokenExpiration { get; set; }
+
+        /// <summary>
+        /// Whether a trusted device token's expiration is reset to `TrustedDeviceTokenExpiration` on each login from that device, in any flow. Applies to existing trusted devices as well.
+        /// </summary>
+        [Input("trustedDeviceExtendOnTrustedLogin")]
+        public Input<bool>? TrustedDeviceExtendOnTrustedLogin { get; set; }
 
         /// <summary>
         /// How long trusted device tokens remain valid before they expire.

@@ -5,13 +5,13 @@ go 1.26.0
 toolchain go1.26.5
 
 require (
-	github.com/descope/terraform-provider-descope v1.3.0
+	github.com/descope/terraform-provider-descope v1.4.0
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
 )
 
 require (
 	github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.1 // indirect
-	github.com/descope/go-sdk v1.41.0 // indirect
+	github.com/descope/go-sdk v1.41.1 // indirect
 	github.com/fatih/color v1.18.0 // indirect
 	github.com/goccy/go-json v0.10.6 // indirect
 	github.com/google/uuid v1.6.0 // indirect

@@ -81,6 +81,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ElephantConnector{}
 	case "descope:index/emailTemplate:EmailTemplate":
 		r = &EmailTemplate{}
+	case "descope:index/emailverificationSettings:EmailverificationSettings":
+		r = &EmailverificationSettings{}
 	case "descope:index/embeddedlinkSettings:EmbeddedlinkSettings":
 		r = &EmbeddedlinkSettings{}
 	case "descope:index/enchantedlinkSettings:EnchantedlinkSettings":
@@ -452,6 +454,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"descope",
 		"index/emailTemplate",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/emailverificationSettings",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
