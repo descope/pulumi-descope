@@ -171,10 +171,10 @@ github.com/deckarep/golang-set/v2 v2.9.0 h1:prva4eP9UysWagLyKrtn074ughi0NnkIf0A4
 github.com/deckarep/golang-set/v2 v2.9.0/go.mod h1:EWknQXbs0mcFpat2QOoXV0Ee57cD+w6ZEN76BR2JVrM=
 github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.1 h1:5RVFMOWjMyRy8cARdy79nAmgYw3hK/4HUq48LQ6Wwqo=
 github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.1/go.mod h1:ZXNYxsqcloTdSy/rNShjYzMhyjf0LaoftYK0p+A3h40=
-github.com/descope/go-sdk v1.41.0 h1:CwmrzNVkpG25ei8PHKsU6vlvfGewtsZOfnbHyJrmUwo=
-github.com/descope/go-sdk v1.41.0/go.mod h1:SBYkqKAjhjCBiCSGunWTO2SQZg4nEqAQ7LZSXVkjdhc=
-github.com/descope/terraform-provider-descope v1.3.0 h1:6QLLw5Kzy1XDp2gJtF4U9MrEmAXUf9jIYuXknhxIHg0=
-github.com/descope/terraform-provider-descope v1.3.0/go.mod h1:nVYD0MKRZauKeKZ4p6c0WOiI8wvKqaxyx1TYiyaBys8=
+github.com/descope/go-sdk v1.41.1 h1:ymHD0xsEOPcFI4PA5plZSLHOAmRUzmWPzw42jDUjklI=
+github.com/descope/go-sdk v1.41.1/go.mod h1:SBYkqKAjhjCBiCSGunWTO2SQZg4nEqAQ7LZSXVkjdhc=
+github.com/descope/terraform-provider-descope v1.4.0 h1:9ijq8tA/yO2QkNJqcBi9mpv81iQdJDirSjFndK2kNDE=
+github.com/descope/terraform-provider-descope v1.4.0/go.mod h1:Hp2jelWVPCUhLELYYrXBZ5gWHJp/DghNFbfgSR2ldkw=
 github.com/djherbis/times v1.6.0 h1:w2ctJ92J8fBvWPxugmXIv7Nz7Q3iDMKNx9v5ocVH20c=
 github.com/djherbis/times v1.6.0/go.mod h1:gOHeRAz2h+VJNZ5Gmc/o7iD9k4wW7NMVqieYCY99oc0=
 github.com/ebitengine/purego v0.10.2 h1:W809HbnvzAxgdm+aOvlSekrM16wGCdT/e76+9tS7gzE=
