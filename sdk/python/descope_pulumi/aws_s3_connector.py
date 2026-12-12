@@ -28,11 +28,13 @@ class AwsS3ConnectorArgs:
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['AwsS3ConnectorAuditFilterArgs']]]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  external_id: pulumi.Input[Optional[_builtins.str]] = None,
                  mask_pii: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 output_format: pulumi.Input[Optional[_builtins.str]] = None,
                  role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_access_key: pulumi.Input[Optional[_builtins.str]] = None,
                  troubleshoot_log_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
@@ -46,11 +48,13 @@ class AwsS3ConnectorArgs:
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input['AwsS3ConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] auth_type: The authentication type to use.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] external_id: The external ID to use when assuming the role.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
+        :param pulumi.Input[_builtins.str] output_format: The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
         :param pulumi.Input[_builtins.str] role_arn: The Amazon Resource Name (ARN) of the role to assume.
         :param pulumi.Input[_builtins.str] secret_access_key: The secret AWS access key.
         :param pulumi.Input[_builtins.bool] troubleshoot_log_enabled: Whether to send troubleshooting events.
@@ -66,6 +70,8 @@ class AwsS3ConnectorArgs:
             pulumi.set(__self__, "audit_filters", audit_filters)
         if auth_type is not None:
             pulumi.set(__self__, "auth_type", auth_type)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if disabled is not None:
@@ -76,6 +82,8 @@ class AwsS3ConnectorArgs:
             pulumi.set(__self__, "mask_pii", mask_pii)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if output_format is not None:
+            pulumi.set(__self__, "output_format", output_format)
         if role_arn is not None:
             pulumi.set(__self__, "role_arn", role_arn)
         if secret_access_key is not None:
@@ -168,6 +176,18 @@ class AwsS3ConnectorArgs:
         pulumi.set(self, "auth_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -207,7 +227,7 @@ class AwsS3ConnectorArgs:
     @pulumi.getter(name="maskPii")
     def mask_pii(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to mask personally identifiable information in the logs.
+        Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         """
         return pulumi.get(self, "mask_pii")
 
@@ -226,6 +246,18 @@ class AwsS3ConnectorArgs:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="outputFormat")
+    def output_format(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+        """
+        return pulumi.get(self, "output_format")
+
+    @output_format.setter
+    def output_format(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "output_format", value)
 
     @_builtins.property
     @pulumi.getter(name="roleArn")
@@ -272,11 +304,13 @@ class _AwsS3ConnectorState:
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['AwsS3ConnectorAuditFilterArgs']]]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  external_id: pulumi.Input[Optional[_builtins.str]] = None,
                  mask_pii: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 output_format: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  role_arn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -290,11 +324,13 @@ class _AwsS3ConnectorState:
         :param pulumi.Input[Sequence[pulumi.Input['AwsS3ConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] auth_type: The authentication type to use.
         :param pulumi.Input[_builtins.str] bucket: The AWS S3 bucket. This bucket should already exist for the connector to work.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] external_id: The external ID to use when assuming the role.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
+        :param pulumi.Input[_builtins.str] output_format: The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] region: The AWS S3 region, e.g. `us-east-1`.
         :param pulumi.Input[_builtins.str] role_arn: The Amazon Resource Name (ARN) of the role to assume.
@@ -311,6 +347,8 @@ class _AwsS3ConnectorState:
             pulumi.set(__self__, "auth_type", auth_type)
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if disabled is not None:
@@ -321,6 +359,8 @@ class _AwsS3ConnectorState:
             pulumi.set(__self__, "mask_pii", mask_pii)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if output_format is not None:
+            pulumi.set(__self__, "output_format", output_format)
         if project_id is not None:
             pulumi.set(__self__, "project_id", project_id)
         if region is not None:
@@ -393,6 +433,18 @@ class _AwsS3ConnectorState:
         pulumi.set(self, "bucket", value)
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -432,7 +484,7 @@ class _AwsS3ConnectorState:
     @pulumi.getter(name="maskPii")
     def mask_pii(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to mask personally identifiable information in the logs.
+        Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         """
         return pulumi.get(self, "mask_pii")
 
@@ -451,6 +503,18 @@ class _AwsS3ConnectorState:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="outputFormat")
+    def output_format(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+        """
+        return pulumi.get(self, "output_format")
+
+    @output_format.setter
+    def output_format(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "output_format", value)
 
     @_builtins.property
     @pulumi.getter(name="projectId")
@@ -524,11 +588,13 @@ class AwsS3Connector(pulumi.CustomResource):
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AwsS3ConnectorAuditFilterArgs', 'AwsS3ConnectorAuditFilterArgsDict', 'outputs.AwsS3ConnectorAuditFilter']]]]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  external_id: pulumi.Input[Optional[_builtins.str]] = None,
                  mask_pii: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 output_format: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  role_arn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -546,11 +612,13 @@ class AwsS3Connector(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['AwsS3ConnectorAuditFilterArgs', 'AwsS3ConnectorAuditFilterArgsDict', 'outputs.AwsS3ConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] auth_type: The authentication type to use.
         :param pulumi.Input[_builtins.str] bucket: The AWS S3 bucket. This bucket should already exist for the connector to work.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] external_id: The external ID to use when assuming the role.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
+        :param pulumi.Input[_builtins.str] output_format: The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] region: The AWS S3 region, e.g. `us-east-1`.
         :param pulumi.Input[_builtins.str] role_arn: The Amazon Resource Name (ARN) of the role to assume.
@@ -587,11 +655,13 @@ class AwsS3Connector(pulumi.CustomResource):
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AwsS3ConnectorAuditFilterArgs', 'AwsS3ConnectorAuditFilterArgsDict', 'outputs.AwsS3ConnectorAuditFilter']]]]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  external_id: pulumi.Input[Optional[_builtins.str]] = None,
                  mask_pii: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 output_format: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  role_arn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -613,11 +683,13 @@ class AwsS3Connector(pulumi.CustomResource):
             if bucket is None and not opts.urn:
                 raise TypeError("Missing required property 'bucket'")
             __props__.__dict__["bucket"] = bucket
+            __props__.__dict__["company_audits_disabled"] = company_audits_disabled
             __props__.__dict__["description"] = description
             __props__.__dict__["disabled"] = disabled
             __props__.__dict__["external_id"] = external_id
             __props__.__dict__["mask_pii"] = mask_pii
             __props__.__dict__["name"] = name
+            __props__.__dict__["output_format"] = output_format
             if project_id is None and not opts.urn:
                 raise TypeError("Missing required property 'project_id'")
             __props__.__dict__["project_id"] = project_id
@@ -644,11 +716,13 @@ class AwsS3Connector(pulumi.CustomResource):
             audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AwsS3ConnectorAuditFilterArgs', 'AwsS3ConnectorAuditFilterArgsDict', 'outputs.AwsS3ConnectorAuditFilter']]]]] = None,
             auth_type: pulumi.Input[Optional[_builtins.str]] = None,
             bucket: pulumi.Input[Optional[_builtins.str]] = None,
+            company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             external_id: pulumi.Input[Optional[_builtins.str]] = None,
             mask_pii: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            output_format: pulumi.Input[Optional[_builtins.str]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             role_arn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -666,11 +740,13 @@ class AwsS3Connector(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['AwsS3ConnectorAuditFilterArgs', 'AwsS3ConnectorAuditFilterArgsDict', 'outputs.AwsS3ConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] auth_type: The authentication type to use.
         :param pulumi.Input[_builtins.str] bucket: The AWS S3 bucket. This bucket should already exist for the connector to work.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] external_id: The external ID to use when assuming the role.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
+        :param pulumi.Input[_builtins.str] output_format: The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] region: The AWS S3 region, e.g. `us-east-1`.
         :param pulumi.Input[_builtins.str] role_arn: The Amazon Resource Name (ARN) of the role to assume.
@@ -686,11 +762,13 @@ class AwsS3Connector(pulumi.CustomResource):
         __props__.__dict__["audit_filters"] = audit_filters
         __props__.__dict__["auth_type"] = auth_type
         __props__.__dict__["bucket"] = bucket
+        __props__.__dict__["company_audits_disabled"] = company_audits_disabled
         __props__.__dict__["description"] = description
         __props__.__dict__["disabled"] = disabled
         __props__.__dict__["external_id"] = external_id
         __props__.__dict__["mask_pii"] = mask_pii
         __props__.__dict__["name"] = name
+        __props__.__dict__["output_format"] = output_format
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["region"] = region
         __props__.__dict__["role_arn"] = role_arn
@@ -739,6 +817,14 @@ class AwsS3Connector(pulumi.CustomResource):
         return pulumi.get(self, "bucket")
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Output[_builtins.str]:
         """
@@ -766,7 +852,7 @@ class AwsS3Connector(pulumi.CustomResource):
     @pulumi.getter(name="maskPii")
     def mask_pii(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to mask personally identifiable information in the logs.
+        Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         """
         return pulumi.get(self, "mask_pii")
 
@@ -777,6 +863,14 @@ class AwsS3Connector(pulumi.CustomResource):
         A custom name for your connector.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="outputFormat")
+    def output_format(self) -> pulumi.Output[_builtins.str]:
+        """
+        The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+        """
+        return pulumi.get(self, "output_format")
 
     @_builtins.property
     @pulumi.getter(name="projectId")

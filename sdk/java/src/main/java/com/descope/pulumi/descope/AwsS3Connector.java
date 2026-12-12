@@ -93,6 +93,20 @@ public class AwsS3Connector extends com.pulumi.resources.CustomResource {
         return this.bucket;
     }
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     * 
+     */
+    @Export(name="companyAuditsDisabled", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> companyAuditsDisabled;
+
+    /**
+     * @return Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     * 
+     */
+    public Output<Boolean> companyAuditsDisabled() {
+        return this.companyAuditsDisabled;
+    }
+    /**
      * A description of what your connector is used for.
      * 
      */
@@ -135,14 +149,14 @@ public class AwsS3Connector extends com.pulumi.resources.CustomResource {
         return this.externalId;
     }
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      * 
      */
     @Export(name="maskPii", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> maskPii;
 
     /**
-     * @return Whether to mask personally identifiable information in the logs.
+     * @return Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      * 
      */
     public Output<Boolean> maskPii() {
@@ -161,6 +175,20 @@ public class AwsS3Connector extends com.pulumi.resources.CustomResource {
      */
     public Output<String> name() {
         return this.name;
+    }
+    /**
+     * The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+     * 
+     */
+    @Export(name="outputFormat", refs={String.class}, tree="[0]")
+    private Output<String> outputFormat;
+
+    /**
+     * @return The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+     * 
+     */
+    public Output<String> outputFormat() {
+        return this.outputFormat;
     }
     /**
      * The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.

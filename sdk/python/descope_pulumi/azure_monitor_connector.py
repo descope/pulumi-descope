@@ -29,6 +29,7 @@ class AzureMonitorConnectorArgs:
                  tenant_id: pulumi.Input[_builtins.str],
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['AzureMonitorConnectorAuditFilterArgs']]]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  mask_pii: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -46,6 +47,7 @@ class AzureMonitorConnectorArgs:
         :param pulumi.Input[_builtins.str] tenant_id: The Microsoft Entra tenant ID of the application that Descope authenticates as.
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input['AzureMonitorConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
@@ -63,6 +65,8 @@ class AzureMonitorConnectorArgs:
             pulumi.set(__self__, "audit_enabled", audit_enabled)
         if audit_filters is not None:
             pulumi.set(__self__, "audit_filters", audit_filters)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if disabled is not None:
@@ -173,6 +177,18 @@ class AzureMonitorConnectorArgs:
         pulumi.set(self, "audit_filters", value)
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -252,6 +268,7 @@ class _AzureMonitorConnectorState:
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['AzureMonitorConnectorAuditFilterArgs']]]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  dcr_immutable_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -269,6 +286,7 @@ class _AzureMonitorConnectorState:
         :param pulumi.Input[Sequence[pulumi.Input['AzureMonitorConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] client_id: The client ID of the Entra application that Descope authenticates as.
         :param pulumi.Input[_builtins.str] client_secret: A client secret of the Entra application. Entra client secrets expire, so update this value before the secret does.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] dcr_immutable_id: The immutable ID of the OTLP-enabled data collection rule, in the form dcr-\\n\\n.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -288,6 +306,8 @@ class _AzureMonitorConnectorState:
             pulumi.set(__self__, "client_id", client_id)
         if client_secret is not None:
             pulumi.set(__self__, "client_secret", client_secret)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if dcr_immutable_id is not None:
             pulumi.set(__self__, "dcr_immutable_id", dcr_immutable_id)
         if description is not None:
@@ -356,6 +376,18 @@ class _AzureMonitorConnectorState:
     @client_secret.setter
     def client_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "client_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
 
     @_builtins.property
     @pulumi.getter(name="dcrImmutableId")
@@ -488,6 +520,7 @@ class AzureMonitorConnector(pulumi.CustomResource):
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AzureMonitorConnectorAuditFilterArgs', 'AzureMonitorConnectorAuditFilterArgsDict', 'outputs.AzureMonitorConnectorAuditFilter']]]]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  dcr_immutable_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -509,6 +542,7 @@ class AzureMonitorConnector(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['AzureMonitorConnectorAuditFilterArgs', 'AzureMonitorConnectorAuditFilterArgsDict', 'outputs.AzureMonitorConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] client_id: The client ID of the Entra application that Descope authenticates as.
         :param pulumi.Input[_builtins.str] client_secret: A client secret of the Entra application. Entra client secrets expire, so update this value before the secret does.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] dcr_immutable_id: The immutable ID of the OTLP-enabled data collection rule, in the form dcr-\\n\\n.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -549,6 +583,7 @@ class AzureMonitorConnector(pulumi.CustomResource):
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AzureMonitorConnectorAuditFilterArgs', 'AzureMonitorConnectorAuditFilterArgsDict', 'outputs.AzureMonitorConnectorAuditFilter']]]]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  dcr_immutable_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -576,6 +611,7 @@ class AzureMonitorConnector(pulumi.CustomResource):
             if client_secret is None and not opts.urn:
                 raise TypeError("Missing required property 'client_secret'")
             __props__.__dict__["client_secret"] = None if client_secret is None else pulumi.Output.secret(client_secret)
+            __props__.__dict__["company_audits_disabled"] = company_audits_disabled
             if dcr_immutable_id is None and not opts.urn:
                 raise TypeError("Missing required property 'dcr_immutable_id'")
             __props__.__dict__["dcr_immutable_id"] = dcr_immutable_id
@@ -610,6 +646,7 @@ class AzureMonitorConnector(pulumi.CustomResource):
             audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AzureMonitorConnectorAuditFilterArgs', 'AzureMonitorConnectorAuditFilterArgsDict', 'outputs.AzureMonitorConnectorAuditFilter']]]]] = None,
             client_id: pulumi.Input[Optional[_builtins.str]] = None,
             client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+            company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             dcr_immutable_id: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -631,6 +668,7 @@ class AzureMonitorConnector(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['AzureMonitorConnectorAuditFilterArgs', 'AzureMonitorConnectorAuditFilterArgsDict', 'outputs.AzureMonitorConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] client_id: The client ID of the Entra application that Descope authenticates as.
         :param pulumi.Input[_builtins.str] client_secret: A client secret of the Entra application. Entra client secrets expire, so update this value before the secret does.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] dcr_immutable_id: The immutable ID of the OTLP-enabled data collection rule, in the form dcr-\\n\\n.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -650,6 +688,7 @@ class AzureMonitorConnector(pulumi.CustomResource):
         __props__.__dict__["audit_filters"] = audit_filters
         __props__.__dict__["client_id"] = client_id
         __props__.__dict__["client_secret"] = client_secret
+        __props__.__dict__["company_audits_disabled"] = company_audits_disabled
         __props__.__dict__["dcr_immutable_id"] = dcr_immutable_id
         __props__.__dict__["description"] = description
         __props__.__dict__["disabled"] = disabled
@@ -693,6 +732,14 @@ class AzureMonitorConnector(pulumi.CustomResource):
         A client secret of the Entra application. Entra client secrets expire, so update this value before the secret does.
         """
         return pulumi.get(self, "client_secret")
+
+    @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
 
     @_builtins.property
     @pulumi.getter(name="dcrImmutableId")

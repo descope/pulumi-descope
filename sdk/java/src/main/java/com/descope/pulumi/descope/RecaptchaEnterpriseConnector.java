@@ -190,6 +190,20 @@ public class RecaptchaEnterpriseConnector extends com.pulumi.resources.CustomRes
     public Output<String> siteKey() {
         return this.siteKey;
     }
+    /**
+     * Whether the connector should send all requests from specific static IPs.
+     * 
+     */
+    @Export(name="useStaticIps", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> useStaticIps;
+
+    /**
+     * @return Whether the connector should send all requests from specific static IPs.
+     * 
+     */
+    public Output<Boolean> useStaticIps() {
+        return this.useStaticIps;
+    }
 
     /**
      *

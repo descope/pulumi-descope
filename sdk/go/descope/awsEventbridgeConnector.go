@@ -24,6 +24,8 @@ type AwsEventbridgeConnector struct {
 	AuditFilters AwsEventbridgeConnectorAuditFilterArrayOutput `pulumi:"auditFilters"`
 	// The authentication type to use.
 	AuthType pulumi.StringOutput `pulumi:"authType"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolOutput `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// The detail type for the EventBridge event. This is a free-form string used to identify the event type, e.g. `descope.audit.event`.
@@ -34,7 +36,7 @@ type AwsEventbridgeConnector struct {
 	EventBusName pulumi.StringOutput `pulumi:"eventBusName"`
 	// The external ID to use when assuming the role.
 	ExternalId pulumi.StringOutput `pulumi:"externalId"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolOutput `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -116,6 +118,8 @@ type awsEventbridgeConnectorState struct {
 	AuditFilters []AwsEventbridgeConnectorAuditFilter `pulumi:"auditFilters"`
 	// The authentication type to use.
 	AuthType *string `pulumi:"authType"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// The detail type for the EventBridge event. This is a free-form string used to identify the event type, e.g. `descope.audit.event`.
@@ -126,7 +130,7 @@ type awsEventbridgeConnectorState struct {
 	EventBusName *string `pulumi:"eventBusName"`
 	// The external ID to use when assuming the role.
 	ExternalId *string `pulumi:"externalId"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name *string `pulumi:"name"`
@@ -153,6 +157,8 @@ type AwsEventbridgeConnectorState struct {
 	AuditFilters AwsEventbridgeConnectorAuditFilterArrayInput
 	// The authentication type to use.
 	AuthType pulumi.StringPtrInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// The detail type for the EventBridge event. This is a free-form string used to identify the event type, e.g. `descope.audit.event`.
@@ -163,7 +169,7 @@ type AwsEventbridgeConnectorState struct {
 	EventBusName pulumi.StringPtrInput
 	// The external ID to use when assuming the role.
 	ExternalId pulumi.StringPtrInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// A custom name for your connector.
 	Name pulumi.StringPtrInput
@@ -194,6 +200,8 @@ type awsEventbridgeConnectorArgs struct {
 	AuditFilters []AwsEventbridgeConnectorAuditFilter `pulumi:"auditFilters"`
 	// The authentication type to use.
 	AuthType *string `pulumi:"authType"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// The detail type for the EventBridge event. This is a free-form string used to identify the event type, e.g. `descope.audit.event`.
@@ -204,7 +212,7 @@ type awsEventbridgeConnectorArgs struct {
 	EventBusName string `pulumi:"eventBusName"`
 	// The external ID to use when assuming the role.
 	ExternalId *string `pulumi:"externalId"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name *string `pulumi:"name"`
@@ -232,6 +240,8 @@ type AwsEventbridgeConnectorArgs struct {
 	AuditFilters AwsEventbridgeConnectorAuditFilterArrayInput
 	// The authentication type to use.
 	AuthType pulumi.StringPtrInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// The detail type for the EventBridge event. This is a free-form string used to identify the event type, e.g. `descope.audit.event`.
@@ -242,7 +252,7 @@ type AwsEventbridgeConnectorArgs struct {
 	EventBusName pulumi.StringInput
 	// The external ID to use when assuming the role.
 	ExternalId pulumi.StringPtrInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// A custom name for your connector.
 	Name pulumi.StringPtrInput
@@ -367,6 +377,11 @@ func (o AwsEventbridgeConnectorOutput) AuthType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AwsEventbridgeConnector) pulumi.StringOutput { return v.AuthType }).(pulumi.StringOutput)
 }
 
+// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+func (o AwsEventbridgeConnectorOutput) CompanyAuditsDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *AwsEventbridgeConnector) pulumi.BoolOutput { return v.CompanyAuditsDisabled }).(pulumi.BoolOutput)
+}
+
 // A description of what your connector is used for.
 func (o AwsEventbridgeConnectorOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *AwsEventbridgeConnector) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
@@ -392,7 +407,7 @@ func (o AwsEventbridgeConnectorOutput) ExternalId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AwsEventbridgeConnector) pulumi.StringOutput { return v.ExternalId }).(pulumi.StringOutput)
 }
 
-// Whether to mask personally identifiable information in the logs.
+// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 func (o AwsEventbridgeConnectorOutput) MaskPii() pulumi.BoolOutput {
 	return o.ApplyT(func(v *AwsEventbridgeConnector) pulumi.BoolOutput { return v.MaskPii }).(pulumi.BoolOutput)
 }

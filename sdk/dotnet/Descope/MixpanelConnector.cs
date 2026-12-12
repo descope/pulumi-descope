@@ -35,6 +35,12 @@ namespace Descope.Pulumi.Descope
         public Output<ImmutableArray<Outputs.MixpanelConnectorAuditFilter>> AuditFilters { get; private set; } = null!;
 
         /// <summary>
+        /// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        /// </summary>
+        [Output("companyAuditsDisabled")]
+        public Output<bool> CompanyAuditsDisabled { get; private set; } = null!;
+
+        /// <summary>
         /// The unique identifier for your Mixpanel project.
         /// </summary>
         [Output("configProjectId")]
@@ -193,6 +199,12 @@ namespace Descope.Pulumi.Descope
         }
 
         /// <summary>
+        /// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        /// </summary>
+        [Input("companyAuditsDisabled")]
+        public Input<bool>? CompanyAuditsDisabled { get; set; }
+
+        /// <summary>
         /// The unique identifier for your Mixpanel project.
         /// </summary>
         [Input("configProjectId")]
@@ -315,6 +327,12 @@ namespace Descope.Pulumi.Descope
             get => _auditFilters ?? (_auditFilters = new InputList<Inputs.MixpanelConnectorAuditFilterGetArgs>());
             set => _auditFilters = value;
         }
+
+        /// <summary>
+        /// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        /// </summary>
+        [Input("companyAuditsDisabled")]
+        public Input<bool>? CompanyAuditsDisabled { get; set; }
 
         /// <summary>
         /// The unique identifier for your Mixpanel project.

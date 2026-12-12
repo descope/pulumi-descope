@@ -12,6 +12,7 @@ import com.descope.pulumi.descope.outputs.InboundAppConnectionsScope;
 import com.descope.pulumi.descope.outputs.InboundAppPermissionsScope;
 import com.descope.pulumi.descope.outputs.InboundAppScopeClaimMapping;
 import com.descope.pulumi.descope.outputs.InboundAppSessionSettings;
+import com.descope.pulumi.descope.outputs.InboundAppTokenHookSettings;
 import com.descope.pulumi.descope.outputs.InboundAppWorkloadClientAssertion;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
@@ -522,6 +523,20 @@ public class InboundApp extends com.pulumi.resources.CustomResource {
      */
     public Output<Boolean> tokenExchangeDisabled() {
         return this.tokenExchangeDisabled;
+    }
+    /**
+     * A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+     * 
+     */
+    @Export(name="tokenHookSettings", refs={InboundAppTokenHookSettings.class}, tree="[0]")
+    private Output<InboundAppTokenHookSettings> tokenHookSettings;
+
+    /**
+     * @return A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+     * 
+     */
+    public Output<InboundAppTokenHookSettings> tokenHookSettings() {
+        return this.tokenHookSettings;
     }
     /**
      * The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `clientAuthMethod` is `workloadIdentity`.

@@ -22,13 +22,15 @@ type PendoConnector struct {
 	AuditFilters PendoConnectorAuditFilterArrayOutput `pulumi:"auditFilters"`
 	// The Pendo regional domain to send logs to. Default is the US region, `https://data.pendo.io`. Customers in other regions must set this accordingly.
 	BaseUrl pulumi.StringOutput `pulumi:"baseUrl"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolOutput `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled pulumi.BoolOutput `pulumi:"disabled"`
 	// The secret Pendo integration key Descope should use.
 	IntegrationKey pulumi.StringOutput `pulumi:"integrationKey"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolOutput `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -87,13 +89,15 @@ type pendoConnectorState struct {
 	AuditFilters []PendoConnectorAuditFilter `pulumi:"auditFilters"`
 	// The Pendo regional domain to send logs to. Default is the US region, `https://data.pendo.io`. Customers in other regions must set this accordingly.
 	BaseUrl *string `pulumi:"baseUrl"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled *bool `pulumi:"disabled"`
 	// The secret Pendo integration key Descope should use.
 	IntegrationKey *string `pulumi:"integrationKey"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name *string `pulumi:"name"`
@@ -110,13 +114,15 @@ type PendoConnectorState struct {
 	AuditFilters PendoConnectorAuditFilterArrayInput
 	// The Pendo regional domain to send logs to. Default is the US region, `https://data.pendo.io`. Customers in other regions must set this accordingly.
 	BaseUrl pulumi.StringPtrInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled pulumi.BoolPtrInput
 	// The secret Pendo integration key Descope should use.
 	IntegrationKey pulumi.StringPtrInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// A custom name for your connector.
 	Name pulumi.StringPtrInput
@@ -137,13 +143,15 @@ type pendoConnectorArgs struct {
 	AuditFilters []PendoConnectorAuditFilter `pulumi:"auditFilters"`
 	// The Pendo regional domain to send logs to. Default is the US region, `https://data.pendo.io`. Customers in other regions must set this accordingly.
 	BaseUrl string `pulumi:"baseUrl"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled *bool `pulumi:"disabled"`
 	// The secret Pendo integration key Descope should use.
 	IntegrationKey *string `pulumi:"integrationKey"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name *string `pulumi:"name"`
@@ -161,13 +169,15 @@ type PendoConnectorArgs struct {
 	AuditFilters PendoConnectorAuditFilterArrayInput
 	// The Pendo regional domain to send logs to. Default is the US region, `https://data.pendo.io`. Customers in other regions must set this accordingly.
 	BaseUrl pulumi.StringInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled pulumi.BoolPtrInput
 	// The secret Pendo integration key Descope should use.
 	IntegrationKey pulumi.StringPtrInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// A custom name for your connector.
 	Name pulumi.StringPtrInput
@@ -279,6 +289,11 @@ func (o PendoConnectorOutput) BaseUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *PendoConnector) pulumi.StringOutput { return v.BaseUrl }).(pulumi.StringOutput)
 }
 
+// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+func (o PendoConnectorOutput) CompanyAuditsDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *PendoConnector) pulumi.BoolOutput { return v.CompanyAuditsDisabled }).(pulumi.BoolOutput)
+}
+
 // A description of what your connector is used for.
 func (o PendoConnectorOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *PendoConnector) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
@@ -294,7 +309,7 @@ func (o PendoConnectorOutput) IntegrationKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *PendoConnector) pulumi.StringOutput { return v.IntegrationKey }).(pulumi.StringOutput)
 }
 
-// Whether to mask personally identifiable information in the logs.
+// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 func (o PendoConnectorOutput) MaskPii() pulumi.BoolOutput {
 	return o.ApplyT(func(v *PendoConnector) pulumi.BoolOutput { return v.MaskPii }).(pulumi.BoolOutput)
 }

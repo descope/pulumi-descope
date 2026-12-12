@@ -22,13 +22,15 @@ type CoralogixConnector struct {
 	AuditFilters CoralogixConnectorAuditFilterArrayOutput `pulumi:"auditFilters"`
 	// Bearer token issued by Coralogix as Send-Your-Data API key
 	BearerToken pulumi.StringOutput `pulumi:"bearerToken"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolOutput `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled pulumi.BoolOutput `pulumi:"disabled"`
 	// The ingress OpenTelemetry endpoint URL.
 	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolOutput `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -90,13 +92,15 @@ type coralogixConnectorState struct {
 	AuditFilters []CoralogixConnectorAuditFilter `pulumi:"auditFilters"`
 	// Bearer token issued by Coralogix as Send-Your-Data API key
 	BearerToken *string `pulumi:"bearerToken"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled *bool `pulumi:"disabled"`
 	// The ingress OpenTelemetry endpoint URL.
 	Endpoint *string `pulumi:"endpoint"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name *string `pulumi:"name"`
@@ -113,13 +117,15 @@ type CoralogixConnectorState struct {
 	AuditFilters CoralogixConnectorAuditFilterArrayInput
 	// Bearer token issued by Coralogix as Send-Your-Data API key
 	BearerToken pulumi.StringPtrInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled pulumi.BoolPtrInput
 	// The ingress OpenTelemetry endpoint URL.
 	Endpoint pulumi.StringPtrInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// A custom name for your connector.
 	Name pulumi.StringPtrInput
@@ -140,13 +146,15 @@ type coralogixConnectorArgs struct {
 	AuditFilters []CoralogixConnectorAuditFilter `pulumi:"auditFilters"`
 	// Bearer token issued by Coralogix as Send-Your-Data API key
 	BearerToken string `pulumi:"bearerToken"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled *bool `pulumi:"disabled"`
 	// The ingress OpenTelemetry endpoint URL.
 	Endpoint string `pulumi:"endpoint"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name *string `pulumi:"name"`
@@ -164,13 +172,15 @@ type CoralogixConnectorArgs struct {
 	AuditFilters CoralogixConnectorAuditFilterArrayInput
 	// Bearer token issued by Coralogix as Send-Your-Data API key
 	BearerToken pulumi.StringInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled pulumi.BoolPtrInput
 	// The ingress OpenTelemetry endpoint URL.
 	Endpoint pulumi.StringInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// A custom name for your connector.
 	Name pulumi.StringPtrInput
@@ -282,6 +292,11 @@ func (o CoralogixConnectorOutput) BearerToken() pulumi.StringOutput {
 	return o.ApplyT(func(v *CoralogixConnector) pulumi.StringOutput { return v.BearerToken }).(pulumi.StringOutput)
 }
 
+// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+func (o CoralogixConnectorOutput) CompanyAuditsDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *CoralogixConnector) pulumi.BoolOutput { return v.CompanyAuditsDisabled }).(pulumi.BoolOutput)
+}
+
 // A description of what your connector is used for.
 func (o CoralogixConnectorOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *CoralogixConnector) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
@@ -297,7 +312,7 @@ func (o CoralogixConnectorOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *CoralogixConnector) pulumi.StringOutput { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Whether to mask personally identifiable information in the logs.
+// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 func (o CoralogixConnectorOutput) MaskPii() pulumi.BoolOutput {
 	return o.ApplyT(func(v *CoralogixConnector) pulumi.BoolOutput { return v.MaskPii }).(pulumi.BoolOutput)
 }

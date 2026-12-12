@@ -58,6 +58,10 @@ export class AwsS3Connector extends pulumi.CustomResource {
      */
     declare public readonly bucket: pulumi.Output<string>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    declare public readonly companyAuditsDisabled: pulumi.Output<boolean>;
+    /**
      * A description of what your connector is used for.
      */
     declare public readonly description: pulumi.Output<string>;
@@ -70,13 +74,17 @@ export class AwsS3Connector extends pulumi.CustomResource {
      */
     declare public readonly externalId: pulumi.Output<string>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     declare public readonly maskPii: pulumi.Output<boolean>;
     /**
      * A custom name for your connector.
      */
     declare public readonly name: pulumi.Output<string>;
+    /**
+     * The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+     */
+    declare public readonly outputFormat: pulumi.Output<string>;
     /**
      * The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
      */
@@ -116,11 +124,13 @@ export class AwsS3Connector extends pulumi.CustomResource {
             resourceInputs["auditFilters"] = state?.auditFilters;
             resourceInputs["authType"] = state?.authType;
             resourceInputs["bucket"] = state?.bucket;
+            resourceInputs["companyAuditsDisabled"] = state?.companyAuditsDisabled;
             resourceInputs["description"] = state?.description;
             resourceInputs["disabled"] = state?.disabled;
             resourceInputs["externalId"] = state?.externalId;
             resourceInputs["maskPii"] = state?.maskPii;
             resourceInputs["name"] = state?.name;
+            resourceInputs["outputFormat"] = state?.outputFormat;
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["region"] = state?.region;
             resourceInputs["roleArn"] = state?.roleArn;
@@ -142,11 +152,13 @@ export class AwsS3Connector extends pulumi.CustomResource {
             resourceInputs["auditFilters"] = args?.auditFilters;
             resourceInputs["authType"] = args?.authType;
             resourceInputs["bucket"] = args?.bucket;
+            resourceInputs["companyAuditsDisabled"] = args?.companyAuditsDisabled;
             resourceInputs["description"] = args?.description;
             resourceInputs["disabled"] = args?.disabled;
             resourceInputs["externalId"] = args?.externalId;
             resourceInputs["maskPii"] = args?.maskPii;
             resourceInputs["name"] = args?.name;
+            resourceInputs["outputFormat"] = args?.outputFormat;
             resourceInputs["projectId"] = args?.projectId;
             resourceInputs["region"] = args?.region;
             resourceInputs["roleArn"] = args?.roleArn;
@@ -185,6 +197,10 @@ export interface AwsS3ConnectorState {
      */
     bucket?: pulumi.Input<string | undefined>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
+    /**
      * A description of what your connector is used for.
      */
     description?: pulumi.Input<string | undefined>;
@@ -197,13 +213,17 @@ export interface AwsS3ConnectorState {
      */
     externalId?: pulumi.Input<string | undefined>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     maskPii?: pulumi.Input<boolean | undefined>;
     /**
      * A custom name for your connector.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+     */
+    outputFormat?: pulumi.Input<string | undefined>;
     /**
      * The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
      */
@@ -251,6 +271,10 @@ export interface AwsS3ConnectorArgs {
      */
     bucket: pulumi.Input<string>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
+    /**
      * A description of what your connector is used for.
      */
     description?: pulumi.Input<string | undefined>;
@@ -263,13 +287,17 @@ export interface AwsS3ConnectorArgs {
      */
     externalId?: pulumi.Input<string | undefined>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     maskPii?: pulumi.Input<boolean | undefined>;
     /**
      * A custom name for your connector.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+     */
+    outputFormat?: pulumi.Input<string | undefined>;
     /**
      * The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
      */

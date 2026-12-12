@@ -52,6 +52,7 @@ class InboundAppArgs:
                  session_settings: pulumi.Input[Optional['InboundAppSessionSettingsArgs']] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  token_exchange_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 token_hook_settings: pulumi.Input[Optional['InboundAppTokenHookSettingsArgs']] = None,
                  workload_client_assertions: pulumi.Input[Optional[Sequence[pulumi.Input['InboundAppWorkloadClientAssertionArgs']]]] = None):
         """
         The set of arguments for constructing a InboundApp resource.
@@ -87,6 +88,7 @@ class InboundAppArgs:
         :param pulumi.Input['InboundAppSessionSettingsArgs'] session_settings: Custom session management settings for this inbound app, overriding the project defaults.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Labels for this inbound app, matched by policy rules through `client.tags` conditions. Up to 100 tags, each up to 100 bytes. Setting this replaces any tags set elsewhere, such as in the console.
         :param pulumi.Input[_builtins.bool] token_exchange_disabled: Disables the `urn:ietf:params:oauth:grant-type:token-exchange` grant type for this inbound app. When omitted, the current setting is kept, and a new app has the grant type enabled.
+        :param pulumi.Input['InboundAppTokenHookSettingsArgs'] token_hook_settings: A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flow_id` to an empty string and leave the other fields unset.
         :param pulumi.Input[Sequence[pulumi.Input['InboundAppWorkloadClientAssertionArgs']]] workload_client_assertions: The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `client_auth_method` is `workloadIdentity`.
         """
         pulumi.set(__self__, "project_id", project_id)
@@ -150,6 +152,8 @@ class InboundAppArgs:
             pulumi.set(__self__, "tags", tags)
         if token_exchange_disabled is not None:
             pulumi.set(__self__, "token_exchange_disabled", token_exchange_disabled)
+        if token_hook_settings is not None:
+            pulumi.set(__self__, "token_hook_settings", token_hook_settings)
         if workload_client_assertions is not None:
             pulumi.set(__self__, "workload_client_assertions", workload_client_assertions)
 
@@ -526,6 +530,18 @@ class InboundAppArgs:
         pulumi.set(self, "token_exchange_disabled", value)
 
     @_builtins.property
+    @pulumi.getter(name="tokenHookSettings")
+    def token_hook_settings(self) -> pulumi.Input[Optional['InboundAppTokenHookSettingsArgs']]:
+        """
+        A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flow_id` to an empty string and leave the other fields unset.
+        """
+        return pulumi.get(self, "token_hook_settings")
+
+    @token_hook_settings.setter
+    def token_hook_settings(self, value: pulumi.Input[Optional['InboundAppTokenHookSettingsArgs']]):
+        pulumi.set(self, "token_hook_settings", value)
+
+    @_builtins.property
     @pulumi.getter(name="workloadClientAssertions")
     def workload_client_assertions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InboundAppWorkloadClientAssertionArgs']]]]:
         """
@@ -572,6 +588,7 @@ class _InboundAppState:
                  session_settings: pulumi.Input[Optional['InboundAppSessionSettingsArgs']] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  token_exchange_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 token_hook_settings: pulumi.Input[Optional['InboundAppTokenHookSettingsArgs']] = None,
                  workload_client_assertions: pulumi.Input[Optional[Sequence[pulumi.Input['InboundAppWorkloadClientAssertionArgs']]]] = None):
         """
         Input properties used for looking up and filtering InboundApp resources.
@@ -607,6 +624,7 @@ class _InboundAppState:
         :param pulumi.Input['InboundAppSessionSettingsArgs'] session_settings: Custom session management settings for this inbound app, overriding the project defaults.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Labels for this inbound app, matched by policy rules through `client.tags` conditions. Up to 100 tags, each up to 100 bytes. Setting this replaces any tags set elsewhere, such as in the console.
         :param pulumi.Input[_builtins.bool] token_exchange_disabled: Disables the `urn:ietf:params:oauth:grant-type:token-exchange` grant type for this inbound app. When omitted, the current setting is kept, and a new app has the grant type enabled.
+        :param pulumi.Input['InboundAppTokenHookSettingsArgs'] token_hook_settings: A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flow_id` to an empty string and leave the other fields unset.
         :param pulumi.Input[Sequence[pulumi.Input['InboundAppWorkloadClientAssertionArgs']]] workload_client_assertions: The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `client_auth_method` is `workloadIdentity`.
         """
         if allowed_tenants is not None:
@@ -671,6 +689,8 @@ class _InboundAppState:
             pulumi.set(__self__, "tags", tags)
         if token_exchange_disabled is not None:
             pulumi.set(__self__, "token_exchange_disabled", token_exchange_disabled)
+        if token_hook_settings is not None:
+            pulumi.set(__self__, "token_hook_settings", token_hook_settings)
         if workload_client_assertions is not None:
             pulumi.set(__self__, "workload_client_assertions", workload_client_assertions)
 
@@ -1047,6 +1067,18 @@ class _InboundAppState:
         pulumi.set(self, "token_exchange_disabled", value)
 
     @_builtins.property
+    @pulumi.getter(name="tokenHookSettings")
+    def token_hook_settings(self) -> pulumi.Input[Optional['InboundAppTokenHookSettingsArgs']]:
+        """
+        A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flow_id` to an empty string and leave the other fields unset.
+        """
+        return pulumi.get(self, "token_hook_settings")
+
+    @token_hook_settings.setter
+    def token_hook_settings(self, value: pulumi.Input[Optional['InboundAppTokenHookSettingsArgs']]):
+        pulumi.set(self, "token_hook_settings", value)
+
+    @_builtins.property
     @pulumi.getter(name="workloadClientAssertions")
     def workload_client_assertions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InboundAppWorkloadClientAssertionArgs']]]]:
         """
@@ -1096,6 +1128,7 @@ class InboundApp(pulumi.CustomResource):
                  session_settings: pulumi.Input[Optional[Union['InboundAppSessionSettingsArgs', 'InboundAppSessionSettingsArgsDict', 'outputs.InboundAppSessionSettings']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  token_exchange_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 token_hook_settings: pulumi.Input[Optional[Union['InboundAppTokenHookSettingsArgs', 'InboundAppTokenHookSettingsArgsDict', 'outputs.InboundAppTokenHookSettings']]] = None,
                  workload_client_assertions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InboundAppWorkloadClientAssertionArgs', 'InboundAppWorkloadClientAssertionArgsDict', 'outputs.InboundAppWorkloadClientAssertion']]]]] = None,
                  __props__=None):
         """
@@ -1167,6 +1200,7 @@ class InboundApp(pulumi.CustomResource):
         :param pulumi.Input[Union['InboundAppSessionSettingsArgs', 'InboundAppSessionSettingsArgsDict', 'outputs.InboundAppSessionSettings']] session_settings: Custom session management settings for this inbound app, overriding the project defaults.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Labels for this inbound app, matched by policy rules through `client.tags` conditions. Up to 100 tags, each up to 100 bytes. Setting this replaces any tags set elsewhere, such as in the console.
         :param pulumi.Input[_builtins.bool] token_exchange_disabled: Disables the `urn:ietf:params:oauth:grant-type:token-exchange` grant type for this inbound app. When omitted, the current setting is kept, and a new app has the grant type enabled.
+        :param pulumi.Input[Union['InboundAppTokenHookSettingsArgs', 'InboundAppTokenHookSettingsArgsDict', 'outputs.InboundAppTokenHookSettings']] token_hook_settings: A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flow_id` to an empty string and leave the other fields unset.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InboundAppWorkloadClientAssertionArgs', 'InboundAppWorkloadClientAssertionArgsDict', 'outputs.InboundAppWorkloadClientAssertion']]]] workload_client_assertions: The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `client_auth_method` is `workloadIdentity`.
         """
         ...
@@ -1257,6 +1291,7 @@ class InboundApp(pulumi.CustomResource):
                  session_settings: pulumi.Input[Optional[Union['InboundAppSessionSettingsArgs', 'InboundAppSessionSettingsArgsDict', 'outputs.InboundAppSessionSettings']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  token_exchange_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 token_hook_settings: pulumi.Input[Optional[Union['InboundAppTokenHookSettingsArgs', 'InboundAppTokenHookSettingsArgsDict', 'outputs.InboundAppTokenHookSettings']]] = None,
                  workload_client_assertions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InboundAppWorkloadClientAssertionArgs', 'InboundAppWorkloadClientAssertionArgsDict', 'outputs.InboundAppWorkloadClientAssertion']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -1300,6 +1335,7 @@ class InboundApp(pulumi.CustomResource):
             __props__.__dict__["session_settings"] = session_settings
             __props__.__dict__["tags"] = tags
             __props__.__dict__["token_exchange_disabled"] = token_exchange_disabled
+            __props__.__dict__["token_hook_settings"] = token_hook_settings
             __props__.__dict__["workload_client_assertions"] = workload_client_assertions
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["clientSecret"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
@@ -1344,6 +1380,7 @@ class InboundApp(pulumi.CustomResource):
             session_settings: pulumi.Input[Optional[Union['InboundAppSessionSettingsArgs', 'InboundAppSessionSettingsArgsDict', 'outputs.InboundAppSessionSettings']]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             token_exchange_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            token_hook_settings: pulumi.Input[Optional[Union['InboundAppTokenHookSettingsArgs', 'InboundAppTokenHookSettingsArgsDict', 'outputs.InboundAppTokenHookSettings']]] = None,
             workload_client_assertions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InboundAppWorkloadClientAssertionArgs', 'InboundAppWorkloadClientAssertionArgsDict', 'outputs.InboundAppWorkloadClientAssertion']]]]] = None) -> 'InboundApp':
         """
         Get an existing InboundApp resource's state with the given name, id, and optional extra
@@ -1383,6 +1420,7 @@ class InboundApp(pulumi.CustomResource):
         :param pulumi.Input[Union['InboundAppSessionSettingsArgs', 'InboundAppSessionSettingsArgsDict', 'outputs.InboundAppSessionSettings']] session_settings: Custom session management settings for this inbound app, overriding the project defaults.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Labels for this inbound app, matched by policy rules through `client.tags` conditions. Up to 100 tags, each up to 100 bytes. Setting this replaces any tags set elsewhere, such as in the console.
         :param pulumi.Input[_builtins.bool] token_exchange_disabled: Disables the `urn:ietf:params:oauth:grant-type:token-exchange` grant type for this inbound app. When omitted, the current setting is kept, and a new app has the grant type enabled.
+        :param pulumi.Input[Union['InboundAppTokenHookSettingsArgs', 'InboundAppTokenHookSettingsArgsDict', 'outputs.InboundAppTokenHookSettings']] token_hook_settings: A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flow_id` to an empty string and leave the other fields unset.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InboundAppWorkloadClientAssertionArgs', 'InboundAppWorkloadClientAssertionArgsDict', 'outputs.InboundAppWorkloadClientAssertion']]]] workload_client_assertions: The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `client_auth_method` is `workloadIdentity`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1420,6 +1458,7 @@ class InboundApp(pulumi.CustomResource):
         __props__.__dict__["session_settings"] = session_settings
         __props__.__dict__["tags"] = tags
         __props__.__dict__["token_exchange_disabled"] = token_exchange_disabled
+        __props__.__dict__["token_hook_settings"] = token_hook_settings
         __props__.__dict__["workload_client_assertions"] = workload_client_assertions
         return InboundApp(resource_name, opts=opts, __props__=__props__)
 
@@ -1670,6 +1709,14 @@ class InboundApp(pulumi.CustomResource):
         Disables the `urn:ietf:params:oauth:grant-type:token-exchange` grant type for this inbound app. When omitted, the current setting is kept, and a new app has the grant type enabled.
         """
         return pulumi.get(self, "token_exchange_disabled")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenHookSettings")
+    def token_hook_settings(self) -> pulumi.Output['outputs.InboundAppTokenHookSettings']:
+        """
+        A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flow_id` to an empty string and leave the other fields unset.
+        """
+        return pulumi.get(self, "token_hook_settings")
 
     @_builtins.property
     @pulumi.getter(name="workloadClientAssertions")

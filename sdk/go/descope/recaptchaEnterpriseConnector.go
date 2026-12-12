@@ -40,6 +40,8 @@ type RecaptchaEnterpriseConnector struct {
 	ProjectId pulumi.StringOutput `pulumi:"projectId"`
 	// The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
 	SiteKey pulumi.StringOutput `pulumi:"siteKey"`
+	// Whether the connector should send all requests from specific static IPs.
+	UseStaticIps pulumi.BoolOutput `pulumi:"useStaticIps"`
 }
 
 // NewRecaptchaEnterpriseConnector registers a new resource with the given unique name, arguments, and options.
@@ -115,6 +117,8 @@ type recaptchaEnterpriseConnectorState struct {
 	ProjectId *string `pulumi:"projectId"`
 	// The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
 	SiteKey *string `pulumi:"siteKey"`
+	// Whether the connector should send all requests from specific static IPs.
+	UseStaticIps *bool `pulumi:"useStaticIps"`
 }
 
 type RecaptchaEnterpriseConnectorState struct {
@@ -142,6 +146,8 @@ type RecaptchaEnterpriseConnectorState struct {
 	ProjectId pulumi.StringPtrInput
 	// The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
 	SiteKey pulumi.StringPtrInput
+	// Whether the connector should send all requests from specific static IPs.
+	UseStaticIps pulumi.BoolPtrInput
 }
 
 func (RecaptchaEnterpriseConnectorState) ElementType() reflect.Type {
@@ -173,6 +179,8 @@ type recaptchaEnterpriseConnectorArgs struct {
 	ProjectId string `pulumi:"projectId"`
 	// The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
 	SiteKey string `pulumi:"siteKey"`
+	// Whether the connector should send all requests from specific static IPs.
+	UseStaticIps *bool `pulumi:"useStaticIps"`
 }
 
 // The set of arguments for constructing a RecaptchaEnterpriseConnector resource.
@@ -201,6 +209,8 @@ type RecaptchaEnterpriseConnectorArgs struct {
 	ProjectId pulumi.StringInput
 	// The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
 	SiteKey pulumi.StringInput
+	// Whether the connector should send all requests from specific static IPs.
+	UseStaticIps pulumi.BoolPtrInput
 }
 
 func (RecaptchaEnterpriseConnectorArgs) ElementType() reflect.Type {
@@ -348,6 +358,11 @@ func (o RecaptchaEnterpriseConnectorOutput) ProjectId() pulumi.StringOutput {
 // The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
 func (o RecaptchaEnterpriseConnectorOutput) SiteKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *RecaptchaEnterpriseConnector) pulumi.StringOutput { return v.SiteKey }).(pulumi.StringOutput)
+}
+
+// Whether the connector should send all requests from specific static IPs.
+func (o RecaptchaEnterpriseConnectorOutput) UseStaticIps() pulumi.BoolOutput {
+	return o.ApplyT(func(v *RecaptchaEnterpriseConnector) pulumi.BoolOutput { return v.UseStaticIps }).(pulumi.BoolOutput)
 }
 
 type RecaptchaEnterpriseConnectorArrayOutput struct{ *pulumi.OutputState }

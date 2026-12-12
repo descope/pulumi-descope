@@ -65,6 +65,20 @@ public class MixpanelConnector extends com.pulumi.resources.CustomResource {
         return this.auditFilters;
     }
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     * 
+     */
+    @Export(name="companyAuditsDisabled", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> companyAuditsDisabled;
+
+    /**
+     * @return Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     * 
+     */
+    public Output<Boolean> companyAuditsDisabled() {
+        return this.companyAuditsDisabled;
+    }
+    /**
      * The unique identifier for your Mixpanel project.
      * 
      */

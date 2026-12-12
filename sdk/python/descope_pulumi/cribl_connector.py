@@ -26,6 +26,7 @@ class CriblConnectorArgs:
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['CriblConnectorAuditFilterArgs']]]] = None,
                  auth_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  mask_pii: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -40,9 +41,10 @@ class CriblConnectorArgs:
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input['CriblConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] auth_token: A shared secret token for authenticating with the Cribl HTTP source. This token is defined on the source and is strongly recommended for security reasons.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.str] source: An optional source identifier for events in Cribl (defaults to 'descope').
         :param pulumi.Input[_builtins.bool] troubleshoot_log_enabled: Whether to send troubleshooting events.
@@ -55,6 +57,8 @@ class CriblConnectorArgs:
             pulumi.set(__self__, "audit_filters", audit_filters)
         if auth_token is not None:
             pulumi.set(__self__, "auth_token", auth_token)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if disabled is not None:
@@ -129,6 +133,18 @@ class CriblConnectorArgs:
         pulumi.set(self, "auth_token", value)
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -156,7 +172,7 @@ class CriblConnectorArgs:
     @pulumi.getter(name="maskPii")
     def mask_pii(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to mask personally identifiable information in the logs.
+        Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         """
         return pulumi.get(self, "mask_pii")
 
@@ -207,6 +223,7 @@ class _CriblConnectorState:
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['CriblConnectorAuditFilterArgs']]]] = None,
                  auth_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  endpoint: pulumi.Input[Optional[_builtins.str]] = None,
@@ -221,10 +238,11 @@ class _CriblConnectorState:
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input['CriblConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] auth_token: A shared secret token for authenticating with the Cribl HTTP source. This token is defined on the source and is strongly recommended for security reasons.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] endpoint: The base URL of your Cribl Stream HTTP source. For Cribl Cloud, the default http source looks something like https://\\n\\n.main.\\n\\n.cribl.cloud:10080. You can also define a custom source (find this in your Cribl Cloud portal under Data Sources). For self-hosted deployments, use https://\\n\\n:10080 or however you have it configured.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] source: An optional source identifier for events in Cribl (defaults to 'descope').
@@ -236,6 +254,8 @@ class _CriblConnectorState:
             pulumi.set(__self__, "audit_filters", audit_filters)
         if auth_token is not None:
             pulumi.set(__self__, "auth_token", auth_token)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if disabled is not None:
@@ -290,6 +310,18 @@ class _CriblConnectorState:
         pulumi.set(self, "auth_token", value)
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -329,7 +361,7 @@ class _CriblConnectorState:
     @pulumi.getter(name="maskPii")
     def mask_pii(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to mask personally identifiable information in the logs.
+        Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         """
         return pulumi.get(self, "mask_pii")
 
@@ -395,6 +427,7 @@ class CriblConnector(pulumi.CustomResource):
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CriblConnectorAuditFilterArgs', 'CriblConnectorAuditFilterArgsDict', 'outputs.CriblConnectorAuditFilter']]]]] = None,
                  auth_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  endpoint: pulumi.Input[Optional[_builtins.str]] = None,
@@ -413,10 +446,11 @@ class CriblConnector(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input[Union['CriblConnectorAuditFilterArgs', 'CriblConnectorAuditFilterArgsDict', 'outputs.CriblConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] auth_token: A shared secret token for authenticating with the Cribl HTTP source. This token is defined on the source and is strongly recommended for security reasons.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] endpoint: The base URL of your Cribl Stream HTTP source. For Cribl Cloud, the default http source looks something like https://\\n\\n.main.\\n\\n.cribl.cloud:10080. You can also define a custom source (find this in your Cribl Cloud portal under Data Sources). For self-hosted deployments, use https://\\n\\n:10080 or however you have it configured.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] source: An optional source identifier for events in Cribl (defaults to 'descope').
@@ -450,6 +484,7 @@ class CriblConnector(pulumi.CustomResource):
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CriblConnectorAuditFilterArgs', 'CriblConnectorAuditFilterArgsDict', 'outputs.CriblConnectorAuditFilter']]]]] = None,
                  auth_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  endpoint: pulumi.Input[Optional[_builtins.str]] = None,
@@ -470,6 +505,7 @@ class CriblConnector(pulumi.CustomResource):
             __props__.__dict__["audit_enabled"] = audit_enabled
             __props__.__dict__["audit_filters"] = audit_filters
             __props__.__dict__["auth_token"] = None if auth_token is None else pulumi.Output.secret(auth_token)
+            __props__.__dict__["company_audits_disabled"] = company_audits_disabled
             __props__.__dict__["description"] = description
             __props__.__dict__["disabled"] = disabled
             if endpoint is None and not opts.urn:
@@ -497,6 +533,7 @@ class CriblConnector(pulumi.CustomResource):
             audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CriblConnectorAuditFilterArgs', 'CriblConnectorAuditFilterArgsDict', 'outputs.CriblConnectorAuditFilter']]]]] = None,
             auth_token: pulumi.Input[Optional[_builtins.str]] = None,
+            company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             endpoint: pulumi.Input[Optional[_builtins.str]] = None,
@@ -515,10 +552,11 @@ class CriblConnector(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input[Union['CriblConnectorAuditFilterArgs', 'CriblConnectorAuditFilterArgsDict', 'outputs.CriblConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] auth_token: A shared secret token for authenticating with the Cribl HTTP source. This token is defined on the source and is strongly recommended for security reasons.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] endpoint: The base URL of your Cribl Stream HTTP source. For Cribl Cloud, the default http source looks something like https://\\n\\n.main.\\n\\n.cribl.cloud:10080. You can also define a custom source (find this in your Cribl Cloud portal under Data Sources). For self-hosted deployments, use https://\\n\\n:10080 or however you have it configured.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] source: An optional source identifier for events in Cribl (defaults to 'descope').
@@ -531,6 +569,7 @@ class CriblConnector(pulumi.CustomResource):
         __props__.__dict__["audit_enabled"] = audit_enabled
         __props__.__dict__["audit_filters"] = audit_filters
         __props__.__dict__["auth_token"] = auth_token
+        __props__.__dict__["company_audits_disabled"] = company_audits_disabled
         __props__.__dict__["description"] = description
         __props__.__dict__["disabled"] = disabled
         __props__.__dict__["endpoint"] = endpoint
@@ -566,6 +605,14 @@ class CriblConnector(pulumi.CustomResource):
         return pulumi.get(self, "auth_token")
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Output[_builtins.str]:
         """
@@ -593,7 +640,7 @@ class CriblConnector(pulumi.CustomResource):
     @pulumi.getter(name="maskPii")
     def mask_pii(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to mask personally identifiable information in the logs.
+        Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         """
         return pulumi.get(self, "mask_pii")
 

@@ -95,6 +95,21 @@ public final class AwsS3ConnectorArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     * 
+     */
+    @Import(name="companyAuditsDisabled")
+    private @Nullable Output<Boolean> companyAuditsDisabled;
+
+    /**
+     * @return Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     * 
+     */
+    public Optional<Output<Boolean>> companyAuditsDisabled() {
+        return Optional.ofNullable(this.companyAuditsDisabled);
+    }
+
+    /**
      * A description of what your connector is used for.
      * 
      */
@@ -140,14 +155,14 @@ public final class AwsS3ConnectorArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      * 
      */
     @Import(name="maskPii")
     private @Nullable Output<Boolean> maskPii;
 
     /**
-     * @return Whether to mask personally identifiable information in the logs.
+     * @return Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      * 
      */
     public Optional<Output<Boolean>> maskPii() {
@@ -167,6 +182,21 @@ public final class AwsS3ConnectorArgs extends com.pulumi.resources.ResourceArgs 
      */
     public Optional<Output<String>> name() {
         return Optional.ofNullable(this.name);
+    }
+
+    /**
+     * The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+     * 
+     */
+    @Import(name="outputFormat")
+    private @Nullable Output<String> outputFormat;
+
+    /**
+     * @return The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+     * 
+     */
+    public Optional<Output<String>> outputFormat() {
+        return Optional.ofNullable(this.outputFormat);
     }
 
     /**
@@ -252,11 +282,13 @@ public final class AwsS3ConnectorArgs extends com.pulumi.resources.ResourceArgs 
         this.auditFilters = $.auditFilters;
         this.authType = $.authType;
         this.bucket = $.bucket;
+        this.companyAuditsDisabled = $.companyAuditsDisabled;
         this.description = $.description;
         this.disabled = $.disabled;
         this.externalId = $.externalId;
         this.maskPii = $.maskPii;
         this.name = $.name;
+        this.outputFormat = $.outputFormat;
         this.projectId = $.projectId;
         this.region = $.region;
         this.roleArn = $.roleArn;
@@ -398,6 +430,27 @@ public final class AwsS3ConnectorArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
+         * @param companyAuditsDisabled Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder companyAuditsDisabled(@Nullable Output<Boolean> companyAuditsDisabled) {
+            $.companyAuditsDisabled = companyAuditsDisabled;
+            return this;
+        }
+
+        /**
+         * @param companyAuditsDisabled Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder companyAuditsDisabled(Boolean companyAuditsDisabled) {
+            return companyAuditsDisabled(Output.of(companyAuditsDisabled));
+        }
+
+        /**
          * @param description A description of what your connector is used for.
          * 
          * @return builder
@@ -461,7 +514,7 @@ public final class AwsS3ConnectorArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param maskPii Whether to mask personally identifiable information in the logs.
+         * @param maskPii Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
          * 
          * @return builder
          * 
@@ -472,7 +525,7 @@ public final class AwsS3ConnectorArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param maskPii Whether to mask personally identifiable information in the logs.
+         * @param maskPii Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
          * 
          * @return builder
          * 
@@ -500,6 +553,27 @@ public final class AwsS3ConnectorArgs extends com.pulumi.resources.ResourceArgs 
          */
         public Builder name(String name) {
             return name(Output.of(name));
+        }
+
+        /**
+         * @param outputFormat The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder outputFormat(@Nullable Output<String> outputFormat) {
+            $.outputFormat = outputFormat;
+            return this;
+        }
+
+        /**
+         * @param outputFormat The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder outputFormat(String outputFormat) {
+            return outputFormat(Output.of(outputFormat));
         }
 
         /**

@@ -50,6 +50,10 @@ export class OpentelemetryConnector extends pulumi.CustomResource {
      */
     declare public readonly authentication: pulumi.Output<outputs.OpentelemetryConnectorAuthentication>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    declare public readonly companyAuditsDisabled: pulumi.Output<boolean>;
+    /**
      * A description of what your connector is used for.
      */
     declare public readonly description: pulumi.Output<string>;
@@ -106,6 +110,7 @@ export class OpentelemetryConnector extends pulumi.CustomResource {
             resourceInputs["auditEnabled"] = state?.auditEnabled;
             resourceInputs["auditFilters"] = state?.auditFilters;
             resourceInputs["authentication"] = state?.authentication;
+            resourceInputs["companyAuditsDisabled"] = state?.companyAuditsDisabled;
             resourceInputs["description"] = state?.description;
             resourceInputs["disabled"] = state?.disabled;
             resourceInputs["endpoint"] = state?.endpoint;
@@ -127,6 +132,7 @@ export class OpentelemetryConnector extends pulumi.CustomResource {
             resourceInputs["auditEnabled"] = args?.auditEnabled;
             resourceInputs["auditFilters"] = args?.auditFilters;
             resourceInputs["authentication"] = args?.authentication;
+            resourceInputs["companyAuditsDisabled"] = args?.companyAuditsDisabled;
             resourceInputs["description"] = args?.description;
             resourceInputs["disabled"] = args?.disabled;
             resourceInputs["endpoint"] = args?.endpoint;
@@ -161,6 +167,10 @@ export interface OpentelemetryConnectorState {
      * Authentication Information
      */
     authentication?: pulumi.Input<inputs.OpentelemetryConnectorAuthentication | undefined>;
+    /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * A description of what your connector is used for.
      */
@@ -219,6 +229,10 @@ export interface OpentelemetryConnectorArgs {
      * Authentication Information
      */
     authentication?: pulumi.Input<inputs.OpentelemetryConnectorAuthentication | undefined>;
+    /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * A description of what your connector is used for.
      */

@@ -26,6 +26,7 @@ class MixpanelConnectorArgs:
                  api_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['MixpanelConnectorAuditFilterArgs']]]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  config_project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -44,6 +45,7 @@ class MixpanelConnectorArgs:
         :param pulumi.Input[_builtins.str] api_secret: The Mixpanel API secret key used for authenticating API requests.
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input['MixpanelConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] config_project_id: The unique identifier for your Mixpanel project.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -63,6 +65,8 @@ class MixpanelConnectorArgs:
             pulumi.set(__self__, "audit_enabled", audit_enabled)
         if audit_filters is not None:
             pulumi.set(__self__, "audit_filters", audit_filters)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if config_project_id is not None:
             pulumi.set(__self__, "config_project_id", config_project_id)
         if description is not None:
@@ -143,6 +147,18 @@ class MixpanelConnectorArgs:
     @audit_filters.setter
     def audit_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['MixpanelConnectorAuditFilterArgs']]]]):
         pulumi.set(self, "audit_filters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
 
     @_builtins.property
     @pulumi.getter(name="configProjectId")
@@ -271,6 +287,7 @@ class _MixpanelConnectorState:
                  api_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['MixpanelConnectorAuditFilterArgs']]]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  config_project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -289,6 +306,7 @@ class _MixpanelConnectorState:
         :param pulumi.Input[_builtins.str] api_secret: The Mixpanel API secret key used for authenticating API requests.
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input['MixpanelConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] config_project_id: The unique identifier for your Mixpanel project.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -308,6 +326,8 @@ class _MixpanelConnectorState:
             pulumi.set(__self__, "audit_enabled", audit_enabled)
         if audit_filters is not None:
             pulumi.set(__self__, "audit_filters", audit_filters)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if config_project_id is not None:
             pulumi.set(__self__, "config_project_id", config_project_id)
         if description is not None:
@@ -368,6 +388,18 @@ class _MixpanelConnectorState:
     @audit_filters.setter
     def audit_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['MixpanelConnectorAuditFilterArgs']]]]):
         pulumi.set(self, "audit_filters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
 
     @_builtins.property
     @pulumi.getter(name="configProjectId")
@@ -523,6 +555,7 @@ class MixpanelConnector(pulumi.CustomResource):
                  api_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MixpanelConnectorAuditFilterArgs', 'MixpanelConnectorAuditFilterArgsDict', 'outputs.MixpanelConnectorAuditFilter']]]]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  config_project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -545,6 +578,7 @@ class MixpanelConnector(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] api_secret: The Mixpanel API secret key used for authenticating API requests.
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input[Union['MixpanelConnectorAuditFilterArgs', 'MixpanelConnectorAuditFilterArgsDict', 'outputs.MixpanelConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] config_project_id: The unique identifier for your Mixpanel project.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -586,6 +620,7 @@ class MixpanelConnector(pulumi.CustomResource):
                  api_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MixpanelConnectorAuditFilterArgs', 'MixpanelConnectorAuditFilterArgsDict', 'outputs.MixpanelConnectorAuditFilter']]]]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  config_project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -610,6 +645,7 @@ class MixpanelConnector(pulumi.CustomResource):
             __props__.__dict__["api_secret"] = None if api_secret is None else pulumi.Output.secret(api_secret)
             __props__.__dict__["audit_enabled"] = audit_enabled
             __props__.__dict__["audit_filters"] = audit_filters
+            __props__.__dict__["company_audits_disabled"] = company_audits_disabled
             __props__.__dict__["config_project_id"] = config_project_id
             __props__.__dict__["description"] = description
             __props__.__dict__["disabled"] = disabled
@@ -641,6 +677,7 @@ class MixpanelConnector(pulumi.CustomResource):
             api_secret: pulumi.Input[Optional[_builtins.str]] = None,
             audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MixpanelConnectorAuditFilterArgs', 'MixpanelConnectorAuditFilterArgsDict', 'outputs.MixpanelConnectorAuditFilter']]]]] = None,
+            company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             config_project_id: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -663,6 +700,7 @@ class MixpanelConnector(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] api_secret: The Mixpanel API secret key used for authenticating API requests.
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input[Union['MixpanelConnectorAuditFilterArgs', 'MixpanelConnectorAuditFilterArgsDict', 'outputs.MixpanelConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] config_project_id: The unique identifier for your Mixpanel project.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -683,6 +721,7 @@ class MixpanelConnector(pulumi.CustomResource):
         __props__.__dict__["api_secret"] = api_secret
         __props__.__dict__["audit_enabled"] = audit_enabled
         __props__.__dict__["audit_filters"] = audit_filters
+        __props__.__dict__["company_audits_disabled"] = company_audits_disabled
         __props__.__dict__["config_project_id"] = config_project_id
         __props__.__dict__["description"] = description
         __props__.__dict__["disabled"] = disabled
@@ -720,6 +759,14 @@ class MixpanelConnector(pulumi.CustomResource):
         Specify which events will be sent to the external audit service (including tenant selection).
         """
         return pulumi.get(self, "audit_filters")
+
+    @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
 
     @_builtins.property
     @pulumi.getter(name="configProjectId")

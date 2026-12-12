@@ -25,6 +25,23 @@ from .aws_ses_email_validation_connector import *
 from .aws_translate_connector import *
 from .azure_monitor_connector import *
 from .bitsight_connector import *
+from .company_audit_webhook_connector import *
+from .company_aws_eventbridge_connector import *
+from .company_aws_s3_connector import *
+from .company_azure_monitor_connector import *
+from .company_coralogix_connector import *
+from .company_cribl_connector import *
+from .company_datadog_connector import *
+from .company_google_cloud_logging_connector import *
+from .company_groundcover_connector import *
+from .company_microsoft_sentinel_connector import *
+from .company_mixpanel_connector import *
+from .company_newrelic_connector import *
+from .company_opentelemetry_connector import *
+from .company_pendo_connector import *
+from .company_snowflake_connector import *
+from .company_splunk_connector import *
+from .company_sumologic_connector import *
 from .coralogix_connector import *
 from .cribl_connector import *
 from .darwinium_connector import *
@@ -297,6 +314,142 @@ _utilities.register(
   "fqn": "descope_pulumi",
   "classes": {
    "descope:index/bitsightConnector:BitsightConnector": "BitsightConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyAuditWebhookConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyAuditWebhookConnector:CompanyAuditWebhookConnector": "CompanyAuditWebhookConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyAwsEventbridgeConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyAwsEventbridgeConnector:CompanyAwsEventbridgeConnector": "CompanyAwsEventbridgeConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyAwsS3Connector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyAwsS3Connector:CompanyAwsS3Connector": "CompanyAwsS3Connector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyAzureMonitorConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyAzureMonitorConnector:CompanyAzureMonitorConnector": "CompanyAzureMonitorConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyCoralogixConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyCoralogixConnector:CompanyCoralogixConnector": "CompanyCoralogixConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyCriblConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyCriblConnector:CompanyCriblConnector": "CompanyCriblConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyDatadogConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyDatadogConnector:CompanyDatadogConnector": "CompanyDatadogConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyGoogleCloudLoggingConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyGoogleCloudLoggingConnector:CompanyGoogleCloudLoggingConnector": "CompanyGoogleCloudLoggingConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyGroundcoverConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyGroundcoverConnector:CompanyGroundcoverConnector": "CompanyGroundcoverConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyMicrosoftSentinelConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyMicrosoftSentinelConnector:CompanyMicrosoftSentinelConnector": "CompanyMicrosoftSentinelConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyMixpanelConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyMixpanelConnector:CompanyMixpanelConnector": "CompanyMixpanelConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyNewrelicConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyNewrelicConnector:CompanyNewrelicConnector": "CompanyNewrelicConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyOpentelemetryConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyOpentelemetryConnector:CompanyOpentelemetryConnector": "CompanyOpentelemetryConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companyPendoConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companyPendoConnector:CompanyPendoConnector": "CompanyPendoConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companySnowflakeConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companySnowflakeConnector:CompanySnowflakeConnector": "CompanySnowflakeConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companySplunkConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companySplunkConnector:CompanySplunkConnector": "CompanySplunkConnector"
+  }
+ },
+ {
+  "pkg": "descope",
+  "mod": "index/companySumologicConnector",
+  "fqn": "descope_pulumi",
+  "classes": {
+   "descope:index/companySumologicConnector:CompanySumologicConnector": "CompanySumologicConnector"
   }
  },
  {

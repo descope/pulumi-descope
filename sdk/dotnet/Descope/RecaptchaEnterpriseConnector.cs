@@ -88,6 +88,12 @@ namespace Descope.Pulumi.Descope
         [Output("siteKey")]
         public Output<string> SiteKey { get; private set; } = null!;
 
+        /// <summary>
+        /// Whether the connector should send all requests from specific static IPs.
+        /// </summary>
+        [Output("useStaticIps")]
+        public Output<bool> UseStaticIps { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a RecaptchaEnterpriseConnector resource with the given unique name, arguments, and options.
@@ -221,6 +227,12 @@ namespace Descope.Pulumi.Descope
         [Input("siteKey", required: true)]
         public Input<string> SiteKey { get; set; } = null!;
 
+        /// <summary>
+        /// Whether the connector should send all requests from specific static IPs.
+        /// </summary>
+        [Input("useStaticIps")]
+        public Input<bool>? UseStaticIps { get; set; }
+
         public RecaptchaEnterpriseConnectorArgs()
         {
         }
@@ -310,6 +322,12 @@ namespace Descope.Pulumi.Descope
         /// </summary>
         [Input("siteKey")]
         public Input<string>? SiteKey { get; set; }
+
+        /// <summary>
+        /// Whether the connector should send all requests from specific static IPs.
+        /// </summary>
+        [Input("useStaticIps")]
+        public Input<bool>? UseStaticIps { get; set; }
 
         public RecaptchaEnterpriseConnectorState()
         {
