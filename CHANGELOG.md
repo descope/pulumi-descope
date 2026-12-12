@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/descope/pulumi-descope/compare/v1.4.0...v1.4.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update minor/patch updates ([#287](https://github.com/descope/pulumi-descope/issues/287)) ([08fbd0d](https://github.com/descope/pulumi-descope/commit/08fbd0dcf01ce99ee44fc39084fd87110b5b802f))
+
 ## [1.4.0](https://github.com/descope/pulumi-descope/compare/v1.3.0...v1.4.0) (2026-12-05)
 
 
