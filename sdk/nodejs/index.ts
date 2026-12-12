@@ -100,6 +100,91 @@ export type BitsightConnector = import("./bitsightConnector").BitsightConnector;
 export const BitsightConnector: typeof import("./bitsightConnector").BitsightConnector = null as any;
 utilities.lazyLoad(exports, ["BitsightConnector"], () => require("./bitsightConnector"));
 
+export { CompanyAuditWebhookConnectorArgs, CompanyAuditWebhookConnectorState } from "./companyAuditWebhookConnector";
+export type CompanyAuditWebhookConnector = import("./companyAuditWebhookConnector").CompanyAuditWebhookConnector;
+export const CompanyAuditWebhookConnector: typeof import("./companyAuditWebhookConnector").CompanyAuditWebhookConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyAuditWebhookConnector"], () => require("./companyAuditWebhookConnector"));
+
+export { CompanyAwsEventbridgeConnectorArgs, CompanyAwsEventbridgeConnectorState } from "./companyAwsEventbridgeConnector";
+export type CompanyAwsEventbridgeConnector = import("./companyAwsEventbridgeConnector").CompanyAwsEventbridgeConnector;
+export const CompanyAwsEventbridgeConnector: typeof import("./companyAwsEventbridgeConnector").CompanyAwsEventbridgeConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyAwsEventbridgeConnector"], () => require("./companyAwsEventbridgeConnector"));
+
+export { CompanyAwsS3ConnectorArgs, CompanyAwsS3ConnectorState } from "./companyAwsS3Connector";
+export type CompanyAwsS3Connector = import("./companyAwsS3Connector").CompanyAwsS3Connector;
+export const CompanyAwsS3Connector: typeof import("./companyAwsS3Connector").CompanyAwsS3Connector = null as any;
+utilities.lazyLoad(exports, ["CompanyAwsS3Connector"], () => require("./companyAwsS3Connector"));
+
+export { CompanyAzureMonitorConnectorArgs, CompanyAzureMonitorConnectorState } from "./companyAzureMonitorConnector";
+export type CompanyAzureMonitorConnector = import("./companyAzureMonitorConnector").CompanyAzureMonitorConnector;
+export const CompanyAzureMonitorConnector: typeof import("./companyAzureMonitorConnector").CompanyAzureMonitorConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyAzureMonitorConnector"], () => require("./companyAzureMonitorConnector"));
+
+export { CompanyCoralogixConnectorArgs, CompanyCoralogixConnectorState } from "./companyCoralogixConnector";
+export type CompanyCoralogixConnector = import("./companyCoralogixConnector").CompanyCoralogixConnector;
+export const CompanyCoralogixConnector: typeof import("./companyCoralogixConnector").CompanyCoralogixConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyCoralogixConnector"], () => require("./companyCoralogixConnector"));
+
+export { CompanyCriblConnectorArgs, CompanyCriblConnectorState } from "./companyCriblConnector";
+export type CompanyCriblConnector = import("./companyCriblConnector").CompanyCriblConnector;
+export const CompanyCriblConnector: typeof import("./companyCriblConnector").CompanyCriblConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyCriblConnector"], () => require("./companyCriblConnector"));
+
+export { CompanyDatadogConnectorArgs, CompanyDatadogConnectorState } from "./companyDatadogConnector";
+export type CompanyDatadogConnector = import("./companyDatadogConnector").CompanyDatadogConnector;
+export const CompanyDatadogConnector: typeof import("./companyDatadogConnector").CompanyDatadogConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyDatadogConnector"], () => require("./companyDatadogConnector"));
+
+export { CompanyGoogleCloudLoggingConnectorArgs, CompanyGoogleCloudLoggingConnectorState } from "./companyGoogleCloudLoggingConnector";
+export type CompanyGoogleCloudLoggingConnector = import("./companyGoogleCloudLoggingConnector").CompanyGoogleCloudLoggingConnector;
+export const CompanyGoogleCloudLoggingConnector: typeof import("./companyGoogleCloudLoggingConnector").CompanyGoogleCloudLoggingConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyGoogleCloudLoggingConnector"], () => require("./companyGoogleCloudLoggingConnector"));
+
+export { CompanyGroundcoverConnectorArgs, CompanyGroundcoverConnectorState } from "./companyGroundcoverConnector";
+export type CompanyGroundcoverConnector = import("./companyGroundcoverConnector").CompanyGroundcoverConnector;
+export const CompanyGroundcoverConnector: typeof import("./companyGroundcoverConnector").CompanyGroundcoverConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyGroundcoverConnector"], () => require("./companyGroundcoverConnector"));
+
+export { CompanyMicrosoftSentinelConnectorArgs, CompanyMicrosoftSentinelConnectorState } from "./companyMicrosoftSentinelConnector";
+export type CompanyMicrosoftSentinelConnector = import("./companyMicrosoftSentinelConnector").CompanyMicrosoftSentinelConnector;
+export const CompanyMicrosoftSentinelConnector: typeof import("./companyMicrosoftSentinelConnector").CompanyMicrosoftSentinelConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyMicrosoftSentinelConnector"], () => require("./companyMicrosoftSentinelConnector"));
+
+export { CompanyMixpanelConnectorArgs, CompanyMixpanelConnectorState } from "./companyMixpanelConnector";
+export type CompanyMixpanelConnector = import("./companyMixpanelConnector").CompanyMixpanelConnector;
+export const CompanyMixpanelConnector: typeof import("./companyMixpanelConnector").CompanyMixpanelConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyMixpanelConnector"], () => require("./companyMixpanelConnector"));
+
+export { CompanyNewrelicConnectorArgs, CompanyNewrelicConnectorState } from "./companyNewrelicConnector";
+export type CompanyNewrelicConnector = import("./companyNewrelicConnector").CompanyNewrelicConnector;
+export const CompanyNewrelicConnector: typeof import("./companyNewrelicConnector").CompanyNewrelicConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyNewrelicConnector"], () => require("./companyNewrelicConnector"));
+
+export { CompanyOpentelemetryConnectorArgs, CompanyOpentelemetryConnectorState } from "./companyOpentelemetryConnector";
+export type CompanyOpentelemetryConnector = import("./companyOpentelemetryConnector").CompanyOpentelemetryConnector;
+export const CompanyOpentelemetryConnector: typeof import("./companyOpentelemetryConnector").CompanyOpentelemetryConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyOpentelemetryConnector"], () => require("./companyOpentelemetryConnector"));
+
+export { CompanyPendoConnectorArgs, CompanyPendoConnectorState } from "./companyPendoConnector";
+export type CompanyPendoConnector = import("./companyPendoConnector").CompanyPendoConnector;
+export const CompanyPendoConnector: typeof import("./companyPendoConnector").CompanyPendoConnector = null as any;
+utilities.lazyLoad(exports, ["CompanyPendoConnector"], () => require("./companyPendoConnector"));
+
+export { CompanySnowflakeConnectorArgs, CompanySnowflakeConnectorState } from "./companySnowflakeConnector";
+export type CompanySnowflakeConnector = import("./companySnowflakeConnector").CompanySnowflakeConnector;
+export const CompanySnowflakeConnector: typeof import("./companySnowflakeConnector").CompanySnowflakeConnector = null as any;
+utilities.lazyLoad(exports, ["CompanySnowflakeConnector"], () => require("./companySnowflakeConnector"));
+
+export { CompanySplunkConnectorArgs, CompanySplunkConnectorState } from "./companySplunkConnector";
+export type CompanySplunkConnector = import("./companySplunkConnector").CompanySplunkConnector;
+export const CompanySplunkConnector: typeof import("./companySplunkConnector").CompanySplunkConnector = null as any;
+utilities.lazyLoad(exports, ["CompanySplunkConnector"], () => require("./companySplunkConnector"));
+
+export { CompanySumologicConnectorArgs, CompanySumologicConnectorState } from "./companySumologicConnector";
+export type CompanySumologicConnector = import("./companySumologicConnector").CompanySumologicConnector;
+export const CompanySumologicConnector: typeof import("./companySumologicConnector").CompanySumologicConnector = null as any;
+utilities.lazyLoad(exports, ["CompanySumologicConnector"], () => require("./companySumologicConnector"));
+
 export { CoralogixConnectorArgs, CoralogixConnectorState } from "./coralogixConnector";
 export type CoralogixConnector = import("./coralogixConnector").CoralogixConnector;
 export const CoralogixConnector: typeof import("./coralogixConnector").CoralogixConnector = null as any;
@@ -695,6 +780,40 @@ const _module = {
                 return new AzureMonitorConnector(name, <any>undefined, { urn })
             case "descope:index/bitsightConnector:BitsightConnector":
                 return new BitsightConnector(name, <any>undefined, { urn })
+            case "descope:index/companyAuditWebhookConnector:CompanyAuditWebhookConnector":
+                return new CompanyAuditWebhookConnector(name, <any>undefined, { urn })
+            case "descope:index/companyAwsEventbridgeConnector:CompanyAwsEventbridgeConnector":
+                return new CompanyAwsEventbridgeConnector(name, <any>undefined, { urn })
+            case "descope:index/companyAwsS3Connector:CompanyAwsS3Connector":
+                return new CompanyAwsS3Connector(name, <any>undefined, { urn })
+            case "descope:index/companyAzureMonitorConnector:CompanyAzureMonitorConnector":
+                return new CompanyAzureMonitorConnector(name, <any>undefined, { urn })
+            case "descope:index/companyCoralogixConnector:CompanyCoralogixConnector":
+                return new CompanyCoralogixConnector(name, <any>undefined, { urn })
+            case "descope:index/companyCriblConnector:CompanyCriblConnector":
+                return new CompanyCriblConnector(name, <any>undefined, { urn })
+            case "descope:index/companyDatadogConnector:CompanyDatadogConnector":
+                return new CompanyDatadogConnector(name, <any>undefined, { urn })
+            case "descope:index/companyGoogleCloudLoggingConnector:CompanyGoogleCloudLoggingConnector":
+                return new CompanyGoogleCloudLoggingConnector(name, <any>undefined, { urn })
+            case "descope:index/companyGroundcoverConnector:CompanyGroundcoverConnector":
+                return new CompanyGroundcoverConnector(name, <any>undefined, { urn })
+            case "descope:index/companyMicrosoftSentinelConnector:CompanyMicrosoftSentinelConnector":
+                return new CompanyMicrosoftSentinelConnector(name, <any>undefined, { urn })
+            case "descope:index/companyMixpanelConnector:CompanyMixpanelConnector":
+                return new CompanyMixpanelConnector(name, <any>undefined, { urn })
+            case "descope:index/companyNewrelicConnector:CompanyNewrelicConnector":
+                return new CompanyNewrelicConnector(name, <any>undefined, { urn })
+            case "descope:index/companyOpentelemetryConnector:CompanyOpentelemetryConnector":
+                return new CompanyOpentelemetryConnector(name, <any>undefined, { urn })
+            case "descope:index/companyPendoConnector:CompanyPendoConnector":
+                return new CompanyPendoConnector(name, <any>undefined, { urn })
+            case "descope:index/companySnowflakeConnector:CompanySnowflakeConnector":
+                return new CompanySnowflakeConnector(name, <any>undefined, { urn })
+            case "descope:index/companySplunkConnector:CompanySplunkConnector":
+                return new CompanySplunkConnector(name, <any>undefined, { urn })
+            case "descope:index/companySumologicConnector:CompanySumologicConnector":
+                return new CompanySumologicConnector(name, <any>undefined, { urn })
             case "descope:index/coralogixConnector:CoralogixConnector":
                 return new CoralogixConnector(name, <any>undefined, { urn })
             case "descope:index/criblConnector:CriblConnector":
@@ -935,6 +1054,23 @@ pulumi.runtime.registerResourceModule("descope", "index/awsSesEmailValidationCon
 pulumi.runtime.registerResourceModule("descope", "index/awsTranslateConnector", _module)
 pulumi.runtime.registerResourceModule("descope", "index/azureMonitorConnector", _module)
 pulumi.runtime.registerResourceModule("descope", "index/bitsightConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyAuditWebhookConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyAwsEventbridgeConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyAwsS3Connector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyAzureMonitorConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyCoralogixConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyCriblConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyDatadogConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyGoogleCloudLoggingConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyGroundcoverConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyMicrosoftSentinelConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyMixpanelConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyNewrelicConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyOpentelemetryConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companyPendoConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companySnowflakeConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companySplunkConnector", _module)
+pulumi.runtime.registerResourceModule("descope", "index/companySumologicConnector", _module)
 pulumi.runtime.registerResourceModule("descope", "index/coralogixConnector", _module)
 pulumi.runtime.registerResourceModule("descope", "index/criblConnector", _module)
 pulumi.runtime.registerResourceModule("descope", "index/darwiniumConnector", _module)

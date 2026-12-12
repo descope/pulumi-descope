@@ -36,7 +36,7 @@ export class SegmentConnector extends pulumi.CustomResource {
     }
 
     /**
-     * Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+     * Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
      */
     declare public readonly browserAnalytics: pulumi.Output<boolean>;
     /**
@@ -118,7 +118,7 @@ export class SegmentConnector extends pulumi.CustomResource {
  */
 export interface SegmentConnectorState {
     /**
-     * Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+     * Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
      */
     browserAnalytics?: pulumi.Input<boolean | undefined>;
     /**
@@ -156,7 +156,7 @@ export interface SegmentConnectorState {
  */
 export interface SegmentConnectorArgs {
     /**
-     * Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+     * Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
      */
     browserAnalytics?: pulumi.Input<boolean | undefined>;
     /**

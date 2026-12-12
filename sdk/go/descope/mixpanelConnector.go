@@ -22,6 +22,8 @@ type MixpanelConnector struct {
 	AuditEnabled pulumi.BoolOutput `pulumi:"auditEnabled"`
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters MixpanelConnectorAuditFilterArrayOutput `pulumi:"auditFilters"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolOutput `pulumi:"companyAuditsDisabled"`
 	// The unique identifier for your Mixpanel project.
 	ConfigProjectId pulumi.StringOutput `pulumi:"configProjectId"`
 	// A description of what your connector is used for.
@@ -101,6 +103,8 @@ type mixpanelConnectorState struct {
 	AuditEnabled *bool `pulumi:"auditEnabled"`
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters []MixpanelConnectorAuditFilter `pulumi:"auditFilters"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// The unique identifier for your Mixpanel project.
 	ConfigProjectId *string `pulumi:"configProjectId"`
 	// A description of what your connector is used for.
@@ -134,6 +138,8 @@ type MixpanelConnectorState struct {
 	AuditEnabled pulumi.BoolPtrInput
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters MixpanelConnectorAuditFilterArrayInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// The unique identifier for your Mixpanel project.
 	ConfigProjectId pulumi.StringPtrInput
 	// A description of what your connector is used for.
@@ -171,6 +177,8 @@ type mixpanelConnectorArgs struct {
 	AuditEnabled *bool `pulumi:"auditEnabled"`
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters []MixpanelConnectorAuditFilter `pulumi:"auditFilters"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// The unique identifier for your Mixpanel project.
 	ConfigProjectId *string `pulumi:"configProjectId"`
 	// A description of what your connector is used for.
@@ -205,6 +213,8 @@ type MixpanelConnectorArgs struct {
 	AuditEnabled pulumi.BoolPtrInput
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters MixpanelConnectorAuditFilterArrayInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// The unique identifier for your Mixpanel project.
 	ConfigProjectId pulumi.StringPtrInput
 	// A description of what your connector is used for.
@@ -331,6 +341,11 @@ func (o MixpanelConnectorOutput) AuditEnabled() pulumi.BoolOutput {
 // Specify which events will be sent to the external audit service (including tenant selection).
 func (o MixpanelConnectorOutput) AuditFilters() MixpanelConnectorAuditFilterArrayOutput {
 	return o.ApplyT(func(v *MixpanelConnector) MixpanelConnectorAuditFilterArrayOutput { return v.AuditFilters }).(MixpanelConnectorAuditFilterArrayOutput)
+}
+
+// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+func (o MixpanelConnectorOutput) CompanyAuditsDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *MixpanelConnector) pulumi.BoolOutput { return v.CompanyAuditsDisabled }).(pulumi.BoolOutput)
 }
 
 // The unique identifier for your Mixpanel project.

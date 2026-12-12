@@ -30,7 +30,8 @@ class RecaptchaEnterpriseConnectorArgs:
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 override_assessment: pulumi.Input[Optional[_builtins.bool]] = None):
+                 override_assessment: pulumi.Input[Optional[_builtins.bool]] = None,
+                 use_static_ips: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a RecaptchaEnterpriseConnector resource.
 
@@ -46,6 +47,7 @@ class RecaptchaEnterpriseConnectorArgs:
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.bool] override_assessment: Override the default assessment model. Note: Overriding assessment is intended for automated testing and should not be utilized in production environments.
+        :param pulumi.Input[_builtins.bool] use_static_ips: Whether the connector should send all requests from specific static IPs.
         """
         pulumi.set(__self__, "api_key", api_key)
         pulumi.set(__self__, "config_project_id", config_project_id)
@@ -67,6 +69,8 @@ class RecaptchaEnterpriseConnectorArgs:
             pulumi.set(__self__, "name", name)
         if override_assessment is not None:
             pulumi.set(__self__, "override_assessment", override_assessment)
+        if use_static_ips is not None:
+            pulumi.set(__self__, "use_static_ips", use_static_ips)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
@@ -212,6 +216,18 @@ class RecaptchaEnterpriseConnectorArgs:
     def override_assessment(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "override_assessment", value)
 
+    @_builtins.property
+    @pulumi.getter(name="useStaticIps")
+    def use_static_ips(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the connector should send all requests from specific static IPs.
+        """
+        return pulumi.get(self, "use_static_ips")
+
+    @use_static_ips.setter
+    def use_static_ips(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_static_ips", value)
+
 
 @pulumi.input_type
 class _RecaptchaEnterpriseConnectorState:
@@ -227,7 +243,8 @@ class _RecaptchaEnterpriseConnectorState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  override_assessment: pulumi.Input[Optional[_builtins.bool]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 site_key: pulumi.Input[Optional[_builtins.str]] = None):
+                 site_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_static_ips: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering RecaptchaEnterpriseConnector resources.
 
@@ -243,6 +260,7 @@ class _RecaptchaEnterpriseConnectorState:
         :param pulumi.Input[_builtins.bool] override_assessment: Override the default assessment model. Note: Overriding assessment is intended for automated testing and should not be utilized in production environments.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] site_key: The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
+        :param pulumi.Input[_builtins.bool] use_static_ips: Whether the connector should send all requests from specific static IPs.
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -268,6 +286,8 @@ class _RecaptchaEnterpriseConnectorState:
             pulumi.set(__self__, "project_id", project_id)
         if site_key is not None:
             pulumi.set(__self__, "site_key", site_key)
+        if use_static_ips is not None:
+            pulumi.set(__self__, "use_static_ips", use_static_ips)
 
     @_builtins.property
     @pulumi.getter
@@ -413,6 +433,18 @@ class _RecaptchaEnterpriseConnectorState:
     def site_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "site_key", value)
 
+    @_builtins.property
+    @pulumi.getter(name="useStaticIps")
+    def use_static_ips(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the connector should send all requests from specific static IPs.
+        """
+        return pulumi.get(self, "use_static_ips")
+
+    @use_static_ips.setter
+    def use_static_ips(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_static_ips", value)
+
 
 @pulumi.type_token("descope:index/recaptchaEnterpriseConnector:RecaptchaEnterpriseConnector")
 class RecaptchaEnterpriseConnector(pulumi.CustomResource):
@@ -432,6 +464,7 @@ class RecaptchaEnterpriseConnector(pulumi.CustomResource):
                  override_assessment: pulumi.Input[Optional[_builtins.bool]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  site_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_static_ips: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         Manages a reCAPTCHA Enterprise connector and its configuration in a Descope project. Mitigate fraud using advanced risk analysis and add adaptive MFA with the reCAPTCHA Enterprise connector.
@@ -451,6 +484,7 @@ class RecaptchaEnterpriseConnector(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] override_assessment: Override the default assessment model. Note: Overriding assessment is intended for automated testing and should not be utilized in production environments.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] site_key: The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
+        :param pulumi.Input[_builtins.bool] use_static_ips: Whether the connector should send all requests from specific static IPs.
         """
         ...
     @overload
@@ -489,6 +523,7 @@ class RecaptchaEnterpriseConnector(pulumi.CustomResource):
                  override_assessment: pulumi.Input[Optional[_builtins.bool]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  site_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_static_ips: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -518,6 +553,7 @@ class RecaptchaEnterpriseConnector(pulumi.CustomResource):
             if site_key is None and not opts.urn:
                 raise TypeError("Missing required property 'site_key'")
             __props__.__dict__["site_key"] = site_key
+            __props__.__dict__["use_static_ips"] = use_static_ips
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["apiKey"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(RecaptchaEnterpriseConnector, __self__).__init__(
@@ -541,7 +577,8 @@ class RecaptchaEnterpriseConnector(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             override_assessment: pulumi.Input[Optional[_builtins.bool]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
-            site_key: pulumi.Input[Optional[_builtins.str]] = None) -> 'RecaptchaEnterpriseConnector':
+            site_key: pulumi.Input[Optional[_builtins.str]] = None,
+            use_static_ips: pulumi.Input[Optional[_builtins.bool]] = None) -> 'RecaptchaEnterpriseConnector':
         """
         Get an existing RecaptchaEnterpriseConnector resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -561,6 +598,7 @@ class RecaptchaEnterpriseConnector(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] override_assessment: Override the default assessment model. Note: Overriding assessment is intended for automated testing and should not be utilized in production environments.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] site_key: The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
+        :param pulumi.Input[_builtins.bool] use_static_ips: Whether the connector should send all requests from specific static IPs.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -578,6 +616,7 @@ class RecaptchaEnterpriseConnector(pulumi.CustomResource):
         __props__.__dict__["override_assessment"] = override_assessment
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["site_key"] = site_key
+        __props__.__dict__["use_static_ips"] = use_static_ips
         return RecaptchaEnterpriseConnector(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -675,4 +714,12 @@ class RecaptchaEnterpriseConnector(pulumi.CustomResource):
         The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
         """
         return pulumi.get(self, "site_key")
+
+    @_builtins.property
+    @pulumi.getter(name="useStaticIps")
+    def use_static_ips(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether the connector should send all requests from specific static IPs.
+        """
+        return pulumi.get(self, "use_static_ips")
 

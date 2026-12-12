@@ -26,16 +26,20 @@ type AwsS3Connector struct {
 	AuthType pulumi.StringOutput `pulumi:"authType"`
 	// The AWS S3 bucket. This bucket should already exist for the connector to work.
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolOutput `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled pulumi.BoolOutput `pulumi:"disabled"`
 	// The external ID to use when assuming the role.
 	ExternalId pulumi.StringOutput `pulumi:"externalId"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolOutput `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name pulumi.StringOutput `pulumi:"name"`
+	// The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+	OutputFormat pulumi.StringOutput `pulumi:"outputFormat"`
 	// The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
 	ProjectId pulumi.StringOutput `pulumi:"projectId"`
 	// The AWS S3 region, e.g. `us-east-1`.
@@ -108,16 +112,20 @@ type awsS3ConnectorState struct {
 	AuthType *string `pulumi:"authType"`
 	// The AWS S3 bucket. This bucket should already exist for the connector to work.
 	Bucket *string `pulumi:"bucket"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled *bool `pulumi:"disabled"`
 	// The external ID to use when assuming the role.
 	ExternalId *string `pulumi:"externalId"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name *string `pulumi:"name"`
+	// The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+	OutputFormat *string `pulumi:"outputFormat"`
 	// The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
 	ProjectId *string `pulumi:"projectId"`
 	// The AWS S3 region, e.g. `us-east-1`.
@@ -141,16 +149,20 @@ type AwsS3ConnectorState struct {
 	AuthType pulumi.StringPtrInput
 	// The AWS S3 bucket. This bucket should already exist for the connector to work.
 	Bucket pulumi.StringPtrInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled pulumi.BoolPtrInput
 	// The external ID to use when assuming the role.
 	ExternalId pulumi.StringPtrInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// A custom name for your connector.
 	Name pulumi.StringPtrInput
+	// The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+	OutputFormat pulumi.StringPtrInput
 	// The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
 	ProjectId pulumi.StringPtrInput
 	// The AWS S3 region, e.g. `us-east-1`.
@@ -178,16 +190,20 @@ type awsS3ConnectorArgs struct {
 	AuthType *string `pulumi:"authType"`
 	// The AWS S3 bucket. This bucket should already exist for the connector to work.
 	Bucket string `pulumi:"bucket"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled *bool `pulumi:"disabled"`
 	// The external ID to use when assuming the role.
 	ExternalId *string `pulumi:"externalId"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name *string `pulumi:"name"`
+	// The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+	OutputFormat *string `pulumi:"outputFormat"`
 	// The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
 	ProjectId string `pulumi:"projectId"`
 	// The AWS S3 region, e.g. `us-east-1`.
@@ -212,16 +228,20 @@ type AwsS3ConnectorArgs struct {
 	AuthType pulumi.StringPtrInput
 	// The AWS S3 bucket. This bucket should already exist for the connector to work.
 	Bucket pulumi.StringInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled pulumi.BoolPtrInput
 	// The external ID to use when assuming the role.
 	ExternalId pulumi.StringPtrInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// A custom name for your connector.
 	Name pulumi.StringPtrInput
+	// The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+	OutputFormat pulumi.StringPtrInput
 	// The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
 	ProjectId pulumi.StringInput
 	// The AWS S3 region, e.g. `us-east-1`.
@@ -346,6 +366,11 @@ func (o AwsS3ConnectorOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *AwsS3Connector) pulumi.StringOutput { return v.Bucket }).(pulumi.StringOutput)
 }
 
+// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+func (o AwsS3ConnectorOutput) CompanyAuditsDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *AwsS3Connector) pulumi.BoolOutput { return v.CompanyAuditsDisabled }).(pulumi.BoolOutput)
+}
+
 // A description of what your connector is used for.
 func (o AwsS3ConnectorOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *AwsS3Connector) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
@@ -361,7 +386,7 @@ func (o AwsS3ConnectorOutput) ExternalId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AwsS3Connector) pulumi.StringOutput { return v.ExternalId }).(pulumi.StringOutput)
 }
 
-// Whether to mask personally identifiable information in the logs.
+// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 func (o AwsS3ConnectorOutput) MaskPii() pulumi.BoolOutput {
 	return o.ApplyT(func(v *AwsS3Connector) pulumi.BoolOutput { return v.MaskPii }).(pulumi.BoolOutput)
 }
@@ -369,6 +394,11 @@ func (o AwsS3ConnectorOutput) MaskPii() pulumi.BoolOutput {
 // A custom name for your connector.
 func (o AwsS3ConnectorOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *AwsS3Connector) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// The format of the files written to the bucket. JSON writes each batch as a JSON array in a `.json` file. NDJSON writes one event per line in a `.ndjson` file, which most log tools can ingest directly. Changing this also changes the file extension, so update any suffix filters on the bucket.
+func (o AwsS3ConnectorOutput) OutputFormat() pulumi.StringOutput {
+	return o.ApplyT(func(v *AwsS3Connector) pulumi.StringOutput { return v.OutputFormat }).(pulumi.StringOutput)
 }
 
 // The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.

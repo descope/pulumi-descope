@@ -22,6 +22,8 @@ type OpentelemetryConnector struct {
 	AuditFilters OpentelemetryConnectorAuditFilterArrayOutput `pulumi:"auditFilters"`
 	// Authentication Information
 	Authentication OpentelemetryConnectorAuthenticationOutput `pulumi:"authentication"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolOutput `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -93,6 +95,8 @@ type opentelemetryConnectorState struct {
 	AuditFilters []OpentelemetryConnectorAuditFilter `pulumi:"auditFilters"`
 	// Authentication Information
 	Authentication *OpentelemetryConnectorAuthentication `pulumi:"authentication"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -122,6 +126,8 @@ type OpentelemetryConnectorState struct {
 	AuditFilters OpentelemetryConnectorAuditFilterArrayInput
 	// Authentication Information
 	Authentication OpentelemetryConnectorAuthenticationPtrInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -155,6 +161,8 @@ type opentelemetryConnectorArgs struct {
 	AuditFilters []OpentelemetryConnectorAuditFilter `pulumi:"auditFilters"`
 	// Authentication Information
 	Authentication *OpentelemetryConnectorAuthentication `pulumi:"authentication"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -185,6 +193,8 @@ type OpentelemetryConnectorArgs struct {
 	AuditFilters OpentelemetryConnectorAuditFilterArrayInput
 	// Authentication Information
 	Authentication OpentelemetryConnectorAuthenticationPtrInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -307,6 +317,11 @@ func (o OpentelemetryConnectorOutput) AuditFilters() OpentelemetryConnectorAudit
 // Authentication Information
 func (o OpentelemetryConnectorOutput) Authentication() OpentelemetryConnectorAuthenticationOutput {
 	return o.ApplyT(func(v *OpentelemetryConnector) OpentelemetryConnectorAuthenticationOutput { return v.Authentication }).(OpentelemetryConnectorAuthenticationOutput)
+}
+
+// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+func (o OpentelemetryConnectorOutput) CompanyAuditsDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *OpentelemetryConnector) pulumi.BoolOutput { return v.CompanyAuditsDisabled }).(pulumi.BoolOutput)
 }
 
 // A description of what your connector is used for.

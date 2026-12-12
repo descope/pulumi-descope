@@ -54,6 +54,10 @@ export class AzureMonitorConnector extends pulumi.CustomResource {
      */
     declare public readonly clientSecret: pulumi.Output<string>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    declare public readonly companyAuditsDisabled: pulumi.Output<boolean>;
+    /**
      * The immutable ID of the OTLP-enabled data collection rule, in the form dcr-\n\n.
      */
     declare public readonly dcrImmutableId: pulumi.Output<string>;
@@ -111,6 +115,7 @@ export class AzureMonitorConnector extends pulumi.CustomResource {
             resourceInputs["auditFilters"] = state?.auditFilters;
             resourceInputs["clientId"] = state?.clientId;
             resourceInputs["clientSecret"] = state?.clientSecret;
+            resourceInputs["companyAuditsDisabled"] = state?.companyAuditsDisabled;
             resourceInputs["dcrImmutableId"] = state?.dcrImmutableId;
             resourceInputs["description"] = state?.description;
             resourceInputs["disabled"] = state?.disabled;
@@ -145,6 +150,7 @@ export class AzureMonitorConnector extends pulumi.CustomResource {
             resourceInputs["auditFilters"] = args?.auditFilters;
             resourceInputs["clientId"] = args?.clientId;
             resourceInputs["clientSecret"] = args?.clientSecret ? pulumi.secret(args.clientSecret) : undefined;
+            resourceInputs["companyAuditsDisabled"] = args?.companyAuditsDisabled;
             resourceInputs["dcrImmutableId"] = args?.dcrImmutableId;
             resourceInputs["description"] = args?.description;
             resourceInputs["disabled"] = args?.disabled;
@@ -183,6 +189,10 @@ export interface AzureMonitorConnectorState {
      * A client secret of the Entra application. Entra client secrets expire, so update this value before the secret does.
      */
     clientSecret?: pulumi.Input<string | undefined>;
+    /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * The immutable ID of the OTLP-enabled data collection rule, in the form dcr-\n\n.
      */
@@ -245,6 +255,10 @@ export interface AzureMonitorConnectorArgs {
      * A client secret of the Entra application. Entra client secrets expire, so update this value before the secret does.
      */
     clientSecret: pulumi.Input<string>;
+    /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * The immutable ID of the OTLP-enabled data collection rule, in the form dcr-\n\n.
      */

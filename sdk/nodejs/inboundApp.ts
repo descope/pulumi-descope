@@ -195,6 +195,10 @@ export class InboundApp extends pulumi.CustomResource {
      */
     declare public readonly tokenExchangeDisabled: pulumi.Output<boolean>;
     /**
+     * A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+     */
+    declare public readonly tokenHookSettings: pulumi.Output<outputs.InboundAppTokenHookSettings>;
+    /**
      * The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `clientAuthMethod` is `workloadIdentity`.
      */
     declare public readonly workloadClientAssertions: pulumi.Output<outputs.InboundAppWorkloadClientAssertion[]>;
@@ -243,6 +247,7 @@ export class InboundApp extends pulumi.CustomResource {
             resourceInputs["sessionSettings"] = state?.sessionSettings;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["tokenExchangeDisabled"] = state?.tokenExchangeDisabled;
+            resourceInputs["tokenHookSettings"] = state?.tokenHookSettings;
             resourceInputs["workloadClientAssertions"] = state?.workloadClientAssertions;
         } else {
             const args = argsOrState as InboundAppArgs | undefined;
@@ -280,6 +285,7 @@ export class InboundApp extends pulumi.CustomResource {
             resourceInputs["sessionSettings"] = args?.sessionSettings;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["tokenExchangeDisabled"] = args?.tokenExchangeDisabled;
+            resourceInputs["tokenHookSettings"] = args?.tokenHookSettings;
             resourceInputs["workloadClientAssertions"] = args?.workloadClientAssertions;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -418,6 +424,10 @@ export interface InboundAppState {
      */
     tokenExchangeDisabled?: pulumi.Input<boolean | undefined>;
     /**
+     * A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+     */
+    tokenHookSettings?: pulumi.Input<inputs.InboundAppTokenHookSettings | undefined>;
+    /**
      * The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `clientAuthMethod` is `workloadIdentity`.
      */
     workloadClientAssertions?: pulumi.Input<pulumi.Input<inputs.InboundAppWorkloadClientAssertion>[] | undefined>;
@@ -551,6 +561,10 @@ export interface InboundAppArgs {
      * Disables the `urn:ietf:params:oauth:grant-type:token-exchange` grant type for this inbound app. When omitted, the current setting is kept, and a new app has the grant type enabled.
      */
     tokenExchangeDisabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+     */
+    tokenHookSettings?: pulumi.Input<inputs.InboundAppTokenHookSettings | undefined>;
     /**
      * The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `clientAuthMethod` is `workloadIdentity`.
      */

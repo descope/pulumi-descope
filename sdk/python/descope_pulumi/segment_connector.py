@@ -32,7 +32,7 @@ class SegmentConnectorArgs:
 
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] write_key: The Segment Write Key generated for the Descope service.
-        :param pulumi.Input[_builtins.bool] browser_analytics: Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+        :param pulumi.Input[_builtins.bool] browser_analytics: Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] host: The base URL of the Segment API, when using a custom domain in Segment.
@@ -82,7 +82,7 @@ class SegmentConnectorArgs:
     @pulumi.getter(name="browserAnalytics")
     def browser_analytics(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+        Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
         """
         return pulumi.get(self, "browser_analytics")
 
@@ -165,7 +165,7 @@ class _SegmentConnectorState:
         """
         Input properties used for looking up and filtering SegmentConnector resources.
 
-        :param pulumi.Input[_builtins.bool] browser_analytics: Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+        :param pulumi.Input[_builtins.bool] browser_analytics: Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] host: The base URL of the Segment API, when using a custom domain in Segment.
@@ -195,7 +195,7 @@ class _SegmentConnectorState:
     @pulumi.getter(name="browserAnalytics")
     def browser_analytics(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+        Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
         """
         return pulumi.get(self, "browser_analytics")
 
@@ -309,7 +309,7 @@ class SegmentConnector(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] browser_analytics: Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+        :param pulumi.Input[_builtins.bool] browser_analytics: Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] host: The base URL of the Segment API, when using a custom domain in Segment.
@@ -399,7 +399,7 @@ class SegmentConnector(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] browser_analytics: Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+        :param pulumi.Input[_builtins.bool] browser_analytics: Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] host: The base URL of the Segment API, when using a custom domain in Segment.
@@ -426,7 +426,7 @@ class SegmentConnector(pulumi.CustomResource):
     @pulumi.getter(name="browserAnalytics")
     def browser_analytics(self) -> pulumi.Output[_builtins.bool]:
         """
-        Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+        Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
         """
         return pulumi.get(self, "browser_analytics")
 

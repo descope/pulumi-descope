@@ -46,6 +46,10 @@ export class GroundcoverConnector extends pulumi.CustomResource {
      */
     declare public readonly auditFilters: pulumi.Output<outputs.GroundcoverConnectorAuditFilter[]>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    declare public readonly companyAuditsDisabled: pulumi.Output<boolean>;
+    /**
      * A description of what your connector is used for.
      */
     declare public readonly description: pulumi.Output<string>;
@@ -66,7 +70,7 @@ export class GroundcoverConnector extends pulumi.CustomResource {
      */
     declare public readonly ingestionKey: pulumi.Output<string>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     declare public readonly maskPii: pulumi.Output<boolean>;
     /**
@@ -101,6 +105,7 @@ export class GroundcoverConnector extends pulumi.CustomResource {
             const state = argsOrState as GroundcoverConnectorState | undefined;
             resourceInputs["auditEnabled"] = state?.auditEnabled;
             resourceInputs["auditFilters"] = state?.auditFilters;
+            resourceInputs["companyAuditsDisabled"] = state?.companyAuditsDisabled;
             resourceInputs["description"] = state?.description;
             resourceInputs["disabled"] = state?.disabled;
             resourceInputs["endpoint"] = state?.endpoint;
@@ -124,6 +129,7 @@ export class GroundcoverConnector extends pulumi.CustomResource {
             }
             resourceInputs["auditEnabled"] = args?.auditEnabled;
             resourceInputs["auditFilters"] = args?.auditFilters;
+            resourceInputs["companyAuditsDisabled"] = args?.companyAuditsDisabled;
             resourceInputs["description"] = args?.description;
             resourceInputs["disabled"] = args?.disabled;
             resourceInputs["endpoint"] = args?.endpoint;
@@ -155,6 +161,10 @@ export interface GroundcoverConnectorState {
      */
     auditFilters?: pulumi.Input<pulumi.Input<inputs.GroundcoverConnectorAuditFilter>[] | undefined>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
+    /**
      * A description of what your connector is used for.
      */
     description?: pulumi.Input<string | undefined>;
@@ -175,7 +185,7 @@ export interface GroundcoverConnectorState {
      */
     ingestionKey?: pulumi.Input<string | undefined>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     maskPii?: pulumi.Input<boolean | undefined>;
     /**
@@ -209,6 +219,10 @@ export interface GroundcoverConnectorArgs {
      */
     auditFilters?: pulumi.Input<pulumi.Input<inputs.GroundcoverConnectorAuditFilter>[] | undefined>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
+    /**
      * A description of what your connector is used for.
      */
     description?: pulumi.Input<string | undefined>;
@@ -229,7 +243,7 @@ export interface GroundcoverConnectorArgs {
      */
     ingestionKey: pulumi.Input<string>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     maskPii?: pulumi.Input<boolean | undefined>;
     /**

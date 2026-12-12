@@ -22,14 +22,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="descope:index/segmentConnector:SegmentConnector")
 public class SegmentConnector extends com.pulumi.resources.CustomResource {
     /**
-     * Load Segment&#39;s analytics.js library in your end users&#39; browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+     * Load Segment&#39;s analytics.js library in your end users&#39; browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
      * 
      */
     @Export(name="browserAnalytics", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> browserAnalytics;
 
     /**
-     * @return Load Segment&#39;s analytics.js library in your end users&#39; browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+     * @return Load Segment&#39;s analytics.js library in your end users&#39; browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
      * 
      */
     public Output<Boolean> browserAnalytics() {

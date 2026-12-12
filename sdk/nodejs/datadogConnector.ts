@@ -50,6 +50,10 @@ export class DatadogConnector extends pulumi.CustomResource {
      */
     declare public readonly auditFilters: pulumi.Output<outputs.DatadogConnectorAuditFilter[]>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    declare public readonly companyAuditsDisabled: pulumi.Output<boolean>;
+    /**
      * A description of what your connector is used for.
      */
     declare public readonly description: pulumi.Output<string>;
@@ -58,7 +62,7 @@ export class DatadogConnector extends pulumi.CustomResource {
      */
     declare public readonly disabled: pulumi.Output<boolean>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     declare public readonly maskPii: pulumi.Output<boolean>;
     /**
@@ -102,6 +106,7 @@ export class DatadogConnector extends pulumi.CustomResource {
             resourceInputs["apiKey"] = state?.apiKey;
             resourceInputs["auditEnabled"] = state?.auditEnabled;
             resourceInputs["auditFilters"] = state?.auditFilters;
+            resourceInputs["companyAuditsDisabled"] = state?.companyAuditsDisabled;
             resourceInputs["description"] = state?.description;
             resourceInputs["disabled"] = state?.disabled;
             resourceInputs["maskPii"] = state?.maskPii;
@@ -122,6 +127,7 @@ export class DatadogConnector extends pulumi.CustomResource {
             resourceInputs["apiKey"] = args?.apiKey ? pulumi.secret(args.apiKey) : undefined;
             resourceInputs["auditEnabled"] = args?.auditEnabled;
             resourceInputs["auditFilters"] = args?.auditFilters;
+            resourceInputs["companyAuditsDisabled"] = args?.companyAuditsDisabled;
             resourceInputs["description"] = args?.description;
             resourceInputs["disabled"] = args?.disabled;
             resourceInputs["maskPii"] = args?.maskPii;
@@ -156,6 +162,10 @@ export interface DatadogConnectorState {
      */
     auditFilters?: pulumi.Input<pulumi.Input<inputs.DatadogConnectorAuditFilter>[] | undefined>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
+    /**
      * A description of what your connector is used for.
      */
     description?: pulumi.Input<string | undefined>;
@@ -164,7 +174,7 @@ export interface DatadogConnectorState {
      */
     disabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     maskPii?: pulumi.Input<boolean | undefined>;
     /**
@@ -210,6 +220,10 @@ export interface DatadogConnectorArgs {
      */
     auditFilters?: pulumi.Input<pulumi.Input<inputs.DatadogConnectorAuditFilter>[] | undefined>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
+    /**
      * A description of what your connector is used for.
      */
     description?: pulumi.Input<string | undefined>;
@@ -218,7 +232,7 @@ export interface DatadogConnectorArgs {
      */
     disabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     maskPii?: pulumi.Input<boolean | undefined>;
     /**

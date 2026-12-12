@@ -20,6 +20,8 @@ type GroundcoverConnector struct {
 	AuditEnabled pulumi.BoolOutput `pulumi:"auditEnabled"`
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters GroundcoverConnectorAuditFilterArrayOutput `pulumi:"auditFilters"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolOutput `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -30,7 +32,7 @@ type GroundcoverConnector struct {
 	EnvironmentName pulumi.StringOutput `pulumi:"environmentName"`
 	// Third Party ingestion key for authenticating with groundcover. Create one in the groundcover console under Settings → Ingestion Keys (type: thirdParty).
 	IngestionKey pulumi.StringOutput `pulumi:"ingestionKey"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolOutput `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -92,6 +94,8 @@ type groundcoverConnectorState struct {
 	AuditEnabled *bool `pulumi:"auditEnabled"`
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters []GroundcoverConnectorAuditFilter `pulumi:"auditFilters"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -102,7 +106,7 @@ type groundcoverConnectorState struct {
 	EnvironmentName *string `pulumi:"environmentName"`
 	// Third Party ingestion key for authenticating with groundcover. Create one in the groundcover console under Settings → Ingestion Keys (type: thirdParty).
 	IngestionKey *string `pulumi:"ingestionKey"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name *string `pulumi:"name"`
@@ -119,6 +123,8 @@ type GroundcoverConnectorState struct {
 	AuditEnabled pulumi.BoolPtrInput
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters GroundcoverConnectorAuditFilterArrayInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -129,7 +135,7 @@ type GroundcoverConnectorState struct {
 	EnvironmentName pulumi.StringPtrInput
 	// Third Party ingestion key for authenticating with groundcover. Create one in the groundcover console under Settings → Ingestion Keys (type: thirdParty).
 	IngestionKey pulumi.StringPtrInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// A custom name for your connector.
 	Name pulumi.StringPtrInput
@@ -150,6 +156,8 @@ type groundcoverConnectorArgs struct {
 	AuditEnabled *bool `pulumi:"auditEnabled"`
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters []GroundcoverConnectorAuditFilter `pulumi:"auditFilters"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -160,7 +168,7 @@ type groundcoverConnectorArgs struct {
 	EnvironmentName *string `pulumi:"environmentName"`
 	// Third Party ingestion key for authenticating with groundcover. Create one in the groundcover console under Settings → Ingestion Keys (type: thirdParty).
 	IngestionKey string `pulumi:"ingestionKey"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name *string `pulumi:"name"`
@@ -178,6 +186,8 @@ type GroundcoverConnectorArgs struct {
 	AuditEnabled pulumi.BoolPtrInput
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters GroundcoverConnectorAuditFilterArrayInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -188,7 +198,7 @@ type GroundcoverConnectorArgs struct {
 	EnvironmentName pulumi.StringPtrInput
 	// Third Party ingestion key for authenticating with groundcover. Create one in the groundcover console under Settings → Ingestion Keys (type: thirdParty).
 	IngestionKey pulumi.StringInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// A custom name for your connector.
 	Name pulumi.StringPtrInput
@@ -297,6 +307,11 @@ func (o GroundcoverConnectorOutput) AuditFilters() GroundcoverConnectorAuditFilt
 	return o.ApplyT(func(v *GroundcoverConnector) GroundcoverConnectorAuditFilterArrayOutput { return v.AuditFilters }).(GroundcoverConnectorAuditFilterArrayOutput)
 }
 
+// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+func (o GroundcoverConnectorOutput) CompanyAuditsDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *GroundcoverConnector) pulumi.BoolOutput { return v.CompanyAuditsDisabled }).(pulumi.BoolOutput)
+}
+
 // A description of what your connector is used for.
 func (o GroundcoverConnectorOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *GroundcoverConnector) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
@@ -322,7 +337,7 @@ func (o GroundcoverConnectorOutput) IngestionKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *GroundcoverConnector) pulumi.StringOutput { return v.IngestionKey }).(pulumi.StringOutput)
 }
 
-// Whether to mask personally identifiable information in the logs.
+// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 func (o GroundcoverConnectorOutput) MaskPii() pulumi.BoolOutput {
 	return o.ApplyT(func(v *GroundcoverConnector) pulumi.BoolOutput { return v.MaskPii }).(pulumi.BoolOutput)
 }

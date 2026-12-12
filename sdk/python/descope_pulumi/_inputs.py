@@ -39,6 +39,22 @@ __all__ = [
     'AwsS3ConnectorAuditFilterArgsDict',
     'AzureMonitorConnectorAuditFilterArgs',
     'AzureMonitorConnectorAuditFilterArgsDict',
+    'CompanyAuditWebhookConnectorAuthenticationArgs',
+    'CompanyAuditWebhookConnectorAuthenticationArgsDict',
+    'CompanyAuditWebhookConnectorAuthenticationApiKeyArgs',
+    'CompanyAuditWebhookConnectorAuthenticationApiKeyArgsDict',
+    'CompanyAuditWebhookConnectorAuthenticationBasicArgs',
+    'CompanyAuditWebhookConnectorAuthenticationBasicArgsDict',
+    'CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs',
+    'CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgsDict',
+    'CompanyOpentelemetryConnectorAuthenticationArgs',
+    'CompanyOpentelemetryConnectorAuthenticationArgsDict',
+    'CompanyOpentelemetryConnectorAuthenticationApiKeyArgs',
+    'CompanyOpentelemetryConnectorAuthenticationApiKeyArgsDict',
+    'CompanyOpentelemetryConnectorAuthenticationBasicArgs',
+    'CompanyOpentelemetryConnectorAuthenticationBasicArgsDict',
+    'CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs',
+    'CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgsDict',
     'CoralogixConnectorAuditFilterArgs',
     'CoralogixConnectorAuditFilterArgsDict',
     'CriblConnectorAuditFilterArgs',
@@ -99,6 +115,8 @@ __all__ = [
     'InboundAppScopeClaimMappingArgsDict',
     'InboundAppSessionSettingsArgs',
     'InboundAppSessionSettingsArgsDict',
+    'InboundAppTokenHookSettingsArgs',
+    'InboundAppTokenHookSettingsArgsDict',
     'InboundAppWorkloadClientAssertionArgs',
     'InboundAppWorkloadClientAssertionArgsDict',
     'ManagementKeyRebacArgs',
@@ -956,6 +974,624 @@ class AzureMonitorConnectorAuditFilterArgs:
     @values.setter
     def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
+
+
+class CompanyAuditWebhookConnectorAuthenticationArgsDict(TypedDict):
+    api_key: NotRequired[pulumi.Input[Optional['CompanyAuditWebhookConnectorAuthenticationApiKeyArgsDict']]]
+    """
+    API key authentication configuration.
+    """
+    basic: NotRequired[pulumi.Input[Optional['CompanyAuditWebhookConnectorAuthenticationBasicArgsDict']]]
+    """
+    Basic authentication credentials (username and password).
+    """
+    bearer_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Bearer token for HTTP authentication.
+    """
+    oauth2_client_credentials: NotRequired[pulumi.Input[Optional['CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgsDict']]]
+    """
+    OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+    """
+
+@pulumi.input_type
+class CompanyAuditWebhookConnectorAuthenticationArgs:
+    def __init__(__self__, *,
+                 api_key: pulumi.Input[Optional['CompanyAuditWebhookConnectorAuthenticationApiKeyArgs']] = None,
+                 basic: pulumi.Input[Optional['CompanyAuditWebhookConnectorAuthenticationBasicArgs']] = None,
+                 bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth2_client_credentials: pulumi.Input[Optional['CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs']] = None):
+        """
+        :param pulumi.Input['CompanyAuditWebhookConnectorAuthenticationApiKeyArgs'] api_key: API key authentication configuration.
+        :param pulumi.Input['CompanyAuditWebhookConnectorAuthenticationBasicArgs'] basic: Basic authentication credentials (username and password).
+        :param pulumi.Input[_builtins.str] bearer_token: Bearer token for HTTP authentication.
+        :param pulumi.Input['CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs'] oauth2_client_credentials: OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+        """
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if basic is not None:
+            pulumi.set(__self__, "basic", basic)
+        if bearer_token is not None:
+            pulumi.set(__self__, "bearer_token", bearer_token)
+        if oauth2_client_credentials is not None:
+            pulumi.set(__self__, "oauth2_client_credentials", oauth2_client_credentials)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKey")
+    def api_key(self) -> pulumi.Input[Optional['CompanyAuditWebhookConnectorAuthenticationApiKeyArgs']]:
+        """
+        API key authentication configuration.
+        """
+        return pulumi.get(self, "api_key")
+
+    @api_key.setter
+    def api_key(self, value: pulumi.Input[Optional['CompanyAuditWebhookConnectorAuthenticationApiKeyArgs']]):
+        pulumi.set(self, "api_key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def basic(self) -> pulumi.Input[Optional['CompanyAuditWebhookConnectorAuthenticationBasicArgs']]:
+        """
+        Basic authentication credentials (username and password).
+        """
+        return pulumi.get(self, "basic")
+
+    @basic.setter
+    def basic(self, value: pulumi.Input[Optional['CompanyAuditWebhookConnectorAuthenticationBasicArgs']]):
+        pulumi.set(self, "basic", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bearerToken")
+    def bearer_token(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Bearer token for HTTP authentication.
+        """
+        return pulumi.get(self, "bearer_token")
+
+    @bearer_token.setter
+    def bearer_token(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bearer_token", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauth2ClientCredentials")
+    def oauth2_client_credentials(self) -> pulumi.Input[Optional['CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs']]:
+        """
+        OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+        """
+        return pulumi.get(self, "oauth2_client_credentials")
+
+    @oauth2_client_credentials.setter
+    def oauth2_client_credentials(self, value: pulumi.Input[Optional['CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs']]):
+        pulumi.set(self, "oauth2_client_credentials", value)
+
+
+class CompanyAuditWebhookConnectorAuthenticationApiKeyArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The API key.
+    """
+    token: pulumi.Input[_builtins.str]
+    """
+    The API secret.
+    """
+
+@pulumi.input_type
+class CompanyAuditWebhookConnectorAuthenticationApiKeyArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 token: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] key: The API key.
+        :param pulumi.Input[_builtins.str] token: The API secret.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "token", token)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The API key.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> pulumi.Input[_builtins.str]:
+        """
+        The API secret.
+        """
+        return pulumi.get(self, "token")
+
+    @token.setter
+    def token(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token", value)
+
+
+class CompanyAuditWebhookConnectorAuthenticationBasicArgsDict(TypedDict):
+    password: pulumi.Input[_builtins.str]
+    """
+    Password for basic HTTP authentication.
+    """
+    username: pulumi.Input[_builtins.str]
+    """
+    Username for basic HTTP authentication.
+    """
+
+@pulumi.input_type
+class CompanyAuditWebhookConnectorAuthenticationBasicArgs:
+    def __init__(__self__, *,
+                 password: pulumi.Input[_builtins.str],
+                 username: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] password: Password for basic HTTP authentication.
+        :param pulumi.Input[_builtins.str] username: Username for basic HTTP authentication.
+        """
+        pulumi.set(__self__, "password", password)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[_builtins.str]:
+        """
+        Password for basic HTTP authentication.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[_builtins.str]:
+        """
+        Username for basic HTTP authentication.
+        """
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "username", value)
+
+
+class CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgsDict(TypedDict):
+    auth_url: pulumi.Input[_builtins.str]
+    """
+    The token endpoint URL used to request an access token.
+    """
+    client_id: pulumi.Input[_builtins.str]
+    """
+    The OAuth 2.0 client ID used to authenticate against the token endpoint.
+    """
+    client_secret: pulumi.Input[_builtins.str]
+    """
+    The OAuth 2.0 client secret used to authenticate against the token endpoint.
+    """
+    auth_style: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+    """
+    scopes: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A space-separated list of OAuth scopes to request when fetching the access token.
+    """
+    token_request_headers: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional headers to include in the token request sent to the token endpoint.
+    """
+
+@pulumi.input_type
+class CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs:
+    def __init__(__self__, *,
+                 auth_url: pulumi.Input[_builtins.str],
+                 client_id: pulumi.Input[_builtins.str],
+                 client_secret: pulumi.Input[_builtins.str],
+                 auth_style: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_request_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] auth_url: The token endpoint URL used to request an access token.
+        :param pulumi.Input[_builtins.str] client_id: The OAuth 2.0 client ID used to authenticate against the token endpoint.
+        :param pulumi.Input[_builtins.str] client_secret: The OAuth 2.0 client secret used to authenticate against the token endpoint.
+        :param pulumi.Input[_builtins.str] auth_style: How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+        :param pulumi.Input[_builtins.str] scopes: A space-separated list of OAuth scopes to request when fetching the access token.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] token_request_headers: Additional headers to include in the token request sent to the token endpoint.
+        """
+        pulumi.set(__self__, "auth_url", auth_url)
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "client_secret", client_secret)
+        if auth_style is not None:
+            pulumi.set(__self__, "auth_style", auth_style)
+        if scopes is not None:
+            pulumi.set(__self__, "scopes", scopes)
+        if token_request_headers is not None:
+            pulumi.set(__self__, "token_request_headers", token_request_headers)
+
+    @_builtins.property
+    @pulumi.getter(name="authUrl")
+    def auth_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The token endpoint URL used to request an access token.
+        """
+        return pulumi.get(self, "auth_url")
+
+    @auth_url.setter
+    def auth_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "auth_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The OAuth 2.0 client ID used to authenticate against the token endpoint.
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecret")
+    def client_secret(self) -> pulumi.Input[_builtins.str]:
+        """
+        The OAuth 2.0 client secret used to authenticate against the token endpoint.
+        """
+        return pulumi.get(self, "client_secret")
+
+    @client_secret.setter
+    def client_secret(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authStyle")
+    def auth_style(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+        """
+        return pulumi.get(self, "auth_style")
+
+    @auth_style.setter
+    def auth_style(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auth_style", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A space-separated list of OAuth scopes to request when fetching the access token.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenRequestHeaders")
+    def token_request_headers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional headers to include in the token request sent to the token endpoint.
+        """
+        return pulumi.get(self, "token_request_headers")
+
+    @token_request_headers.setter
+    def token_request_headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "token_request_headers", value)
+
+
+class CompanyOpentelemetryConnectorAuthenticationArgsDict(TypedDict):
+    api_key: NotRequired[pulumi.Input[Optional['CompanyOpentelemetryConnectorAuthenticationApiKeyArgsDict']]]
+    """
+    API key authentication configuration.
+    """
+    basic: NotRequired[pulumi.Input[Optional['CompanyOpentelemetryConnectorAuthenticationBasicArgsDict']]]
+    """
+    Basic authentication credentials (username and password).
+    """
+    bearer_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Bearer token for HTTP authentication.
+    """
+    oauth2_client_credentials: NotRequired[pulumi.Input[Optional['CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgsDict']]]
+    """
+    OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+    """
+
+@pulumi.input_type
+class CompanyOpentelemetryConnectorAuthenticationArgs:
+    def __init__(__self__, *,
+                 api_key: pulumi.Input[Optional['CompanyOpentelemetryConnectorAuthenticationApiKeyArgs']] = None,
+                 basic: pulumi.Input[Optional['CompanyOpentelemetryConnectorAuthenticationBasicArgs']] = None,
+                 bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth2_client_credentials: pulumi.Input[Optional['CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs']] = None):
+        """
+        :param pulumi.Input['CompanyOpentelemetryConnectorAuthenticationApiKeyArgs'] api_key: API key authentication configuration.
+        :param pulumi.Input['CompanyOpentelemetryConnectorAuthenticationBasicArgs'] basic: Basic authentication credentials (username and password).
+        :param pulumi.Input[_builtins.str] bearer_token: Bearer token for HTTP authentication.
+        :param pulumi.Input['CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs'] oauth2_client_credentials: OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+        """
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if basic is not None:
+            pulumi.set(__self__, "basic", basic)
+        if bearer_token is not None:
+            pulumi.set(__self__, "bearer_token", bearer_token)
+        if oauth2_client_credentials is not None:
+            pulumi.set(__self__, "oauth2_client_credentials", oauth2_client_credentials)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKey")
+    def api_key(self) -> pulumi.Input[Optional['CompanyOpentelemetryConnectorAuthenticationApiKeyArgs']]:
+        """
+        API key authentication configuration.
+        """
+        return pulumi.get(self, "api_key")
+
+    @api_key.setter
+    def api_key(self, value: pulumi.Input[Optional['CompanyOpentelemetryConnectorAuthenticationApiKeyArgs']]):
+        pulumi.set(self, "api_key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def basic(self) -> pulumi.Input[Optional['CompanyOpentelemetryConnectorAuthenticationBasicArgs']]:
+        """
+        Basic authentication credentials (username and password).
+        """
+        return pulumi.get(self, "basic")
+
+    @basic.setter
+    def basic(self, value: pulumi.Input[Optional['CompanyOpentelemetryConnectorAuthenticationBasicArgs']]):
+        pulumi.set(self, "basic", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bearerToken")
+    def bearer_token(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Bearer token for HTTP authentication.
+        """
+        return pulumi.get(self, "bearer_token")
+
+    @bearer_token.setter
+    def bearer_token(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bearer_token", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauth2ClientCredentials")
+    def oauth2_client_credentials(self) -> pulumi.Input[Optional['CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs']]:
+        """
+        OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+        """
+        return pulumi.get(self, "oauth2_client_credentials")
+
+    @oauth2_client_credentials.setter
+    def oauth2_client_credentials(self, value: pulumi.Input[Optional['CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs']]):
+        pulumi.set(self, "oauth2_client_credentials", value)
+
+
+class CompanyOpentelemetryConnectorAuthenticationApiKeyArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The API key.
+    """
+    token: pulumi.Input[_builtins.str]
+    """
+    The API secret.
+    """
+
+@pulumi.input_type
+class CompanyOpentelemetryConnectorAuthenticationApiKeyArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 token: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] key: The API key.
+        :param pulumi.Input[_builtins.str] token: The API secret.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "token", token)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The API key.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def token(self) -> pulumi.Input[_builtins.str]:
+        """
+        The API secret.
+        """
+        return pulumi.get(self, "token")
+
+    @token.setter
+    def token(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "token", value)
+
+
+class CompanyOpentelemetryConnectorAuthenticationBasicArgsDict(TypedDict):
+    password: pulumi.Input[_builtins.str]
+    """
+    Password for basic HTTP authentication.
+    """
+    username: pulumi.Input[_builtins.str]
+    """
+    Username for basic HTTP authentication.
+    """
+
+@pulumi.input_type
+class CompanyOpentelemetryConnectorAuthenticationBasicArgs:
+    def __init__(__self__, *,
+                 password: pulumi.Input[_builtins.str],
+                 username: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] password: Password for basic HTTP authentication.
+        :param pulumi.Input[_builtins.str] username: Username for basic HTTP authentication.
+        """
+        pulumi.set(__self__, "password", password)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[_builtins.str]:
+        """
+        Password for basic HTTP authentication.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[_builtins.str]:
+        """
+        Username for basic HTTP authentication.
+        """
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "username", value)
+
+
+class CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgsDict(TypedDict):
+    auth_url: pulumi.Input[_builtins.str]
+    """
+    The token endpoint URL used to request an access token.
+    """
+    client_id: pulumi.Input[_builtins.str]
+    """
+    The OAuth 2.0 client ID used to authenticate against the token endpoint.
+    """
+    client_secret: pulumi.Input[_builtins.str]
+    """
+    The OAuth 2.0 client secret used to authenticate against the token endpoint.
+    """
+    auth_style: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+    """
+    scopes: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A space-separated list of OAuth scopes to request when fetching the access token.
+    """
+    token_request_headers: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional headers to include in the token request sent to the token endpoint.
+    """
+
+@pulumi.input_type
+class CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs:
+    def __init__(__self__, *,
+                 auth_url: pulumi.Input[_builtins.str],
+                 client_id: pulumi.Input[_builtins.str],
+                 client_secret: pulumi.Input[_builtins.str],
+                 auth_style: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_request_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] auth_url: The token endpoint URL used to request an access token.
+        :param pulumi.Input[_builtins.str] client_id: The OAuth 2.0 client ID used to authenticate against the token endpoint.
+        :param pulumi.Input[_builtins.str] client_secret: The OAuth 2.0 client secret used to authenticate against the token endpoint.
+        :param pulumi.Input[_builtins.str] auth_style: How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+        :param pulumi.Input[_builtins.str] scopes: A space-separated list of OAuth scopes to request when fetching the access token.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] token_request_headers: Additional headers to include in the token request sent to the token endpoint.
+        """
+        pulumi.set(__self__, "auth_url", auth_url)
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "client_secret", client_secret)
+        if auth_style is not None:
+            pulumi.set(__self__, "auth_style", auth_style)
+        if scopes is not None:
+            pulumi.set(__self__, "scopes", scopes)
+        if token_request_headers is not None:
+            pulumi.set(__self__, "token_request_headers", token_request_headers)
+
+    @_builtins.property
+    @pulumi.getter(name="authUrl")
+    def auth_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The token endpoint URL used to request an access token.
+        """
+        return pulumi.get(self, "auth_url")
+
+    @auth_url.setter
+    def auth_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "auth_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The OAuth 2.0 client ID used to authenticate against the token endpoint.
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecret")
+    def client_secret(self) -> pulumi.Input[_builtins.str]:
+        """
+        The OAuth 2.0 client secret used to authenticate against the token endpoint.
+        """
+        return pulumi.get(self, "client_secret")
+
+    @client_secret.setter
+    def client_secret(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authStyle")
+    def auth_style(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+        """
+        return pulumi.get(self, "auth_style")
+
+    @auth_style.setter
+    def auth_style(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auth_style", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A space-separated list of OAuth scopes to request when fetching the access token.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenRequestHeaders")
+    def token_request_headers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional headers to include in the token request sent to the token endpoint.
+        """
+        return pulumi.get(self, "token_request_headers")
+
+    @token_request_headers.setter
+    def token_request_headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "token_request_headers", value)
 
 
 class CoralogixConnectorAuditFilterArgsDict(TypedDict):
@@ -3271,6 +3907,94 @@ class InboundAppSessionSettingsArgs:
     @user_template_id.setter
     def user_template_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_template_id", value)
+
+
+class InboundAppTokenHookSettingsArgsDict(TypedDict):
+    flow_id: pulumi.Input[_builtins.str]
+    """
+    The ID of an enabled management flow in the same project that runs before the access token is issued. An empty string removes the hook.
+    """
+    fail_open: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to issue the token without the hook's changes when the flow fails or times out. By default the token request fails instead. A request the flow rejects always fails.
+    """
+    grants: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The grant types the hook runs on, one or more of `client_credentials`, `token_exchange`, `jwt_bearer` and `refresh_token`. Required to have at least one entry when `flow_id` is set. Tokens issued by the authorization code, device code and CIBA grant types never run the hook.
+    """
+    timeout_ms: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    How long the token request waits for the flow, in milliseconds, up to `5000`. The default value `0` waits for 2000 milliseconds.
+    """
+
+@pulumi.input_type
+class InboundAppTokenHookSettingsArgs:
+    def __init__(__self__, *,
+                 flow_id: pulumi.Input[_builtins.str],
+                 fail_open: pulumi.Input[Optional[_builtins.bool]] = None,
+                 grants: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 timeout_ms: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] flow_id: The ID of an enabled management flow in the same project that runs before the access token is issued. An empty string removes the hook.
+        :param pulumi.Input[_builtins.bool] fail_open: Whether to issue the token without the hook's changes when the flow fails or times out. By default the token request fails instead. A request the flow rejects always fails.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] grants: The grant types the hook runs on, one or more of `client_credentials`, `token_exchange`, `jwt_bearer` and `refresh_token`. Required to have at least one entry when `flow_id` is set. Tokens issued by the authorization code, device code and CIBA grant types never run the hook.
+        :param pulumi.Input[_builtins.int] timeout_ms: How long the token request waits for the flow, in milliseconds, up to `5000`. The default value `0` waits for 2000 milliseconds.
+        """
+        pulumi.set(__self__, "flow_id", flow_id)
+        if fail_open is not None:
+            pulumi.set(__self__, "fail_open", fail_open)
+        if grants is not None:
+            pulumi.set(__self__, "grants", grants)
+        if timeout_ms is not None:
+            pulumi.set(__self__, "timeout_ms", timeout_ms)
+
+    @_builtins.property
+    @pulumi.getter(name="flowId")
+    def flow_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ID of an enabled management flow in the same project that runs before the access token is issued. An empty string removes the hook.
+        """
+        return pulumi.get(self, "flow_id")
+
+    @flow_id.setter
+    def flow_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "flow_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="failOpen")
+    def fail_open(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to issue the token without the hook's changes when the flow fails or times out. By default the token request fails instead. A request the flow rejects always fails.
+        """
+        return pulumi.get(self, "fail_open")
+
+    @fail_open.setter
+    def fail_open(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "fail_open", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def grants(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The grant types the hook runs on, one or more of `client_credentials`, `token_exchange`, `jwt_bearer` and `refresh_token`. Required to have at least one entry when `flow_id` is set. Tokens issued by the authorization code, device code and CIBA grant types never run the hook.
+        """
+        return pulumi.get(self, "grants")
+
+    @grants.setter
+    def grants(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "grants", value)
+
+    @_builtins.property
+    @pulumi.getter(name="timeoutMs")
+    def timeout_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How long the token request waits for the flow, in milliseconds, up to `5000`. The default value `0` waits for 2000 milliseconds.
+        """
+        return pulumi.get(self, "timeout_ms")
+
+    @timeout_ms.setter
+    def timeout_ms(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "timeout_ms", value)
 
 
 class InboundAppWorkloadClientAssertionArgsDict(TypedDict):

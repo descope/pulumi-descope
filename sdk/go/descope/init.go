@@ -59,6 +59,40 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AzureMonitorConnector{}
 	case "descope:index/bitsightConnector:BitsightConnector":
 		r = &BitsightConnector{}
+	case "descope:index/companyAuditWebhookConnector:CompanyAuditWebhookConnector":
+		r = &CompanyAuditWebhookConnector{}
+	case "descope:index/companyAwsEventbridgeConnector:CompanyAwsEventbridgeConnector":
+		r = &CompanyAwsEventbridgeConnector{}
+	case "descope:index/companyAwsS3Connector:CompanyAwsS3Connector":
+		r = &CompanyAwsS3Connector{}
+	case "descope:index/companyAzureMonitorConnector:CompanyAzureMonitorConnector":
+		r = &CompanyAzureMonitorConnector{}
+	case "descope:index/companyCoralogixConnector:CompanyCoralogixConnector":
+		r = &CompanyCoralogixConnector{}
+	case "descope:index/companyCriblConnector:CompanyCriblConnector":
+		r = &CompanyCriblConnector{}
+	case "descope:index/companyDatadogConnector:CompanyDatadogConnector":
+		r = &CompanyDatadogConnector{}
+	case "descope:index/companyGoogleCloudLoggingConnector:CompanyGoogleCloudLoggingConnector":
+		r = &CompanyGoogleCloudLoggingConnector{}
+	case "descope:index/companyGroundcoverConnector:CompanyGroundcoverConnector":
+		r = &CompanyGroundcoverConnector{}
+	case "descope:index/companyMicrosoftSentinelConnector:CompanyMicrosoftSentinelConnector":
+		r = &CompanyMicrosoftSentinelConnector{}
+	case "descope:index/companyMixpanelConnector:CompanyMixpanelConnector":
+		r = &CompanyMixpanelConnector{}
+	case "descope:index/companyNewrelicConnector:CompanyNewrelicConnector":
+		r = &CompanyNewrelicConnector{}
+	case "descope:index/companyOpentelemetryConnector:CompanyOpentelemetryConnector":
+		r = &CompanyOpentelemetryConnector{}
+	case "descope:index/companyPendoConnector:CompanyPendoConnector":
+		r = &CompanyPendoConnector{}
+	case "descope:index/companySnowflakeConnector:CompanySnowflakeConnector":
+		r = &CompanySnowflakeConnector{}
+	case "descope:index/companySplunkConnector:CompanySplunkConnector":
+		r = &CompanySplunkConnector{}
+	case "descope:index/companySumologicConnector:CompanySumologicConnector":
+		r = &CompanySumologicConnector{}
 	case "descope:index/coralogixConnector:CoralogixConnector":
 		r = &CoralogixConnector{}
 	case "descope:index/criblConnector:CriblConnector":
@@ -399,6 +433,91 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"descope",
 		"index/bitsightConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyAuditWebhookConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyAwsEventbridgeConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyAwsS3Connector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyAzureMonitorConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyCoralogixConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyCriblConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyDatadogConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyGoogleCloudLoggingConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyGroundcoverConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyMicrosoftSentinelConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyMixpanelConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyNewrelicConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyOpentelemetryConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companyPendoConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companySnowflakeConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companySplunkConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"descope",
+		"index/companySumologicConnector",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

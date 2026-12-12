@@ -17,14 +17,14 @@ public final class SegmentConnectorState extends com.pulumi.resources.ResourceAr
     public static final SegmentConnectorState Empty = new SegmentConnectorState();
 
     /**
-     * Load Segment&#39;s analytics.js library in your end users&#39; browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+     * Load Segment&#39;s analytics.js library in your end users&#39; browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
      * 
      */
     @Import(name="browserAnalytics")
     private @Nullable Output<Boolean> browserAnalytics;
 
     /**
-     * @return Load Segment&#39;s analytics.js library in your end users&#39; browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+     * @return Load Segment&#39;s analytics.js library in your end users&#39; browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
      * 
      */
     public Optional<Output<Boolean>> browserAnalytics() {
@@ -168,7 +168,7 @@ public final class SegmentConnectorState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param browserAnalytics Load Segment&#39;s analytics.js library in your end users&#39; browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+         * @param browserAnalytics Load Segment&#39;s analytics.js library in your end users&#39; browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class SegmentConnectorState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param browserAnalytics Load Segment&#39;s analytics.js library in your end users&#39; browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+         * @param browserAnalytics Load Segment&#39;s analytics.js library in your end users&#39; browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
          * 
          * @return builder
          * 

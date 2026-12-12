@@ -139,6 +139,8 @@ type InboundApp struct {
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// Disables the `urn:ietf:params:oauth:grant-type:token-exchange` grant type for this inbound app. When omitted, the current setting is kept, and a new app has the grant type enabled.
 	TokenExchangeDisabled pulumi.BoolOutput `pulumi:"tokenExchangeDisabled"`
+	// A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+	TokenHookSettings InboundAppTokenHookSettingsOutput `pulumi:"tokenHookSettings"`
 	// The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `clientAuthMethod` is `workloadIdentity`.
 	WorkloadClientAssertions InboundAppWorkloadClientAssertionArrayOutput `pulumi:"workloadClientAssertions"`
 }
@@ -245,6 +247,8 @@ type inboundAppState struct {
 	Tags []string `pulumi:"tags"`
 	// Disables the `urn:ietf:params:oauth:grant-type:token-exchange` grant type for this inbound app. When omitted, the current setting is kept, and a new app has the grant type enabled.
 	TokenExchangeDisabled *bool `pulumi:"tokenExchangeDisabled"`
+	// A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+	TokenHookSettings *InboundAppTokenHookSettings `pulumi:"tokenHookSettings"`
 	// The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `clientAuthMethod` is `workloadIdentity`.
 	WorkloadClientAssertions []InboundAppWorkloadClientAssertion `pulumi:"workloadClientAssertions"`
 }
@@ -312,6 +316,8 @@ type InboundAppState struct {
 	Tags pulumi.StringArrayInput
 	// Disables the `urn:ietf:params:oauth:grant-type:token-exchange` grant type for this inbound app. When omitted, the current setting is kept, and a new app has the grant type enabled.
 	TokenExchangeDisabled pulumi.BoolPtrInput
+	// A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+	TokenHookSettings InboundAppTokenHookSettingsPtrInput
 	// The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `clientAuthMethod` is `workloadIdentity`.
 	WorkloadClientAssertions InboundAppWorkloadClientAssertionArrayInput
 }
@@ -383,6 +389,8 @@ type inboundAppArgs struct {
 	Tags []string `pulumi:"tags"`
 	// Disables the `urn:ietf:params:oauth:grant-type:token-exchange` grant type for this inbound app. When omitted, the current setting is kept, and a new app has the grant type enabled.
 	TokenExchangeDisabled *bool `pulumi:"tokenExchangeDisabled"`
+	// A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+	TokenHookSettings *InboundAppTokenHookSettings `pulumi:"tokenHookSettings"`
 	// The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `clientAuthMethod` is `workloadIdentity`.
 	WorkloadClientAssertions []InboundAppWorkloadClientAssertion `pulumi:"workloadClientAssertions"`
 }
@@ -451,6 +459,8 @@ type InboundAppArgs struct {
 	Tags pulumi.StringArrayInput
 	// Disables the `urn:ietf:params:oauth:grant-type:token-exchange` grant type for this inbound app. When omitted, the current setting is kept, and a new app has the grant type enabled.
 	TokenExchangeDisabled pulumi.BoolPtrInput
+	// A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+	TokenHookSettings InboundAppTokenHookSettingsPtrInput
 	// The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `clientAuthMethod` is `workloadIdentity`.
 	WorkloadClientAssertions InboundAppWorkloadClientAssertionArrayInput
 }
@@ -695,6 +705,11 @@ func (o InboundAppOutput) Tags() pulumi.StringArrayOutput {
 // Disables the `urn:ietf:params:oauth:grant-type:token-exchange` grant type for this inbound app. When omitted, the current setting is kept, and a new app has the grant type enabled.
 func (o InboundAppOutput) TokenExchangeDisabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *InboundApp) pulumi.BoolOutput { return v.TokenExchangeDisabled }).(pulumi.BoolOutput)
+}
+
+// A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+func (o InboundAppOutput) TokenHookSettings() InboundAppTokenHookSettingsOutput {
+	return o.ApplyT(func(v *InboundApp) InboundAppTokenHookSettingsOutput { return v.TokenHookSettings }).(InboundAppTokenHookSettingsOutput)
 }
 
 // The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `clientAuthMethod` is `workloadIdentity`.

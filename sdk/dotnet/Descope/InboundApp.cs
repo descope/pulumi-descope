@@ -247,6 +247,12 @@ namespace Descope.Pulumi.Descope
         public Output<bool> TokenExchangeDisabled { get; private set; } = null!;
 
         /// <summary>
+        /// A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `FlowId` to an empty string and leave the other fields unset.
+        /// </summary>
+        [Output("tokenHookSettings")]
+        public Output<Outputs.InboundAppTokenHookSettings> TokenHookSettings { get; private set; } = null!;
+
+        /// <summary>
         /// The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `ClientAuthMethod` is `workloadIdentity`.
         /// </summary>
         [Output("workloadClientAssertions")]
@@ -553,6 +559,12 @@ namespace Descope.Pulumi.Descope
         [Input("tokenExchangeDisabled")]
         public Input<bool>? TokenExchangeDisabled { get; set; }
 
+        /// <summary>
+        /// A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `FlowId` to an empty string and leave the other fields unset.
+        /// </summary>
+        [Input("tokenHookSettings")]
+        public Input<Inputs.InboundAppTokenHookSettingsArgs>? TokenHookSettings { get; set; }
+
         [Input("workloadClientAssertions")]
         private InputList<Inputs.InboundAppWorkloadClientAssertionArgs>? _workloadClientAssertions;
 
@@ -822,6 +834,12 @@ namespace Descope.Pulumi.Descope
         /// </summary>
         [Input("tokenExchangeDisabled")]
         public Input<bool>? TokenExchangeDisabled { get; set; }
+
+        /// <summary>
+        /// A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `FlowId` to an empty string and leave the other fields unset.
+        /// </summary>
+        [Input("tokenHookSettings")]
+        public Input<Inputs.InboundAppTokenHookSettingsGetArgs>? TokenHookSettings { get; set; }
 
         [Input("workloadClientAssertions")]
         private InputList<Inputs.InboundAppWorkloadClientAssertionGetArgs>? _workloadClientAssertions;

@@ -62,6 +62,10 @@ export class SnowflakeConnector extends pulumi.CustomResource {
      */
     declare public readonly authType: pulumi.Output<string>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    declare public readonly companyAuditsDisabled: pulumi.Output<boolean>;
+    /**
      * The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db->DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
      */
     declare public readonly database: pulumi.Output<string>;
@@ -74,7 +78,7 @@ export class SnowflakeConnector extends pulumi.CustomResource {
      */
     declare public readonly disabled: pulumi.Output<boolean>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     declare public readonly maskPii: pulumi.Output<boolean>;
     /**
@@ -141,6 +145,7 @@ export class SnowflakeConnector extends pulumi.CustomResource {
             resourceInputs["auditFilters"] = state?.auditFilters;
             resourceInputs["auditTable"] = state?.auditTable;
             resourceInputs["authType"] = state?.authType;
+            resourceInputs["companyAuditsDisabled"] = state?.companyAuditsDisabled;
             resourceInputs["database"] = state?.database;
             resourceInputs["description"] = state?.description;
             resourceInputs["disabled"] = state?.disabled;
@@ -179,6 +184,7 @@ export class SnowflakeConnector extends pulumi.CustomResource {
             resourceInputs["auditFilters"] = args?.auditFilters;
             resourceInputs["auditTable"] = args?.auditTable;
             resourceInputs["authType"] = args?.authType;
+            resourceInputs["companyAuditsDisabled"] = args?.companyAuditsDisabled;
             resourceInputs["database"] = args?.database;
             resourceInputs["description"] = args?.description;
             resourceInputs["disabled"] = args?.disabled;
@@ -231,6 +237,10 @@ export interface SnowflakeConnectorState {
      */
     authType?: pulumi.Input<string | undefined>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
+    /**
      * The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db->DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
      */
     database?: pulumi.Input<string | undefined>;
@@ -243,7 +253,7 @@ export interface SnowflakeConnectorState {
      */
     disabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     maskPii?: pulumi.Input<boolean | undefined>;
     /**
@@ -321,6 +331,10 @@ export interface SnowflakeConnectorArgs {
      */
     authType?: pulumi.Input<string | undefined>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
+    /**
      * The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db->DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
      */
     database: pulumi.Input<string>;
@@ -333,7 +347,7 @@ export interface SnowflakeConnectorArgs {
      */
     disabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     maskPii?: pulumi.Input<boolean | undefined>;
     /**

@@ -25,6 +25,7 @@ class AuditWebhookConnectorArgs:
                  project_id: pulumi.Input[_builtins.str],
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['AuditWebhookConnectorAuditFilterArgs']]]] = None,
                  authentication: pulumi.Input[Optional['AuditWebhookConnectorAuthenticationArgs']] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -39,6 +40,7 @@ class AuditWebhookConnectorArgs:
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[Sequence[pulumi.Input['AuditWebhookConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input['AuditWebhookConnectorAuthenticationArgs'] authentication: Authentication Information
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: The headers to send with the request
@@ -53,6 +55,8 @@ class AuditWebhookConnectorArgs:
             pulumi.set(__self__, "audit_filters", audit_filters)
         if authentication is not None:
             pulumi.set(__self__, "authentication", authentication)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if disabled is not None:
@@ -115,6 +119,18 @@ class AuditWebhookConnectorArgs:
     @authentication.setter
     def authentication(self, value: pulumi.Input[Optional['AuditWebhookConnectorAuthenticationArgs']]):
         pulumi.set(self, "authentication", value)
+
+    @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
 
     @_builtins.property
     @pulumi.getter
@@ -207,6 +223,7 @@ class _AuditWebhookConnectorState:
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['AuditWebhookConnectorAuditFilterArgs']]]] = None,
                  authentication: pulumi.Input[Optional['AuditWebhookConnectorAuthenticationArgs']] = None,
                  base_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -221,6 +238,7 @@ class _AuditWebhookConnectorState:
         :param pulumi.Input[Sequence[pulumi.Input['AuditWebhookConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input['AuditWebhookConnectorAuthenticationArgs'] authentication: Authentication Information
         :param pulumi.Input[_builtins.str] base_url: The base URL to fetch
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: The headers to send with the request
@@ -236,6 +254,8 @@ class _AuditWebhookConnectorState:
             pulumi.set(__self__, "authentication", authentication)
         if base_url is not None:
             pulumi.set(__self__, "base_url", base_url)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if disabled is not None:
@@ -288,6 +308,18 @@ class _AuditWebhookConnectorState:
     @base_url.setter
     def base_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "base_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
 
     @_builtins.property
     @pulumi.getter
@@ -395,6 +427,7 @@ class AuditWebhookConnector(pulumi.CustomResource):
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AuditWebhookConnectorAuditFilterArgs', 'AuditWebhookConnectorAuditFilterArgsDict', 'outputs.AuditWebhookConnectorAuditFilter']]]]] = None,
                  authentication: pulumi.Input[Optional[Union['AuditWebhookConnectorAuthenticationArgs', 'AuditWebhookConnectorAuthenticationArgsDict', 'outputs.AuditWebhookConnectorAuthentication']]] = None,
                  base_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -413,6 +446,7 @@ class AuditWebhookConnector(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['AuditWebhookConnectorAuditFilterArgs', 'AuditWebhookConnectorAuditFilterArgsDict', 'outputs.AuditWebhookConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[Union['AuditWebhookConnectorAuthenticationArgs', 'AuditWebhookConnectorAuthenticationArgsDict', 'outputs.AuditWebhookConnectorAuthentication']] authentication: Authentication Information
         :param pulumi.Input[_builtins.str] base_url: The base URL to fetch
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: The headers to send with the request
@@ -450,6 +484,7 @@ class AuditWebhookConnector(pulumi.CustomResource):
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AuditWebhookConnectorAuditFilterArgs', 'AuditWebhookConnectorAuditFilterArgsDict', 'outputs.AuditWebhookConnectorAuditFilter']]]]] = None,
                  authentication: pulumi.Input[Optional[Union['AuditWebhookConnectorAuthenticationArgs', 'AuditWebhookConnectorAuthenticationArgsDict', 'outputs.AuditWebhookConnectorAuthentication']]] = None,
                  base_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -472,6 +507,7 @@ class AuditWebhookConnector(pulumi.CustomResource):
             if base_url is None and not opts.urn:
                 raise TypeError("Missing required property 'base_url'")
             __props__.__dict__["base_url"] = base_url
+            __props__.__dict__["company_audits_disabled"] = company_audits_disabled
             __props__.__dict__["description"] = description
             __props__.__dict__["disabled"] = disabled
             __props__.__dict__["headers"] = headers
@@ -497,6 +533,7 @@ class AuditWebhookConnector(pulumi.CustomResource):
             audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AuditWebhookConnectorAuditFilterArgs', 'AuditWebhookConnectorAuditFilterArgsDict', 'outputs.AuditWebhookConnectorAuditFilter']]]]] = None,
             authentication: pulumi.Input[Optional[Union['AuditWebhookConnectorAuthenticationArgs', 'AuditWebhookConnectorAuthenticationArgsDict', 'outputs.AuditWebhookConnectorAuthentication']]] = None,
             base_url: pulumi.Input[Optional[_builtins.str]] = None,
+            company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -515,6 +552,7 @@ class AuditWebhookConnector(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['AuditWebhookConnectorAuditFilterArgs', 'AuditWebhookConnectorAuditFilterArgsDict', 'outputs.AuditWebhookConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[Union['AuditWebhookConnectorAuthenticationArgs', 'AuditWebhookConnectorAuthenticationArgsDict', 'outputs.AuditWebhookConnectorAuthentication']] authentication: Authentication Information
         :param pulumi.Input[_builtins.str] base_url: The base URL to fetch
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: The headers to send with the request
@@ -531,6 +569,7 @@ class AuditWebhookConnector(pulumi.CustomResource):
         __props__.__dict__["audit_filters"] = audit_filters
         __props__.__dict__["authentication"] = authentication
         __props__.__dict__["base_url"] = base_url
+        __props__.__dict__["company_audits_disabled"] = company_audits_disabled
         __props__.__dict__["description"] = description
         __props__.__dict__["disabled"] = disabled
         __props__.__dict__["headers"] = headers
@@ -564,6 +603,14 @@ class AuditWebhookConnector(pulumi.CustomResource):
         The base URL to fetch
         """
         return pulumi.get(self, "base_url")
+
+    @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
 
     @_builtins.property
     @pulumi.getter

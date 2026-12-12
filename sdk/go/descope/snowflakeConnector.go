@@ -28,13 +28,15 @@ type SnowflakeConnector struct {
 	AuditTable pulumi.StringOutput `pulumi:"auditTable"`
 	// How Descope authenticates to the Snowflake SQL API. See the connector documentation for the setup steps of each method.
 	AuthType pulumi.StringOutput `pulumi:"authType"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolOutput `pulumi:"companyAuditsDisabled"`
 	// The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db->DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
 	Database pulumi.StringOutput `pulumi:"database"`
 	// A description of what your connector is used for.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled pulumi.BoolOutput `pulumi:"disabled"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolOutput `pulumi:"maskPii"`
 	// The minimum time between writes to Snowflake, in minutes. When set, events are accumulated and written in a single batch at most once per interval, which lets the warehouse auto-suspend between writes and reduces cost. Set to 0 (or leave empty) to write events according to the default Descope cycle.
 	MinFlushIntervalMinutes pulumi.Float64Output `pulumi:"minFlushIntervalMinutes"`
@@ -132,13 +134,15 @@ type snowflakeConnectorState struct {
 	AuditTable *string `pulumi:"auditTable"`
 	// How Descope authenticates to the Snowflake SQL API. See the connector documentation for the setup steps of each method.
 	AuthType *string `pulumi:"authType"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db->DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
 	Database *string `pulumi:"database"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled *bool `pulumi:"disabled"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// The minimum time between writes to Snowflake, in minutes. When set, events are accumulated and written in a single batch at most once per interval, which lets the warehouse auto-suspend between writes and reduces cost. Set to 0 (or leave empty) to write events according to the default Descope cycle.
 	MinFlushIntervalMinutes *float64 `pulumi:"minFlushIntervalMinutes"`
@@ -177,13 +181,15 @@ type SnowflakeConnectorState struct {
 	AuditTable pulumi.StringPtrInput
 	// How Descope authenticates to the Snowflake SQL API. See the connector documentation for the setup steps of each method.
 	AuthType pulumi.StringPtrInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db->DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
 	Database pulumi.StringPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled pulumi.BoolPtrInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// The minimum time between writes to Snowflake, in minutes. When set, events are accumulated and written in a single batch at most once per interval, which lets the warehouse auto-suspend between writes and reduces cost. Set to 0 (or leave empty) to write events according to the default Descope cycle.
 	MinFlushIntervalMinutes pulumi.Float64PtrInput
@@ -226,13 +232,15 @@ type snowflakeConnectorArgs struct {
 	AuditTable *string `pulumi:"auditTable"`
 	// How Descope authenticates to the Snowflake SQL API. See the connector documentation for the setup steps of each method.
 	AuthType *string `pulumi:"authType"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db->DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
 	Database string `pulumi:"database"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled *bool `pulumi:"disabled"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// The minimum time between writes to Snowflake, in minutes. When set, events are accumulated and written in a single batch at most once per interval, which lets the warehouse auto-suspend between writes and reduces cost. Set to 0 (or leave empty) to write events according to the default Descope cycle.
 	MinFlushIntervalMinutes *float64 `pulumi:"minFlushIntervalMinutes"`
@@ -272,13 +280,15 @@ type SnowflakeConnectorArgs struct {
 	AuditTable pulumi.StringPtrInput
 	// How Descope authenticates to the Snowflake SQL API. See the connector documentation for the setup steps of each method.
 	AuthType pulumi.StringPtrInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db->DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
 	Database pulumi.StringInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
 	Disabled pulumi.BoolPtrInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// The minimum time between writes to Snowflake, in minutes. When set, events are accumulated and written in a single batch at most once per interval, which lets the warehouse auto-suspend between writes and reduces cost. Set to 0 (or leave empty) to write events according to the default Descope cycle.
 	MinFlushIntervalMinutes pulumi.Float64PtrInput
@@ -421,6 +431,11 @@ func (o SnowflakeConnectorOutput) AuthType() pulumi.StringOutput {
 	return o.ApplyT(func(v *SnowflakeConnector) pulumi.StringOutput { return v.AuthType }).(pulumi.StringOutput)
 }
 
+// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+func (o SnowflakeConnectorOutput) CompanyAuditsDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *SnowflakeConnector) pulumi.BoolOutput { return v.CompanyAuditsDisabled }).(pulumi.BoolOutput)
+}
+
 // The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db->DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
 func (o SnowflakeConnectorOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v *SnowflakeConnector) pulumi.StringOutput { return v.Database }).(pulumi.StringOutput)
@@ -436,7 +451,7 @@ func (o SnowflakeConnectorOutput) Disabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SnowflakeConnector) pulumi.BoolOutput { return v.Disabled }).(pulumi.BoolOutput)
 }
 
-// Whether to mask personally identifiable information in the logs.
+// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 func (o SnowflakeConnectorOutput) MaskPii() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SnowflakeConnector) pulumi.BoolOutput { return v.MaskPii }).(pulumi.BoolOutput)
 }

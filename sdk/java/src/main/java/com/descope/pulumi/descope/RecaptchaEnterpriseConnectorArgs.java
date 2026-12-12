@@ -198,6 +198,21 @@ public final class RecaptchaEnterpriseConnectorArgs extends com.pulumi.resources
         return this.siteKey;
     }
 
+    /**
+     * Whether the connector should send all requests from specific static IPs.
+     * 
+     */
+    @Import(name="useStaticIps")
+    private @Nullable Output<Boolean> useStaticIps;
+
+    /**
+     * @return Whether the connector should send all requests from specific static IPs.
+     * 
+     */
+    public Optional<Output<Boolean>> useStaticIps() {
+        return Optional.ofNullable(this.useStaticIps);
+    }
+
     private RecaptchaEnterpriseConnectorArgs() {}
 
     private RecaptchaEnterpriseConnectorArgs(RecaptchaEnterpriseConnectorArgs $) {
@@ -213,6 +228,7 @@ public final class RecaptchaEnterpriseConnectorArgs extends com.pulumi.resources
         this.overrideAssessment = $.overrideAssessment;
         this.projectId = $.projectId;
         this.siteKey = $.siteKey;
+        this.useStaticIps = $.useStaticIps;
     }
 
     public static Builder builder() {
@@ -483,6 +499,27 @@ public final class RecaptchaEnterpriseConnectorArgs extends com.pulumi.resources
          */
         public Builder siteKey(String siteKey) {
             return siteKey(Output.of(siteKey));
+        }
+
+        /**
+         * @param useStaticIps Whether the connector should send all requests from specific static IPs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder useStaticIps(@Nullable Output<Boolean> useStaticIps) {
+            $.useStaticIps = useStaticIps;
+            return this;
+        }
+
+        /**
+         * @param useStaticIps Whether the connector should send all requests from specific static IPs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder useStaticIps(Boolean useStaticIps) {
+            return useStaticIps(Output.of(useStaticIps));
         }
 
         public RecaptchaEnterpriseConnectorArgs build() {
