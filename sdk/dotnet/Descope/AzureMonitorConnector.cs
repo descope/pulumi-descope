@@ -41,6 +41,12 @@ namespace Descope.Pulumi.Descope
         public Output<string> ClientSecret { get; private set; } = null!;
 
         /// <summary>
+        /// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        /// </summary>
+        [Output("companyAuditsDisabled")]
+        public Output<bool> CompanyAuditsDisabled { get; private set; } = null!;
+
+        /// <summary>
         /// The immutable ID of the OTLP-enabled data collection rule, in the form dcr-\n\n.
         /// </summary>
         [Output("dcrImmutableId")]
@@ -192,6 +198,12 @@ namespace Descope.Pulumi.Descope
         }
 
         /// <summary>
+        /// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        /// </summary>
+        [Input("companyAuditsDisabled")]
+        public Input<bool>? CompanyAuditsDisabled { get; set; }
+
+        /// <summary>
         /// The immutable ID of the OTLP-enabled data collection rule, in the form dcr-\n\n.
         /// </summary>
         [Input("dcrImmutableId", required: true)]
@@ -298,6 +310,12 @@ namespace Descope.Pulumi.Descope
                 _clientSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        /// <summary>
+        /// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        /// </summary>
+        [Input("companyAuditsDisabled")]
+        public Input<bool>? CompanyAuditsDisabled { get; set; }
 
         /// <summary>
         /// The immutable ID of the OTLP-enabled data collection rule, in the form dcr-\n\n.

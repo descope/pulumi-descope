@@ -64,6 +64,21 @@ public final class DatadogConnectorState extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     * 
+     */
+    @Import(name="companyAuditsDisabled")
+    private @Nullable Output<Boolean> companyAuditsDisabled;
+
+    /**
+     * @return Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     * 
+     */
+    public Optional<Output<Boolean>> companyAuditsDisabled() {
+        return Optional.ofNullable(this.companyAuditsDisabled);
+    }
+
+    /**
      * A description of what your connector is used for.
      * 
      */
@@ -94,14 +109,14 @@ public final class DatadogConnectorState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      * 
      */
     @Import(name="maskPii")
     private @Nullable Output<Boolean> maskPii;
 
     /**
-     * @return Whether to mask personally identifiable information in the logs.
+     * @return Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      * 
      */
     public Optional<Output<Boolean>> maskPii() {
@@ -204,6 +219,7 @@ public final class DatadogConnectorState extends com.pulumi.resources.ResourceAr
         this.apiKey = $.apiKey;
         this.auditEnabled = $.auditEnabled;
         this.auditFilters = $.auditFilters;
+        this.companyAuditsDisabled = $.companyAuditsDisabled;
         this.description = $.description;
         this.disabled = $.disabled;
         this.maskPii = $.maskPii;
@@ -307,6 +323,27 @@ public final class DatadogConnectorState extends com.pulumi.resources.ResourceAr
         }
 
         /**
+         * @param companyAuditsDisabled Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder companyAuditsDisabled(@Nullable Output<Boolean> companyAuditsDisabled) {
+            $.companyAuditsDisabled = companyAuditsDisabled;
+            return this;
+        }
+
+        /**
+         * @param companyAuditsDisabled Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder companyAuditsDisabled(Boolean companyAuditsDisabled) {
+            return companyAuditsDisabled(Output.of(companyAuditsDisabled));
+        }
+
+        /**
          * @param description A description of what your connector is used for.
          * 
          * @return builder
@@ -349,7 +386,7 @@ public final class DatadogConnectorState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param maskPii Whether to mask personally identifiable information in the logs.
+         * @param maskPii Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
          * 
          * @return builder
          * 
@@ -360,7 +397,7 @@ public final class DatadogConnectorState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param maskPii Whether to mask personally identifiable information in the logs.
+         * @param maskPii Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
          * 
          * @return builder
          * 

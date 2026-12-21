@@ -54,6 +54,10 @@ export class MicrosoftSentinelConnector extends pulumi.CustomResource {
      */
     declare public readonly clientSecret: pulumi.Output<string>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    declare public readonly companyAuditsDisabled: pulumi.Output<boolean>;
+    /**
      * The immutable ID of the data collection rule, in the form dcr-\n\n. The Terraform guide outputs it as dcrImmutableId.
      */
     declare public readonly dcrImmutableId: pulumi.Output<string>;
@@ -70,7 +74,7 @@ export class MicrosoftSentinelConnector extends pulumi.CustomResource {
      */
     declare public readonly ingestionEndpoint: pulumi.Output<string>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     declare public readonly maskPii: pulumi.Output<boolean>;
     /**
@@ -115,6 +119,7 @@ export class MicrosoftSentinelConnector extends pulumi.CustomResource {
             resourceInputs["auditFilters"] = state?.auditFilters;
             resourceInputs["clientId"] = state?.clientId;
             resourceInputs["clientSecret"] = state?.clientSecret;
+            resourceInputs["companyAuditsDisabled"] = state?.companyAuditsDisabled;
             resourceInputs["dcrImmutableId"] = state?.dcrImmutableId;
             resourceInputs["description"] = state?.description;
             resourceInputs["disabled"] = state?.disabled;
@@ -153,6 +158,7 @@ export class MicrosoftSentinelConnector extends pulumi.CustomResource {
             resourceInputs["auditFilters"] = args?.auditFilters;
             resourceInputs["clientId"] = args?.clientId;
             resourceInputs["clientSecret"] = args?.clientSecret ? pulumi.secret(args.clientSecret) : undefined;
+            resourceInputs["companyAuditsDisabled"] = args?.companyAuditsDisabled;
             resourceInputs["dcrImmutableId"] = args?.dcrImmutableId;
             resourceInputs["description"] = args?.description;
             resourceInputs["disabled"] = args?.disabled;
@@ -193,6 +199,10 @@ export interface MicrosoftSentinelConnectorState {
      */
     clientSecret?: pulumi.Input<string | undefined>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
+    /**
      * The immutable ID of the data collection rule, in the form dcr-\n\n. The Terraform guide outputs it as dcrImmutableId.
      */
     dcrImmutableId?: pulumi.Input<string | undefined>;
@@ -209,7 +219,7 @@ export interface MicrosoftSentinelConnectorState {
      */
     ingestionEndpoint?: pulumi.Input<string | undefined>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     maskPii?: pulumi.Input<boolean | undefined>;
     /**
@@ -259,6 +269,10 @@ export interface MicrosoftSentinelConnectorArgs {
      */
     clientSecret: pulumi.Input<string>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
+    /**
      * The immutable ID of the data collection rule, in the form dcr-\n\n. The Terraform guide outputs it as dcrImmutableId.
      */
     dcrImmutableId: pulumi.Input<string>;
@@ -275,7 +289,7 @@ export interface MicrosoftSentinelConnectorArgs {
      */
     ingestionEndpoint: pulumi.Input<string>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     maskPii?: pulumi.Input<boolean | undefined>;
     /**

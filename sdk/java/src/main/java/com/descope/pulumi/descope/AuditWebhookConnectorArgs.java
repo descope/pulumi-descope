@@ -67,6 +67,21 @@ public final class AuditWebhookConnectorArgs extends com.pulumi.resources.Resour
     }
 
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     * 
+     */
+    @Import(name="companyAuditsDisabled")
+    private @Nullable Output<Boolean> companyAuditsDisabled;
+
+    /**
+     * @return Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     * 
+     */
+    public Optional<Output<Boolean>> companyAuditsDisabled() {
+        return Optional.ofNullable(this.companyAuditsDisabled);
+    }
+
+    /**
      * A description of what your connector is used for.
      * 
      */
@@ -192,6 +207,7 @@ public final class AuditWebhookConnectorArgs extends com.pulumi.resources.Resour
         this.auditFilters = $.auditFilters;
         this.authentication = $.authentication;
         this.baseUrl = $.baseUrl;
+        this.companyAuditsDisabled = $.companyAuditsDisabled;
         this.description = $.description;
         this.disabled = $.disabled;
         this.headers = $.headers;
@@ -291,6 +307,27 @@ public final class AuditWebhookConnectorArgs extends com.pulumi.resources.Resour
          */
         public Builder baseUrl(String baseUrl) {
             return baseUrl(Output.of(baseUrl));
+        }
+
+        /**
+         * @param companyAuditsDisabled Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder companyAuditsDisabled(@Nullable Output<Boolean> companyAuditsDisabled) {
+            $.companyAuditsDisabled = companyAuditsDisabled;
+            return this;
+        }
+
+        /**
+         * @param companyAuditsDisabled Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder companyAuditsDisabled(Boolean companyAuditsDisabled) {
+            return companyAuditsDisabled(Output.of(companyAuditsDisabled));
         }
 
         /**

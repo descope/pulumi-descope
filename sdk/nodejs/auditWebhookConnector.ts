@@ -50,6 +50,10 @@ export class AuditWebhookConnector extends pulumi.CustomResource {
      */
     declare public readonly baseUrl: pulumi.Output<string>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    declare public readonly companyAuditsDisabled: pulumi.Output<boolean>;
+    /**
      * A description of what your connector is used for.
      */
     declare public readonly description: pulumi.Output<string>;
@@ -98,6 +102,7 @@ export class AuditWebhookConnector extends pulumi.CustomResource {
             resourceInputs["auditFilters"] = state?.auditFilters;
             resourceInputs["authentication"] = state?.authentication;
             resourceInputs["baseUrl"] = state?.baseUrl;
+            resourceInputs["companyAuditsDisabled"] = state?.companyAuditsDisabled;
             resourceInputs["description"] = state?.description;
             resourceInputs["disabled"] = state?.disabled;
             resourceInputs["headers"] = state?.headers;
@@ -117,6 +122,7 @@ export class AuditWebhookConnector extends pulumi.CustomResource {
             resourceInputs["auditFilters"] = args?.auditFilters;
             resourceInputs["authentication"] = args?.authentication;
             resourceInputs["baseUrl"] = args?.baseUrl;
+            resourceInputs["companyAuditsDisabled"] = args?.companyAuditsDisabled;
             resourceInputs["description"] = args?.description;
             resourceInputs["disabled"] = args?.disabled;
             resourceInputs["headers"] = args?.headers;
@@ -149,6 +155,10 @@ export interface AuditWebhookConnectorState {
      * The base URL to fetch
      */
     baseUrl?: pulumi.Input<string | undefined>;
+    /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * A description of what your connector is used for.
      */
@@ -199,6 +209,10 @@ export interface AuditWebhookConnectorArgs {
      * The base URL to fetch
      */
     baseUrl: pulumi.Input<string>;
+    /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * A description of what your connector is used for.
      */

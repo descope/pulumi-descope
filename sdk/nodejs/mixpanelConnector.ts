@@ -50,6 +50,10 @@ export class MixpanelConnector extends pulumi.CustomResource {
      */
     declare public readonly auditFilters: pulumi.Output<outputs.MixpanelConnectorAuditFilter[]>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    declare public readonly companyAuditsDisabled: pulumi.Output<boolean>;
+    /**
      * The unique identifier for your Mixpanel project.
      */
     declare public readonly configProjectId: pulumi.Output<string>;
@@ -114,6 +118,7 @@ export class MixpanelConnector extends pulumi.CustomResource {
             resourceInputs["apiSecret"] = state?.apiSecret;
             resourceInputs["auditEnabled"] = state?.auditEnabled;
             resourceInputs["auditFilters"] = state?.auditFilters;
+            resourceInputs["companyAuditsDisabled"] = state?.companyAuditsDisabled;
             resourceInputs["configProjectId"] = state?.configProjectId;
             resourceInputs["description"] = state?.description;
             resourceInputs["disabled"] = state?.disabled;
@@ -137,6 +142,7 @@ export class MixpanelConnector extends pulumi.CustomResource {
             resourceInputs["apiSecret"] = args?.apiSecret ? pulumi.secret(args.apiSecret) : undefined;
             resourceInputs["auditEnabled"] = args?.auditEnabled;
             resourceInputs["auditFilters"] = args?.auditFilters;
+            resourceInputs["companyAuditsDisabled"] = args?.companyAuditsDisabled;
             resourceInputs["configProjectId"] = args?.configProjectId;
             resourceInputs["description"] = args?.description;
             resourceInputs["disabled"] = args?.disabled;
@@ -173,6 +179,10 @@ export interface MixpanelConnectorState {
      * Specify which events will be sent to the external audit service (including tenant selection).
      */
     auditFilters?: pulumi.Input<pulumi.Input<inputs.MixpanelConnectorAuditFilter>[] | undefined>;
+    /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * The unique identifier for your Mixpanel project.
      */
@@ -239,6 +249,10 @@ export interface MixpanelConnectorArgs {
      * Specify which events will be sent to the external audit service (including tenant selection).
      */
     auditFilters?: pulumi.Input<pulumi.Input<inputs.MixpanelConnectorAuditFilter>[] | undefined>;
+    /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * The unique identifier for your Mixpanel project.
      */

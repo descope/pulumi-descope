@@ -30,6 +30,7 @@ class AwsEventbridgeConnectorArgs:
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['AwsEventbridgeConnectorAuditFilterArgs']]]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  external_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -50,10 +51,11 @@ class AwsEventbridgeConnectorArgs:
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input['AwsEventbridgeConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] auth_type: The authentication type to use.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] external_id: The external ID to use when assuming the role.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.str] role_arn: The Amazon Resource Name (ARN) of the role to assume.
         :param pulumi.Input[_builtins.str] secret_access_key: The secret AWS access key.
@@ -72,6 +74,8 @@ class AwsEventbridgeConnectorArgs:
             pulumi.set(__self__, "audit_filters", audit_filters)
         if auth_type is not None:
             pulumi.set(__self__, "auth_type", auth_type)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if disabled is not None:
@@ -198,6 +202,18 @@ class AwsEventbridgeConnectorArgs:
         pulumi.set(self, "auth_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -237,7 +253,7 @@ class AwsEventbridgeConnectorArgs:
     @pulumi.getter(name="maskPii")
     def mask_pii(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to mask personally identifiable information in the logs.
+        Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         """
         return pulumi.get(self, "mask_pii")
 
@@ -301,6 +317,7 @@ class _AwsEventbridgeConnectorState:
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['AwsEventbridgeConnectorAuditFilterArgs']]]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  detail_type: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -321,12 +338,13 @@ class _AwsEventbridgeConnectorState:
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input['AwsEventbridgeConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] auth_type: The authentication type to use.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.str] detail_type: The detail type for the EventBridge event. This is a free-form string used to identify the event type, e.g. `descope.audit.event`.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] event_bus_name: The name or ARN of the EventBridge event bus. Use `default` for the default event bus or provide a custom event bus name/ARN.
         :param pulumi.Input[_builtins.str] external_id: The external ID to use when assuming the role.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] region: The AWS EventBridge region, e.g. `us-east-1`.
@@ -343,6 +361,8 @@ class _AwsEventbridgeConnectorState:
             pulumi.set(__self__, "audit_filters", audit_filters)
         if auth_type is not None:
             pulumi.set(__self__, "auth_type", auth_type)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if detail_type is not None:
@@ -419,6 +439,18 @@ class _AwsEventbridgeConnectorState:
         pulumi.set(self, "auth_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -482,7 +514,7 @@ class _AwsEventbridgeConnectorState:
     @pulumi.getter(name="maskPii")
     def mask_pii(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to mask personally identifiable information in the logs.
+        Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         """
         return pulumi.get(self, "mask_pii")
 
@@ -585,6 +617,7 @@ class AwsEventbridgeConnector(pulumi.CustomResource):
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AwsEventbridgeConnectorAuditFilterArgs', 'AwsEventbridgeConnectorAuditFilterArgsDict', 'outputs.AwsEventbridgeConnectorAuditFilter']]]]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  detail_type: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -609,12 +642,13 @@ class AwsEventbridgeConnector(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AwsEventbridgeConnectorAuditFilterArgs', 'AwsEventbridgeConnectorAuditFilterArgsDict', 'outputs.AwsEventbridgeConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] auth_type: The authentication type to use.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.str] detail_type: The detail type for the EventBridge event. This is a free-form string used to identify the event type, e.g. `descope.audit.event`.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] event_bus_name: The name or ARN of the EventBridge event bus. Use `default` for the default event bus or provide a custom event bus name/ARN.
         :param pulumi.Input[_builtins.str] external_id: The external ID to use when assuming the role.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] region: The AWS EventBridge region, e.g. `us-east-1`.
@@ -652,6 +686,7 @@ class AwsEventbridgeConnector(pulumi.CustomResource):
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AwsEventbridgeConnectorAuditFilterArgs', 'AwsEventbridgeConnectorAuditFilterArgsDict', 'outputs.AwsEventbridgeConnectorAuditFilter']]]]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  detail_type: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -678,6 +713,7 @@ class AwsEventbridgeConnector(pulumi.CustomResource):
             __props__.__dict__["audit_enabled"] = audit_enabled
             __props__.__dict__["audit_filters"] = audit_filters
             __props__.__dict__["auth_type"] = auth_type
+            __props__.__dict__["company_audits_disabled"] = company_audits_disabled
             __props__.__dict__["description"] = description
             if detail_type is None and not opts.urn:
                 raise TypeError("Missing required property 'detail_type'")
@@ -717,6 +753,7 @@ class AwsEventbridgeConnector(pulumi.CustomResource):
             audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AwsEventbridgeConnectorAuditFilterArgs', 'AwsEventbridgeConnectorAuditFilterArgsDict', 'outputs.AwsEventbridgeConnectorAuditFilter']]]]] = None,
             auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+            company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             detail_type: pulumi.Input[Optional[_builtins.str]] = None,
             disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -741,12 +778,13 @@ class AwsEventbridgeConnector(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AwsEventbridgeConnectorAuditFilterArgs', 'AwsEventbridgeConnectorAuditFilterArgsDict', 'outputs.AwsEventbridgeConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] auth_type: The authentication type to use.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.str] detail_type: The detail type for the EventBridge event. This is a free-form string used to identify the event type, e.g. `descope.audit.event`.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] event_bus_name: The name or ARN of the EventBridge event bus. Use `default` for the default event bus or provide a custom event bus name/ARN.
         :param pulumi.Input[_builtins.str] external_id: The external ID to use when assuming the role.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.str] project_id: The ID of the Descope project that the connector belongs to. Changing this value will require the resource to be deleted and recreated.
         :param pulumi.Input[_builtins.str] region: The AWS EventBridge region, e.g. `us-east-1`.
@@ -763,6 +801,7 @@ class AwsEventbridgeConnector(pulumi.CustomResource):
         __props__.__dict__["audit_enabled"] = audit_enabled
         __props__.__dict__["audit_filters"] = audit_filters
         __props__.__dict__["auth_type"] = auth_type
+        __props__.__dict__["company_audits_disabled"] = company_audits_disabled
         __props__.__dict__["description"] = description
         __props__.__dict__["detail_type"] = detail_type
         __props__.__dict__["disabled"] = disabled
@@ -811,6 +850,14 @@ class AwsEventbridgeConnector(pulumi.CustomResource):
         return pulumi.get(self, "auth_type")
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Output[_builtins.str]:
         """
@@ -854,7 +901,7 @@ class AwsEventbridgeConnector(pulumi.CustomResource):
     @pulumi.getter(name="maskPii")
     def mask_pii(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to mask personally identifiable information in the logs.
+        Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         """
         return pulumi.get(self, "mask_pii")
 

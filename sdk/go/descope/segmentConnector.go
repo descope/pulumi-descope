@@ -16,7 +16,7 @@ import (
 type SegmentConnector struct {
 	pulumi.CustomResourceState
 
-	// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+	// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
 	BrowserAnalytics pulumi.BoolOutput `pulumi:"browserAnalytics"`
 	// A description of what your connector is used for.
 	Description pulumi.StringOutput `pulumi:"description"`
@@ -77,7 +77,7 @@ func GetSegmentConnector(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SegmentConnector resources.
 type segmentConnectorState struct {
-	// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+	// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
 	BrowserAnalytics *bool `pulumi:"browserAnalytics"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
@@ -96,7 +96,7 @@ type segmentConnectorState struct {
 }
 
 type SegmentConnectorState struct {
-	// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+	// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
 	BrowserAnalytics pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
@@ -119,7 +119,7 @@ func (SegmentConnectorState) ElementType() reflect.Type {
 }
 
 type segmentConnectorArgs struct {
-	// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+	// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
 	BrowserAnalytics *bool `pulumi:"browserAnalytics"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
@@ -139,7 +139,7 @@ type segmentConnectorArgs struct {
 
 // The set of arguments for constructing a SegmentConnector resource.
 type SegmentConnectorArgs struct {
-	// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+	// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
 	BrowserAnalytics pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
@@ -244,7 +244,7 @@ func (o SegmentConnectorOutput) ToSegmentConnectorOutputWithContext(ctx context.
 	return o
 }
 
-// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
 func (o SegmentConnectorOutput) BrowserAnalytics() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SegmentConnector) pulumi.BoolOutput { return v.BrowserAnalytics }).(pulumi.BoolOutput)
 }

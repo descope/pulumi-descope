@@ -181,6 +181,142 @@ export interface AzureMonitorConnectorAuditFilter {
     values: pulumi.Input<pulumi.Input<string>[]>;
 }
 
+export interface CompanyAuditWebhookConnectorAuthentication {
+    /**
+     * API key authentication configuration.
+     */
+    apiKey?: pulumi.Input<inputs.CompanyAuditWebhookConnectorAuthenticationApiKey | undefined>;
+    /**
+     * Basic authentication credentials (username and password).
+     */
+    basic?: pulumi.Input<inputs.CompanyAuditWebhookConnectorAuthenticationBasic | undefined>;
+    /**
+     * Bearer token for HTTP authentication.
+     */
+    bearerToken?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+     */
+    oauth2ClientCredentials?: pulumi.Input<inputs.CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials | undefined>;
+}
+
+export interface CompanyAuditWebhookConnectorAuthenticationApiKey {
+    /**
+     * The API key.
+     */
+    key: pulumi.Input<string>;
+    /**
+     * The API secret.
+     */
+    token: pulumi.Input<string>;
+}
+
+export interface CompanyAuditWebhookConnectorAuthenticationBasic {
+    /**
+     * Password for basic HTTP authentication.
+     */
+    password: pulumi.Input<string>;
+    /**
+     * Username for basic HTTP authentication.
+     */
+    username: pulumi.Input<string>;
+}
+
+export interface CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials {
+    /**
+     * How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+     */
+    authStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The token endpoint URL used to request an access token.
+     */
+    authUrl: pulumi.Input<string>;
+    /**
+     * The OAuth 2.0 client ID used to authenticate against the token endpoint.
+     */
+    clientId: pulumi.Input<string>;
+    /**
+     * The OAuth 2.0 client secret used to authenticate against the token endpoint.
+     */
+    clientSecret: pulumi.Input<string>;
+    /**
+     * A space-separated list of OAuth scopes to request when fetching the access token.
+     */
+    scopes?: pulumi.Input<string | undefined>;
+    /**
+     * Additional headers to include in the token request sent to the token endpoint.
+     */
+    tokenRequestHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+}
+
+export interface CompanyOpentelemetryConnectorAuthentication {
+    /**
+     * API key authentication configuration.
+     */
+    apiKey?: pulumi.Input<inputs.CompanyOpentelemetryConnectorAuthenticationApiKey | undefined>;
+    /**
+     * Basic authentication credentials (username and password).
+     */
+    basic?: pulumi.Input<inputs.CompanyOpentelemetryConnectorAuthenticationBasic | undefined>;
+    /**
+     * Bearer token for HTTP authentication.
+     */
+    bearerToken?: pulumi.Input<string | undefined>;
+    /**
+     * OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+     */
+    oauth2ClientCredentials?: pulumi.Input<inputs.CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials | undefined>;
+}
+
+export interface CompanyOpentelemetryConnectorAuthenticationApiKey {
+    /**
+     * The API key.
+     */
+    key: pulumi.Input<string>;
+    /**
+     * The API secret.
+     */
+    token: pulumi.Input<string>;
+}
+
+export interface CompanyOpentelemetryConnectorAuthenticationBasic {
+    /**
+     * Password for basic HTTP authentication.
+     */
+    password: pulumi.Input<string>;
+    /**
+     * Username for basic HTTP authentication.
+     */
+    username: pulumi.Input<string>;
+}
+
+export interface CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials {
+    /**
+     * How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+     */
+    authStyle?: pulumi.Input<string | undefined>;
+    /**
+     * The token endpoint URL used to request an access token.
+     */
+    authUrl: pulumi.Input<string>;
+    /**
+     * The OAuth 2.0 client ID used to authenticate against the token endpoint.
+     */
+    clientId: pulumi.Input<string>;
+    /**
+     * The OAuth 2.0 client secret used to authenticate against the token endpoint.
+     */
+    clientSecret: pulumi.Input<string>;
+    /**
+     * A space-separated list of OAuth scopes to request when fetching the access token.
+     */
+    scopes?: pulumi.Input<string | undefined>;
+    /**
+     * Additional headers to include in the token request sent to the token endpoint.
+     */
+    tokenRequestHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+}
+
 export interface CoralogixConnectorAuditFilter {
     /**
      * The field name to filter on (either 'actions' or 'tenants').
@@ -689,6 +825,25 @@ export interface InboundAppSessionSettings {
      * The ID of the JWT template to use for user JWTs issued to this inbound app.
      */
     userTemplateId?: pulumi.Input<string | undefined>;
+}
+
+export interface InboundAppTokenHookSettings {
+    /**
+     * Whether to issue the token without the hook's changes when the flow fails or times out. By default the token request fails instead. A request the flow rejects always fails.
+     */
+    failOpen?: pulumi.Input<boolean | undefined>;
+    /**
+     * The ID of an enabled management flow in the same project that runs before the access token is issued. An empty string removes the hook.
+     */
+    flowId: pulumi.Input<string>;
+    /**
+     * The grant types the hook runs on, one or more of `clientCredentials`, `tokenExchange`, `jwtBearer` and `refreshToken`. Required to have at least one entry when `flowId` is set. Tokens issued by the authorization code, device code and CIBA grant types never run the hook.
+     */
+    grants?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * How long the token request waits for the flow, in milliseconds, up to `5000`. The default value `0` waits for 2000 milliseconds.
+     */
+    timeoutMs?: pulumi.Input<number | undefined>;
 }
 
 export interface InboundAppWorkloadClientAssertion {

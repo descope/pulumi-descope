@@ -50,6 +50,10 @@ export class NewrelicConnector extends pulumi.CustomResource {
      */
     declare public readonly auditFilters: pulumi.Output<outputs.NewrelicConnectorAuditFilter[]>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    declare public readonly companyAuditsDisabled: pulumi.Output<boolean>;
+    /**
      * The New Relic data center the account belongs to. Possible values are: `US`, `EU`, `FedRAMP`. Default is `US`.
      */
     declare public readonly dataCenter: pulumi.Output<string>;
@@ -98,6 +102,7 @@ export class NewrelicConnector extends pulumi.CustomResource {
             resourceInputs["apiKey"] = state?.apiKey;
             resourceInputs["auditEnabled"] = state?.auditEnabled;
             resourceInputs["auditFilters"] = state?.auditFilters;
+            resourceInputs["companyAuditsDisabled"] = state?.companyAuditsDisabled;
             resourceInputs["dataCenter"] = state?.dataCenter;
             resourceInputs["description"] = state?.description;
             resourceInputs["disabled"] = state?.disabled;
@@ -117,6 +122,7 @@ export class NewrelicConnector extends pulumi.CustomResource {
             resourceInputs["apiKey"] = args?.apiKey ? pulumi.secret(args.apiKey) : undefined;
             resourceInputs["auditEnabled"] = args?.auditEnabled;
             resourceInputs["auditFilters"] = args?.auditFilters;
+            resourceInputs["companyAuditsDisabled"] = args?.companyAuditsDisabled;
             resourceInputs["dataCenter"] = args?.dataCenter;
             resourceInputs["description"] = args?.description;
             resourceInputs["disabled"] = args?.disabled;
@@ -149,6 +155,10 @@ export interface NewrelicConnectorState {
      * Specify which events will be sent to the external audit service (including tenant selection).
      */
     auditFilters?: pulumi.Input<pulumi.Input<inputs.NewrelicConnectorAuditFilter>[] | undefined>;
+    /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * The New Relic data center the account belongs to. Possible values are: `US`, `EU`, `FedRAMP`. Default is `US`.
      */
@@ -199,6 +209,10 @@ export interface NewrelicConnectorArgs {
      * Specify which events will be sent to the external audit service (including tenant selection).
      */
     auditFilters?: pulumi.Input<pulumi.Input<inputs.NewrelicConnectorAuditFilter>[] | undefined>;
+    /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * The New Relic data center the account belongs to. Possible values are: `US`, `EU`, `FedRAMP`. Default is `US`.
      */

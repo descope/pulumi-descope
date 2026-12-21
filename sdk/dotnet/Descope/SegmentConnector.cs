@@ -17,7 +17,7 @@ namespace Descope.Pulumi.Descope
     public partial class SegmentConnector : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+        /// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
         /// </summary>
         [Output("browserAnalytics")]
         public Output<bool> BrowserAnalytics { get; private set; } = null!;
@@ -116,7 +116,7 @@ namespace Descope.Pulumi.Descope
     public sealed class SegmentConnectorArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+        /// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
         /// </summary>
         [Input("browserAnalytics")]
         public Input<bool>? BrowserAnalytics { get; set; }
@@ -182,7 +182,7 @@ namespace Descope.Pulumi.Descope
     public sealed class SegmentConnectorState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it.
+        /// Load Segment's analytics.js library in your end users' browsers during flows, so Segment can recognize the same visitor across your sites. Loading the library sends no events on its own, and you choose which screens or actions load it. With Auto Audit on, it loads in every flow.
         /// </summary>
         [Input("browserAnalytics")]
         public Input<bool>? BrowserAnalytics { get; set; }

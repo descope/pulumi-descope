@@ -20,6 +20,8 @@ type SplunkConnector struct {
 	AuditEnabled pulumi.BoolOutput `pulumi:"auditEnabled"`
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters SplunkConnectorAuditFilterArrayOutput `pulumi:"auditFilters"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolOutput `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -88,6 +90,8 @@ type splunkConnectorState struct {
 	AuditEnabled *bool `pulumi:"auditEnabled"`
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters []SplunkConnectorAuditFilter `pulumi:"auditFilters"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -111,6 +115,8 @@ type SplunkConnectorState struct {
 	AuditEnabled pulumi.BoolPtrInput
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters SplunkConnectorAuditFilterArrayInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -138,6 +144,8 @@ type splunkConnectorArgs struct {
 	AuditEnabled *bool `pulumi:"auditEnabled"`
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters []SplunkConnectorAuditFilter `pulumi:"auditFilters"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -162,6 +170,8 @@ type SplunkConnectorArgs struct {
 	AuditEnabled pulumi.BoolPtrInput
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters SplunkConnectorAuditFilterArrayInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -275,6 +285,11 @@ func (o SplunkConnectorOutput) AuditEnabled() pulumi.BoolOutput {
 // Specify which events will be sent to the external audit service (including tenant selection).
 func (o SplunkConnectorOutput) AuditFilters() SplunkConnectorAuditFilterArrayOutput {
 	return o.ApplyT(func(v *SplunkConnector) SplunkConnectorAuditFilterArrayOutput { return v.AuditFilters }).(SplunkConnectorAuditFilterArrayOutput)
+}
+
+// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+func (o SplunkConnectorOutput) CompanyAuditsDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *SplunkConnector) pulumi.BoolOutput { return v.CompanyAuditsDisabled }).(pulumi.BoolOutput)
 }
 
 // A description of what your connector is used for.

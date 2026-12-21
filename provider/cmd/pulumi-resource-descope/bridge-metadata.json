@@ -188,6 +188,74 @@
                 "current": "descope:index/bitsightConnector:BitsightConnector",
                 "majorVersion": 1
             },
+            "descope_company_audit_webhook_connector": {
+                "current": "descope:index/companyAuditWebhookConnector:CompanyAuditWebhookConnector",
+                "majorVersion": 1
+            },
+            "descope_company_aws_eventbridge_connector": {
+                "current": "descope:index/companyAwsEventbridgeConnector:CompanyAwsEventbridgeConnector",
+                "majorVersion": 1
+            },
+            "descope_company_aws_s3_connector": {
+                "current": "descope:index/companyAwsS3Connector:CompanyAwsS3Connector",
+                "majorVersion": 1
+            },
+            "descope_company_azure_monitor_connector": {
+                "current": "descope:index/companyAzureMonitorConnector:CompanyAzureMonitorConnector",
+                "majorVersion": 1
+            },
+            "descope_company_coralogix_connector": {
+                "current": "descope:index/companyCoralogixConnector:CompanyCoralogixConnector",
+                "majorVersion": 1
+            },
+            "descope_company_cribl_connector": {
+                "current": "descope:index/companyCriblConnector:CompanyCriblConnector",
+                "majorVersion": 1
+            },
+            "descope_company_datadog_connector": {
+                "current": "descope:index/companyDatadogConnector:CompanyDatadogConnector",
+                "majorVersion": 1
+            },
+            "descope_company_google_cloud_logging_connector": {
+                "current": "descope:index/companyGoogleCloudLoggingConnector:CompanyGoogleCloudLoggingConnector",
+                "majorVersion": 1
+            },
+            "descope_company_groundcover_connector": {
+                "current": "descope:index/companyGroundcoverConnector:CompanyGroundcoverConnector",
+                "majorVersion": 1
+            },
+            "descope_company_microsoft_sentinel_connector": {
+                "current": "descope:index/companyMicrosoftSentinelConnector:CompanyMicrosoftSentinelConnector",
+                "majorVersion": 1
+            },
+            "descope_company_mixpanel_connector": {
+                "current": "descope:index/companyMixpanelConnector:CompanyMixpanelConnector",
+                "majorVersion": 1
+            },
+            "descope_company_newrelic_connector": {
+                "current": "descope:index/companyNewrelicConnector:CompanyNewrelicConnector",
+                "majorVersion": 1
+            },
+            "descope_company_opentelemetry_connector": {
+                "current": "descope:index/companyOpentelemetryConnector:CompanyOpentelemetryConnector",
+                "majorVersion": 1
+            },
+            "descope_company_pendo_connector": {
+                "current": "descope:index/companyPendoConnector:CompanyPendoConnector",
+                "majorVersion": 1
+            },
+            "descope_company_snowflake_connector": {
+                "current": "descope:index/companySnowflakeConnector:CompanySnowflakeConnector",
+                "majorVersion": 1
+            },
+            "descope_company_splunk_connector": {
+                "current": "descope:index/companySplunkConnector:CompanySplunkConnector",
+                "majorVersion": 1
+            },
+            "descope_company_sumologic_connector": {
+                "current": "descope:index/companySumologicConnector:CompanySumologicConnector",
+                "majorVersion": 1
+            },
             "descope_coralogix_connector": {
                 "current": "descope:index/coralogixConnector:CoralogixConnector",
                 "majorVersion": 1,
@@ -457,6 +525,13 @@
                     },
                     "tags": {
                         "maxItemsOne": false
+                    },
+                    "token_hook_settings": {
+                        "fields": {
+                            "grants": {
+                                "maxItemsOne": false
+                            }
+                        }
                     },
                     "workload_client_assertions": {
                         "maxItemsOne": false,
@@ -1116,6 +1191,23 @@
             "descope_aws_translate_connector": {},
             "descope_azure_monitor_connector": {},
             "descope_bitsight_connector": {},
+            "descope_company_audit_webhook_connector": {},
+            "descope_company_aws_eventbridge_connector": {},
+            "descope_company_aws_s3_connector": {},
+            "descope_company_azure_monitor_connector": {},
+            "descope_company_coralogix_connector": {},
+            "descope_company_cribl_connector": {},
+            "descope_company_datadog_connector": {},
+            "descope_company_google_cloud_logging_connector": {},
+            "descope_company_groundcover_connector": {},
+            "descope_company_microsoft_sentinel_connector": {},
+            "descope_company_mixpanel_connector": {},
+            "descope_company_newrelic_connector": {},
+            "descope_company_opentelemetry_connector": {},
+            "descope_company_pendo_connector": {},
+            "descope_company_snowflake_connector": {},
+            "descope_company_splunk_connector": {},
+            "descope_company_sumologic_connector": {},
             "descope_coralogix_connector": {},
             "descope_cribl_connector": {},
             "descope_darwinium_connector": {},

@@ -32,6 +32,7 @@ class SnowflakeConnectorArgs:
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['SnowflakeConnectorAuditFilterArgs']]]] = None,
                  audit_table: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  mask_pii: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -56,9 +57,10 @@ class SnowflakeConnectorArgs:
         :param pulumi.Input[Sequence[pulumi.Input['SnowflakeConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] audit_table: The table to write audit events to, exactly as stored (unquoted names are uppercased: audit*logs->AUDIT*LOGS). Run SHOW TABLES to check. Defaults to `DESCOPE_AUDIT_LOGS`.
         :param pulumi.Input[_builtins.str] auth_type: How Descope authenticates to the Snowflake SQL API. See the connector documentation for the setup steps of each method.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.float] min_flush_interval_minutes: The minimum time between writes to Snowflake, in minutes. When set, events are accumulated and written in a single batch at most once per interval, which lets the warehouse auto-suspend between writes and reduces cost. Set to 0 (or leave empty) to write events according to the default Descope cycle.
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.str] private_key: The private key in PEM format, RSA 2048-bit or stronger. Descope reads PKCS#8 encrypted with PBES2, or unencrypted PKCS#8 or PKCS#1. For Snowflake's own key-pair requirements see https://docs.snowflake.com/en/user-guide/key-pair-auth.
@@ -84,6 +86,8 @@ class SnowflakeConnectorArgs:
             pulumi.set(__self__, "audit_table", audit_table)
         if auth_type is not None:
             pulumi.set(__self__, "auth_type", auth_type)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if disabled is not None:
@@ -238,6 +242,18 @@ class SnowflakeConnectorArgs:
         pulumi.set(self, "auth_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -265,7 +281,7 @@ class SnowflakeConnectorArgs:
     @pulumi.getter(name="maskPii")
     def mask_pii(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to mask personally identifiable information in the logs.
+        Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         """
         return pulumi.get(self, "mask_pii")
 
@@ -367,6 +383,7 @@ class _SnowflakeConnectorState:
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['SnowflakeConnectorAuditFilterArgs']]]] = None,
                  audit_table: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  database: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -391,10 +408,11 @@ class _SnowflakeConnectorState:
         :param pulumi.Input[Sequence[pulumi.Input['SnowflakeConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] audit_table: The table to write audit events to, exactly as stored (unquoted names are uppercased: audit*logs->AUDIT*LOGS). Run SHOW TABLES to check. Defaults to `DESCOPE_AUDIT_LOGS`.
         :param pulumi.Input[_builtins.str] auth_type: How Descope authenticates to the Snowflake SQL API. See the connector documentation for the setup steps of each method.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] database: The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db->DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.float] min_flush_interval_minutes: The minimum time between writes to Snowflake, in minutes. When set, events are accumulated and written in a single batch at most once per interval, which lets the warehouse auto-suspend between writes and reduces cost. Set to 0 (or leave empty) to write events according to the default Descope cycle.
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.str] private_key: The private key in PEM format, RSA 2048-bit or stronger. Descope reads PKCS#8 encrypted with PBES2, or unencrypted PKCS#8 or PKCS#1. For Snowflake's own key-pair requirements see https://docs.snowflake.com/en/user-guide/key-pair-auth.
@@ -419,6 +437,8 @@ class _SnowflakeConnectorState:
             pulumi.set(__self__, "audit_table", audit_table)
         if auth_type is not None:
             pulumi.set(__self__, "auth_type", auth_type)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if database is not None:
             pulumi.set(__self__, "database", database)
         if description is not None:
@@ -523,6 +543,18 @@ class _SnowflakeConnectorState:
         pulumi.set(self, "auth_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -562,7 +594,7 @@ class _SnowflakeConnectorState:
     @pulumi.getter(name="maskPii")
     def mask_pii(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to mask personally identifiable information in the logs.
+        Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         """
         return pulumi.get(self, "mask_pii")
 
@@ -715,6 +747,7 @@ class SnowflakeConnector(pulumi.CustomResource):
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SnowflakeConnectorAuditFilterArgs', 'SnowflakeConnectorAuditFilterArgsDict', 'outputs.SnowflakeConnectorAuditFilter']]]]] = None,
                  audit_table: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  database: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -743,10 +776,11 @@ class SnowflakeConnector(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['SnowflakeConnectorAuditFilterArgs', 'SnowflakeConnectorAuditFilterArgsDict', 'outputs.SnowflakeConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] audit_table: The table to write audit events to, exactly as stored (unquoted names are uppercased: audit*logs->AUDIT*LOGS). Run SHOW TABLES to check. Defaults to `DESCOPE_AUDIT_LOGS`.
         :param pulumi.Input[_builtins.str] auth_type: How Descope authenticates to the Snowflake SQL API. See the connector documentation for the setup steps of each method.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] database: The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db->DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.float] min_flush_interval_minutes: The minimum time between writes to Snowflake, in minutes. When set, events are accumulated and written in a single batch at most once per interval, which lets the warehouse auto-suspend between writes and reduces cost. Set to 0 (or leave empty) to write events according to the default Descope cycle.
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.str] private_key: The private key in PEM format, RSA 2048-bit or stronger. Descope reads PKCS#8 encrypted with PBES2, or unencrypted PKCS#8 or PKCS#1. For Snowflake's own key-pair requirements see https://docs.snowflake.com/en/user-guide/key-pair-auth.
@@ -790,6 +824,7 @@ class SnowflakeConnector(pulumi.CustomResource):
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SnowflakeConnectorAuditFilterArgs', 'SnowflakeConnectorAuditFilterArgsDict', 'outputs.SnowflakeConnectorAuditFilter']]]]] = None,
                  audit_table: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  database: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -820,6 +855,7 @@ class SnowflakeConnector(pulumi.CustomResource):
             __props__.__dict__["audit_filters"] = audit_filters
             __props__.__dict__["audit_table"] = audit_table
             __props__.__dict__["auth_type"] = auth_type
+            __props__.__dict__["company_audits_disabled"] = company_audits_disabled
             if database is None and not opts.urn:
                 raise TypeError("Missing required property 'database'")
             __props__.__dict__["database"] = database
@@ -863,6 +899,7 @@ class SnowflakeConnector(pulumi.CustomResource):
             audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SnowflakeConnectorAuditFilterArgs', 'SnowflakeConnectorAuditFilterArgsDict', 'outputs.SnowflakeConnectorAuditFilter']]]]] = None,
             audit_table: pulumi.Input[Optional[_builtins.str]] = None,
             auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+            company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             database: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             disabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -891,10 +928,11 @@ class SnowflakeConnector(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['SnowflakeConnectorAuditFilterArgs', 'SnowflakeConnectorAuditFilterArgsDict', 'outputs.SnowflakeConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
         :param pulumi.Input[_builtins.str] audit_table: The table to write audit events to, exactly as stored (unquoted names are uppercased: audit*logs->AUDIT*LOGS). Run SHOW TABLES to check. Defaults to `DESCOPE_AUDIT_LOGS`.
         :param pulumi.Input[_builtins.str] auth_type: How Descope authenticates to the Snowflake SQL API. See the connector documentation for the setup steps of each method.
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] database: The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db->DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
-        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs.
+        :param pulumi.Input[_builtins.bool] mask_pii: Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         :param pulumi.Input[_builtins.float] min_flush_interval_minutes: The minimum time between writes to Snowflake, in minutes. When set, events are accumulated and written in a single batch at most once per interval, which lets the warehouse auto-suspend between writes and reduces cost. Set to 0 (or leave empty) to write events according to the default Descope cycle.
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
         :param pulumi.Input[_builtins.str] private_key: The private key in PEM format, RSA 2048-bit or stronger. Descope reads PKCS#8 encrypted with PBES2, or unencrypted PKCS#8 or PKCS#1. For Snowflake's own key-pair requirements see https://docs.snowflake.com/en/user-guide/key-pair-auth.
@@ -917,6 +955,7 @@ class SnowflakeConnector(pulumi.CustomResource):
         __props__.__dict__["audit_filters"] = audit_filters
         __props__.__dict__["audit_table"] = audit_table
         __props__.__dict__["auth_type"] = auth_type
+        __props__.__dict__["company_audits_disabled"] = company_audits_disabled
         __props__.__dict__["database"] = database
         __props__.__dict__["description"] = description
         __props__.__dict__["disabled"] = disabled
@@ -983,6 +1022,14 @@ class SnowflakeConnector(pulumi.CustomResource):
         return pulumi.get(self, "auth_type")
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @_builtins.property
     @pulumi.getter
     def database(self) -> pulumi.Output[_builtins.str]:
         """
@@ -1010,7 +1057,7 @@ class SnowflakeConnector(pulumi.CustomResource):
     @pulumi.getter(name="maskPii")
     def mask_pii(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to mask personally identifiable information in the logs.
+        Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         """
         return pulumi.get(self, "mask_pii")
 

@@ -22,6 +22,8 @@ type AuditWebhookConnector struct {
 	Authentication AuditWebhookConnectorAuthenticationOutput `pulumi:"authentication"`
 	// The base URL to fetch
 	BaseUrl pulumi.StringOutput `pulumi:"baseUrl"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolOutput `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -93,6 +95,8 @@ type auditWebhookConnectorState struct {
 	Authentication *AuditWebhookConnectorAuthentication `pulumi:"authentication"`
 	// The base URL to fetch
 	BaseUrl *string `pulumi:"baseUrl"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -118,6 +122,8 @@ type AuditWebhookConnectorState struct {
 	Authentication AuditWebhookConnectorAuthenticationPtrInput
 	// The base URL to fetch
 	BaseUrl pulumi.StringPtrInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -147,6 +153,8 @@ type auditWebhookConnectorArgs struct {
 	Authentication *AuditWebhookConnectorAuthentication `pulumi:"authentication"`
 	// The base URL to fetch
 	BaseUrl string `pulumi:"baseUrl"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -173,6 +181,8 @@ type AuditWebhookConnectorArgs struct {
 	Authentication AuditWebhookConnectorAuthenticationPtrInput
 	// The base URL to fetch
 	BaseUrl pulumi.StringInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -291,6 +301,11 @@ func (o AuditWebhookConnectorOutput) Authentication() AuditWebhookConnectorAuthe
 // The base URL to fetch
 func (o AuditWebhookConnectorOutput) BaseUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *AuditWebhookConnector) pulumi.StringOutput { return v.BaseUrl }).(pulumi.StringOutput)
+}
+
+// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+func (o AuditWebhookConnectorOutput) CompanyAuditsDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *AuditWebhookConnector) pulumi.BoolOutput { return v.CompanyAuditsDisabled }).(pulumi.BoolOutput)
 }
 
 // A description of what your connector is used for.

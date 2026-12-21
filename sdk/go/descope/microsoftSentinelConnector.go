@@ -24,6 +24,8 @@ type MicrosoftSentinelConnector struct {
 	ClientId pulumi.StringOutput `pulumi:"clientId"`
 	// A client secret of the Entra application. Entra client secrets expire, so update this value before the secret does.
 	ClientSecret pulumi.StringOutput `pulumi:"clientSecret"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolOutput `pulumi:"companyAuditsDisabled"`
 	// The immutable ID of the data collection rule, in the form dcr-\n\n. The Terraform guide outputs it as dcrImmutableId.
 	DcrImmutableId pulumi.StringOutput `pulumi:"dcrImmutableId"`
 	// A description of what your connector is used for.
@@ -32,7 +34,7 @@ type MicrosoftSentinelConnector struct {
 	Disabled pulumi.BoolOutput `pulumi:"disabled"`
 	// The logs ingestion endpoint of the data collection rule, for example https://\n\n-\n\n.\n\n-1.ingest.monitor.azure.com. The Terraform guide outputs it as ingestionEndpoint.
 	IngestionEndpoint pulumi.StringOutput `pulumi:"ingestionEndpoint"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolOutput `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -114,6 +116,8 @@ type microsoftSentinelConnectorState struct {
 	ClientId *string `pulumi:"clientId"`
 	// A client secret of the Entra application. Entra client secrets expire, so update this value before the secret does.
 	ClientSecret *string `pulumi:"clientSecret"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// The immutable ID of the data collection rule, in the form dcr-\n\n. The Terraform guide outputs it as dcrImmutableId.
 	DcrImmutableId *string `pulumi:"dcrImmutableId"`
 	// A description of what your connector is used for.
@@ -122,7 +126,7 @@ type microsoftSentinelConnectorState struct {
 	Disabled *bool `pulumi:"disabled"`
 	// The logs ingestion endpoint of the data collection rule, for example https://\n\n-\n\n.\n\n-1.ingest.monitor.azure.com. The Terraform guide outputs it as ingestionEndpoint.
 	IngestionEndpoint *string `pulumi:"ingestionEndpoint"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name *string `pulumi:"name"`
@@ -147,6 +151,8 @@ type MicrosoftSentinelConnectorState struct {
 	ClientId pulumi.StringPtrInput
 	// A client secret of the Entra application. Entra client secrets expire, so update this value before the secret does.
 	ClientSecret pulumi.StringPtrInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// The immutable ID of the data collection rule, in the form dcr-\n\n. The Terraform guide outputs it as dcrImmutableId.
 	DcrImmutableId pulumi.StringPtrInput
 	// A description of what your connector is used for.
@@ -155,7 +161,7 @@ type MicrosoftSentinelConnectorState struct {
 	Disabled pulumi.BoolPtrInput
 	// The logs ingestion endpoint of the data collection rule, for example https://\n\n-\n\n.\n\n-1.ingest.monitor.azure.com. The Terraform guide outputs it as ingestionEndpoint.
 	IngestionEndpoint pulumi.StringPtrInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// A custom name for your connector.
 	Name pulumi.StringPtrInput
@@ -184,6 +190,8 @@ type microsoftSentinelConnectorArgs struct {
 	ClientId string `pulumi:"clientId"`
 	// A client secret of the Entra application. Entra client secrets expire, so update this value before the secret does.
 	ClientSecret string `pulumi:"clientSecret"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// The immutable ID of the data collection rule, in the form dcr-\n\n. The Terraform guide outputs it as dcrImmutableId.
 	DcrImmutableId string `pulumi:"dcrImmutableId"`
 	// A description of what your connector is used for.
@@ -192,7 +200,7 @@ type microsoftSentinelConnectorArgs struct {
 	Disabled *bool `pulumi:"disabled"`
 	// The logs ingestion endpoint of the data collection rule, for example https://\n\n-\n\n.\n\n-1.ingest.monitor.azure.com. The Terraform guide outputs it as ingestionEndpoint.
 	IngestionEndpoint string `pulumi:"ingestionEndpoint"`
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii *bool `pulumi:"maskPii"`
 	// A custom name for your connector.
 	Name *string `pulumi:"name"`
@@ -218,6 +226,8 @@ type MicrosoftSentinelConnectorArgs struct {
 	ClientId pulumi.StringInput
 	// A client secret of the Entra application. Entra client secrets expire, so update this value before the secret does.
 	ClientSecret pulumi.StringInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// The immutable ID of the data collection rule, in the form dcr-\n\n. The Terraform guide outputs it as dcrImmutableId.
 	DcrImmutableId pulumi.StringInput
 	// A description of what your connector is used for.
@@ -226,7 +236,7 @@ type MicrosoftSentinelConnectorArgs struct {
 	Disabled pulumi.BoolPtrInput
 	// The logs ingestion endpoint of the data collection rule, for example https://\n\n-\n\n.\n\n-1.ingest.monitor.azure.com. The Terraform guide outputs it as ingestionEndpoint.
 	IngestionEndpoint pulumi.StringInput
-	// Whether to mask personally identifiable information in the logs.
+	// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 	MaskPii pulumi.BoolPtrInput
 	// A custom name for your connector.
 	Name pulumi.StringPtrInput
@@ -351,6 +361,11 @@ func (o MicrosoftSentinelConnectorOutput) ClientSecret() pulumi.StringOutput {
 	return o.ApplyT(func(v *MicrosoftSentinelConnector) pulumi.StringOutput { return v.ClientSecret }).(pulumi.StringOutput)
 }
 
+// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+func (o MicrosoftSentinelConnectorOutput) CompanyAuditsDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *MicrosoftSentinelConnector) pulumi.BoolOutput { return v.CompanyAuditsDisabled }).(pulumi.BoolOutput)
+}
+
 // The immutable ID of the data collection rule, in the form dcr-\n\n. The Terraform guide outputs it as dcrImmutableId.
 func (o MicrosoftSentinelConnectorOutput) DcrImmutableId() pulumi.StringOutput {
 	return o.ApplyT(func(v *MicrosoftSentinelConnector) pulumi.StringOutput { return v.DcrImmutableId }).(pulumi.StringOutput)
@@ -371,7 +386,7 @@ func (o MicrosoftSentinelConnectorOutput) IngestionEndpoint() pulumi.StringOutpu
 	return o.ApplyT(func(v *MicrosoftSentinelConnector) pulumi.StringOutput { return v.IngestionEndpoint }).(pulumi.StringOutput)
 }
 
-// Whether to mask personally identifiable information in the logs.
+// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
 func (o MicrosoftSentinelConnectorOutput) MaskPii() pulumi.BoolOutput {
 	return o.ApplyT(func(v *MicrosoftSentinelConnector) pulumi.BoolOutput { return v.MaskPii }).(pulumi.BoolOutput)
 }

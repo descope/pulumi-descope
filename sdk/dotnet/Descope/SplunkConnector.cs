@@ -29,6 +29,12 @@ namespace Descope.Pulumi.Descope
         public Output<ImmutableArray<Outputs.SplunkConnectorAuditFilter>> AuditFilters { get; private set; } = null!;
 
         /// <summary>
+        /// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        /// </summary>
+        [Output("companyAuditsDisabled")]
+        public Output<bool> CompanyAuditsDisabled { get; private set; } = null!;
+
+        /// <summary>
         /// A description of what your connector is used for.
         /// </summary>
         [Output("description")]
@@ -146,6 +152,12 @@ namespace Descope.Pulumi.Descope
         }
 
         /// <summary>
+        /// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        /// </summary>
+        [Input("companyAuditsDisabled")]
+        public Input<bool>? CompanyAuditsDisabled { get; set; }
+
+        /// <summary>
         /// A description of what your connector is used for.
         /// </summary>
         [Input("description")]
@@ -228,6 +240,12 @@ namespace Descope.Pulumi.Descope
             get => _auditFilters ?? (_auditFilters = new InputList<Inputs.SplunkConnectorAuditFilterGetArgs>());
             set => _auditFilters = value;
         }
+
+        /// <summary>
+        /// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        /// </summary>
+        [Input("companyAuditsDisabled")]
+        public Input<bool>? CompanyAuditsDisabled { get; set; }
 
         /// <summary>
         /// A description of what your connector is used for.

@@ -20,6 +20,8 @@ type GoogleCloudLoggingConnector struct {
 	AuditEnabled pulumi.BoolOutput `pulumi:"auditEnabled"`
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters GoogleCloudLoggingConnectorAuditFilterArrayOutput `pulumi:"auditFilters"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolOutput `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -81,6 +83,8 @@ type googleCloudLoggingConnectorState struct {
 	AuditEnabled *bool `pulumi:"auditEnabled"`
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters []GoogleCloudLoggingConnectorAuditFilter `pulumi:"auditFilters"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -100,6 +104,8 @@ type GoogleCloudLoggingConnectorState struct {
 	AuditEnabled pulumi.BoolPtrInput
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters GoogleCloudLoggingConnectorAuditFilterArrayInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -123,6 +129,8 @@ type googleCloudLoggingConnectorArgs struct {
 	AuditEnabled *bool `pulumi:"auditEnabled"`
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters []GoogleCloudLoggingConnectorAuditFilter `pulumi:"auditFilters"`
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled *bool `pulumi:"companyAuditsDisabled"`
 	// A description of what your connector is used for.
 	Description *string `pulumi:"description"`
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -143,6 +151,8 @@ type GoogleCloudLoggingConnectorArgs struct {
 	AuditEnabled pulumi.BoolPtrInput
 	// Specify which events will be sent to the external audit service (including tenant selection).
 	AuditFilters GoogleCloudLoggingConnectorAuditFilterArrayInput
+	// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+	CompanyAuditsDisabled pulumi.BoolPtrInput
 	// A description of what your connector is used for.
 	Description pulumi.StringPtrInput
 	// Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
@@ -254,6 +264,11 @@ func (o GoogleCloudLoggingConnectorOutput) AuditFilters() GoogleCloudLoggingConn
 	return o.ApplyT(func(v *GoogleCloudLoggingConnector) GoogleCloudLoggingConnectorAuditFilterArrayOutput {
 		return v.AuditFilters
 	}).(GoogleCloudLoggingConnectorAuditFilterArrayOutput)
+}
+
+// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+func (o GoogleCloudLoggingConnectorOutput) CompanyAuditsDisabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *GoogleCloudLoggingConnector) pulumi.BoolOutput { return v.CompanyAuditsDisabled }).(pulumi.BoolOutput)
 }
 
 // A description of what your connector is used for.

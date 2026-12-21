@@ -53,6 +53,12 @@ namespace Descope.Pulumi.Descope
         public Output<string> AuthType { get; private set; } = null!;
 
         /// <summary>
+        /// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        /// </summary>
+        [Output("companyAuditsDisabled")]
+        public Output<bool> CompanyAuditsDisabled { get; private set; } = null!;
+
+        /// <summary>
         /// The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db-&gt;DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
         /// </summary>
         [Output("database")]
@@ -71,7 +77,7 @@ namespace Descope.Pulumi.Descope
         public Output<bool> Disabled { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to mask personally identifiable information in the logs.
+        /// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         /// </summary>
         [Output("maskPii")]
         public Output<bool> MaskPii { get; private set; } = null!;
@@ -248,6 +254,12 @@ namespace Descope.Pulumi.Descope
         public Input<string>? AuthType { get; set; }
 
         /// <summary>
+        /// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        /// </summary>
+        [Input("companyAuditsDisabled")]
+        public Input<bool>? CompanyAuditsDisabled { get; set; }
+
+        /// <summary>
         /// The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db-&gt;DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
         /// </summary>
         [Input("database", required: true)]
@@ -266,7 +278,7 @@ namespace Descope.Pulumi.Descope
         public Input<bool>? Disabled { get; set; }
 
         /// <summary>
-        /// Whether to mask personally identifiable information in the logs.
+        /// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         /// </summary>
         [Input("maskPii")]
         public Input<bool>? MaskPii { get; set; }
@@ -418,6 +430,12 @@ namespace Descope.Pulumi.Descope
         public Input<string>? AuthType { get; set; }
 
         /// <summary>
+        /// Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        /// </summary>
+        [Input("companyAuditsDisabled")]
+        public Input<bool>? CompanyAuditsDisabled { get; set; }
+
+        /// <summary>
         /// The Snowflake database, exactly as stored (unquoted names are uppercased: descope*db-&gt;DESCOPE*DB). Run SHOW DATABASES to check. Defaults to `DESCOPE_EXPORT_DB`.
         /// </summary>
         [Input("database")]
@@ -436,7 +454,7 @@ namespace Descope.Pulumi.Descope
         public Input<bool>? Disabled { get; set; }
 
         /// <summary>
-        /// Whether to mask personally identifiable information in the logs.
+        /// Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
         /// </summary>
         [Input("maskPii")]
         public Input<bool>? MaskPii { get; set; }

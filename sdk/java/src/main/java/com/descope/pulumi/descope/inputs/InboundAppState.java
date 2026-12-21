@@ -9,6 +9,7 @@ import com.descope.pulumi.descope.inputs.InboundAppConnectionsScopeArgs;
 import com.descope.pulumi.descope.inputs.InboundAppPermissionsScopeArgs;
 import com.descope.pulumi.descope.inputs.InboundAppScopeClaimMappingArgs;
 import com.descope.pulumi.descope.inputs.InboundAppSessionSettingsArgs;
+import com.descope.pulumi.descope.inputs.InboundAppTokenHookSettingsArgs;
 import com.descope.pulumi.descope.inputs.InboundAppWorkloadClientAssertionArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -490,6 +491,21 @@ public final class InboundAppState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+     * 
+     */
+    @Import(name="tokenHookSettings")
+    private @Nullable Output<InboundAppTokenHookSettingsArgs> tokenHookSettings;
+
+    /**
+     * @return A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+     * 
+     */
+    public Optional<Output<InboundAppTokenHookSettingsArgs>> tokenHookSettings() {
+        return Optional.ofNullable(this.tokenHookSettings);
+    }
+
+    /**
      * The workload identity issuers this app trusts, each a SPIFFE trust domain or an OIDC issuer together with the workload subjects it accepts. Required to have at least one entry when `clientAuthMethod` is `workloadIdentity`.
      * 
      */
@@ -538,6 +554,7 @@ public final class InboundAppState extends com.pulumi.resources.ResourceArgs {
         this.sessionSettings = $.sessionSettings;
         this.tags = $.tags;
         this.tokenExchangeDisabled = $.tokenExchangeDisabled;
+        this.tokenHookSettings = $.tokenHookSettings;
         this.workloadClientAssertions = $.workloadClientAssertions;
     }
 
@@ -1298,6 +1315,27 @@ public final class InboundAppState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder tokenExchangeDisabled(Boolean tokenExchangeDisabled) {
             return tokenExchangeDisabled(Output.of(tokenExchangeDisabled));
+        }
+
+        /**
+         * @param tokenHookSettings A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tokenHookSettings(@Nullable Output<InboundAppTokenHookSettingsArgs> tokenHookSettings) {
+            $.tokenHookSettings = tokenHookSettings;
+            return this;
+        }
+
+        /**
+         * @param tokenHookSettings A management flow that runs every time the token endpoint is about to issue an access token for this app, and can add claims to the token, remove claims from it, or reject the request. Available only when enabled for the project by Descope, and saving a hook otherwise fails. When omitted, the current setting is kept. To remove the hook, set `flowId` to an empty string and leave the other fields unset.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tokenHookSettings(InboundAppTokenHookSettingsArgs tokenHookSettings) {
+            return tokenHookSettings(Output.of(tokenHookSettings));
         }
 
         /**

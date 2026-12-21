@@ -1700,6 +1700,1502 @@ func (o AzureMonitorConnectorAuditFilterArrayOutput) Index(i pulumi.IntInput) Az
 	}).(AzureMonitorConnectorAuditFilterOutput)
 }
 
+type CompanyAuditWebhookConnectorAuthentication struct {
+	// API key authentication configuration.
+	ApiKey *CompanyAuditWebhookConnectorAuthenticationApiKey `pulumi:"apiKey"`
+	// Basic authentication credentials (username and password).
+	Basic *CompanyAuditWebhookConnectorAuthenticationBasic `pulumi:"basic"`
+	// Bearer token for HTTP authentication.
+	BearerToken *string `pulumi:"bearerToken"`
+	// OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+	Oauth2ClientCredentials *CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials `pulumi:"oauth2ClientCredentials"`
+}
+
+// CompanyAuditWebhookConnectorAuthenticationInput is an input type that accepts CompanyAuditWebhookConnectorAuthenticationArgs and CompanyAuditWebhookConnectorAuthenticationOutput values.
+// You can construct a concrete instance of `CompanyAuditWebhookConnectorAuthenticationInput` via:
+//
+//	CompanyAuditWebhookConnectorAuthenticationArgs{...}
+type CompanyAuditWebhookConnectorAuthenticationInput interface {
+	pulumi.Input
+
+	ToCompanyAuditWebhookConnectorAuthenticationOutput() CompanyAuditWebhookConnectorAuthenticationOutput
+	ToCompanyAuditWebhookConnectorAuthenticationOutputWithContext(context.Context) CompanyAuditWebhookConnectorAuthenticationOutput
+}
+
+type CompanyAuditWebhookConnectorAuthenticationArgs struct {
+	// API key authentication configuration.
+	ApiKey CompanyAuditWebhookConnectorAuthenticationApiKeyPtrInput `pulumi:"apiKey"`
+	// Basic authentication credentials (username and password).
+	Basic CompanyAuditWebhookConnectorAuthenticationBasicPtrInput `pulumi:"basic"`
+	// Bearer token for HTTP authentication.
+	BearerToken pulumi.StringPtrInput `pulumi:"bearerToken"`
+	// OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+	Oauth2ClientCredentials CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrInput `pulumi:"oauth2ClientCredentials"`
+}
+
+func (CompanyAuditWebhookConnectorAuthenticationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyAuditWebhookConnectorAuthentication)(nil)).Elem()
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationArgs) ToCompanyAuditWebhookConnectorAuthenticationOutput() CompanyAuditWebhookConnectorAuthenticationOutput {
+	return i.ToCompanyAuditWebhookConnectorAuthenticationOutputWithContext(context.Background())
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationArgs) ToCompanyAuditWebhookConnectorAuthenticationOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyAuditWebhookConnectorAuthenticationOutput)
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationArgs) ToCompanyAuditWebhookConnectorAuthenticationPtrOutput() CompanyAuditWebhookConnectorAuthenticationPtrOutput {
+	return i.ToCompanyAuditWebhookConnectorAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationArgs) ToCompanyAuditWebhookConnectorAuthenticationPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyAuditWebhookConnectorAuthenticationOutput).ToCompanyAuditWebhookConnectorAuthenticationPtrOutputWithContext(ctx)
+}
+
+// CompanyAuditWebhookConnectorAuthenticationPtrInput is an input type that accepts CompanyAuditWebhookConnectorAuthenticationArgs, CompanyAuditWebhookConnectorAuthenticationPtr and CompanyAuditWebhookConnectorAuthenticationPtrOutput values.
+// You can construct a concrete instance of `CompanyAuditWebhookConnectorAuthenticationPtrInput` via:
+//
+//	        CompanyAuditWebhookConnectorAuthenticationArgs{...}
+//
+//	or:
+//
+//	        nil
+type CompanyAuditWebhookConnectorAuthenticationPtrInput interface {
+	pulumi.Input
+
+	ToCompanyAuditWebhookConnectorAuthenticationPtrOutput() CompanyAuditWebhookConnectorAuthenticationPtrOutput
+	ToCompanyAuditWebhookConnectorAuthenticationPtrOutputWithContext(context.Context) CompanyAuditWebhookConnectorAuthenticationPtrOutput
+}
+
+type companyAuditWebhookConnectorAuthenticationPtrType CompanyAuditWebhookConnectorAuthenticationArgs
+
+func CompanyAuditWebhookConnectorAuthenticationPtr(v *CompanyAuditWebhookConnectorAuthenticationArgs) CompanyAuditWebhookConnectorAuthenticationPtrInput {
+	return (*companyAuditWebhookConnectorAuthenticationPtrType)(v)
+}
+
+func (*companyAuditWebhookConnectorAuthenticationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyAuditWebhookConnectorAuthentication)(nil)).Elem()
+}
+
+func (i *companyAuditWebhookConnectorAuthenticationPtrType) ToCompanyAuditWebhookConnectorAuthenticationPtrOutput() CompanyAuditWebhookConnectorAuthenticationPtrOutput {
+	return i.ToCompanyAuditWebhookConnectorAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i *companyAuditWebhookConnectorAuthenticationPtrType) ToCompanyAuditWebhookConnectorAuthenticationPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyAuditWebhookConnectorAuthenticationPtrOutput)
+}
+
+type CompanyAuditWebhookConnectorAuthenticationOutput struct{ *pulumi.OutputState }
+
+func (CompanyAuditWebhookConnectorAuthenticationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyAuditWebhookConnectorAuthentication)(nil)).Elem()
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationOutput) ToCompanyAuditWebhookConnectorAuthenticationOutput() CompanyAuditWebhookConnectorAuthenticationOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationOutput) ToCompanyAuditWebhookConnectorAuthenticationOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationOutput) ToCompanyAuditWebhookConnectorAuthenticationPtrOutput() CompanyAuditWebhookConnectorAuthenticationPtrOutput {
+	return o.ToCompanyAuditWebhookConnectorAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationOutput) ToCompanyAuditWebhookConnectorAuthenticationPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CompanyAuditWebhookConnectorAuthentication) *CompanyAuditWebhookConnectorAuthentication {
+		return &v
+	}).(CompanyAuditWebhookConnectorAuthenticationPtrOutput)
+}
+
+// API key authentication configuration.
+func (o CompanyAuditWebhookConnectorAuthenticationOutput) ApiKey() CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthentication) *CompanyAuditWebhookConnectorAuthenticationApiKey {
+		return v.ApiKey
+	}).(CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput)
+}
+
+// Basic authentication credentials (username and password).
+func (o CompanyAuditWebhookConnectorAuthenticationOutput) Basic() CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthentication) *CompanyAuditWebhookConnectorAuthenticationBasic {
+		return v.Basic
+	}).(CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput)
+}
+
+// Bearer token for HTTP authentication.
+func (o CompanyAuditWebhookConnectorAuthenticationOutput) BearerToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthentication) *string { return v.BearerToken }).(pulumi.StringPtrOutput)
+}
+
+// OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+func (o CompanyAuditWebhookConnectorAuthenticationOutput) Oauth2ClientCredentials() CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthentication) *CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials {
+		return v.Oauth2ClientCredentials
+	}).(CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput)
+}
+
+type CompanyAuditWebhookConnectorAuthenticationPtrOutput struct{ *pulumi.OutputState }
+
+func (CompanyAuditWebhookConnectorAuthenticationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyAuditWebhookConnectorAuthentication)(nil)).Elem()
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationPtrOutput) ToCompanyAuditWebhookConnectorAuthenticationPtrOutput() CompanyAuditWebhookConnectorAuthenticationPtrOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationPtrOutput) ToCompanyAuditWebhookConnectorAuthenticationPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationPtrOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationPtrOutput) Elem() CompanyAuditWebhookConnectorAuthenticationOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthentication) CompanyAuditWebhookConnectorAuthentication {
+		if v != nil {
+			return *v
+		}
+		var ret CompanyAuditWebhookConnectorAuthentication
+		return ret
+	}).(CompanyAuditWebhookConnectorAuthenticationOutput)
+}
+
+// API key authentication configuration.
+func (o CompanyAuditWebhookConnectorAuthenticationPtrOutput) ApiKey() CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthentication) *CompanyAuditWebhookConnectorAuthenticationApiKey {
+		if v == nil {
+			return nil
+		}
+		return v.ApiKey
+	}).(CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput)
+}
+
+// Basic authentication credentials (username and password).
+func (o CompanyAuditWebhookConnectorAuthenticationPtrOutput) Basic() CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthentication) *CompanyAuditWebhookConnectorAuthenticationBasic {
+		if v == nil {
+			return nil
+		}
+		return v.Basic
+	}).(CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput)
+}
+
+// Bearer token for HTTP authentication.
+func (o CompanyAuditWebhookConnectorAuthenticationPtrOutput) BearerToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthentication) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BearerToken
+	}).(pulumi.StringPtrOutput)
+}
+
+// OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+func (o CompanyAuditWebhookConnectorAuthenticationPtrOutput) Oauth2ClientCredentials() CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthentication) *CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials {
+		if v == nil {
+			return nil
+		}
+		return v.Oauth2ClientCredentials
+	}).(CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput)
+}
+
+type CompanyAuditWebhookConnectorAuthenticationApiKey struct {
+	// The API key.
+	Key string `pulumi:"key"`
+	// The API secret.
+	Token string `pulumi:"token"`
+}
+
+// CompanyAuditWebhookConnectorAuthenticationApiKeyInput is an input type that accepts CompanyAuditWebhookConnectorAuthenticationApiKeyArgs and CompanyAuditWebhookConnectorAuthenticationApiKeyOutput values.
+// You can construct a concrete instance of `CompanyAuditWebhookConnectorAuthenticationApiKeyInput` via:
+//
+//	CompanyAuditWebhookConnectorAuthenticationApiKeyArgs{...}
+type CompanyAuditWebhookConnectorAuthenticationApiKeyInput interface {
+	pulumi.Input
+
+	ToCompanyAuditWebhookConnectorAuthenticationApiKeyOutput() CompanyAuditWebhookConnectorAuthenticationApiKeyOutput
+	ToCompanyAuditWebhookConnectorAuthenticationApiKeyOutputWithContext(context.Context) CompanyAuditWebhookConnectorAuthenticationApiKeyOutput
+}
+
+type CompanyAuditWebhookConnectorAuthenticationApiKeyArgs struct {
+	// The API key.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The API secret.
+	Token pulumi.StringInput `pulumi:"token"`
+}
+
+func (CompanyAuditWebhookConnectorAuthenticationApiKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationApiKey)(nil)).Elem()
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationApiKeyArgs) ToCompanyAuditWebhookConnectorAuthenticationApiKeyOutput() CompanyAuditWebhookConnectorAuthenticationApiKeyOutput {
+	return i.ToCompanyAuditWebhookConnectorAuthenticationApiKeyOutputWithContext(context.Background())
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationApiKeyArgs) ToCompanyAuditWebhookConnectorAuthenticationApiKeyOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationApiKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyAuditWebhookConnectorAuthenticationApiKeyOutput)
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationApiKeyArgs) ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput() CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput {
+	return i.ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutputWithContext(context.Background())
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationApiKeyArgs) ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyAuditWebhookConnectorAuthenticationApiKeyOutput).ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutputWithContext(ctx)
+}
+
+// CompanyAuditWebhookConnectorAuthenticationApiKeyPtrInput is an input type that accepts CompanyAuditWebhookConnectorAuthenticationApiKeyArgs, CompanyAuditWebhookConnectorAuthenticationApiKeyPtr and CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput values.
+// You can construct a concrete instance of `CompanyAuditWebhookConnectorAuthenticationApiKeyPtrInput` via:
+//
+//	        CompanyAuditWebhookConnectorAuthenticationApiKeyArgs{...}
+//
+//	or:
+//
+//	        nil
+type CompanyAuditWebhookConnectorAuthenticationApiKeyPtrInput interface {
+	pulumi.Input
+
+	ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput() CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput
+	ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutputWithContext(context.Context) CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput
+}
+
+type companyAuditWebhookConnectorAuthenticationApiKeyPtrType CompanyAuditWebhookConnectorAuthenticationApiKeyArgs
+
+func CompanyAuditWebhookConnectorAuthenticationApiKeyPtr(v *CompanyAuditWebhookConnectorAuthenticationApiKeyArgs) CompanyAuditWebhookConnectorAuthenticationApiKeyPtrInput {
+	return (*companyAuditWebhookConnectorAuthenticationApiKeyPtrType)(v)
+}
+
+func (*companyAuditWebhookConnectorAuthenticationApiKeyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyAuditWebhookConnectorAuthenticationApiKey)(nil)).Elem()
+}
+
+func (i *companyAuditWebhookConnectorAuthenticationApiKeyPtrType) ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput() CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput {
+	return i.ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutputWithContext(context.Background())
+}
+
+func (i *companyAuditWebhookConnectorAuthenticationApiKeyPtrType) ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput)
+}
+
+type CompanyAuditWebhookConnectorAuthenticationApiKeyOutput struct{ *pulumi.OutputState }
+
+func (CompanyAuditWebhookConnectorAuthenticationApiKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationApiKey)(nil)).Elem()
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationApiKeyOutput) ToCompanyAuditWebhookConnectorAuthenticationApiKeyOutput() CompanyAuditWebhookConnectorAuthenticationApiKeyOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationApiKeyOutput) ToCompanyAuditWebhookConnectorAuthenticationApiKeyOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationApiKeyOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationApiKeyOutput) ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput() CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput {
+	return o.ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutputWithContext(context.Background())
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationApiKeyOutput) ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CompanyAuditWebhookConnectorAuthenticationApiKey) *CompanyAuditWebhookConnectorAuthenticationApiKey {
+		return &v
+	}).(CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput)
+}
+
+// The API key.
+func (o CompanyAuditWebhookConnectorAuthenticationApiKeyOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthenticationApiKey) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The API secret.
+func (o CompanyAuditWebhookConnectorAuthenticationApiKeyOutput) Token() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthenticationApiKey) string { return v.Token }).(pulumi.StringOutput)
+}
+
+type CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput struct{ *pulumi.OutputState }
+
+func (CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyAuditWebhookConnectorAuthenticationApiKey)(nil)).Elem()
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput) ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput() CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput) ToCompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput) Elem() CompanyAuditWebhookConnectorAuthenticationApiKeyOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationApiKey) CompanyAuditWebhookConnectorAuthenticationApiKey {
+		if v != nil {
+			return *v
+		}
+		var ret CompanyAuditWebhookConnectorAuthenticationApiKey
+		return ret
+	}).(CompanyAuditWebhookConnectorAuthenticationApiKeyOutput)
+}
+
+// The API key.
+func (o CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationApiKey) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Key
+	}).(pulumi.StringPtrOutput)
+}
+
+// The API secret.
+func (o CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationApiKey) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+type CompanyAuditWebhookConnectorAuthenticationBasic struct {
+	// Password for basic HTTP authentication.
+	Password string `pulumi:"password"`
+	// Username for basic HTTP authentication.
+	Username string `pulumi:"username"`
+}
+
+// CompanyAuditWebhookConnectorAuthenticationBasicInput is an input type that accepts CompanyAuditWebhookConnectorAuthenticationBasicArgs and CompanyAuditWebhookConnectorAuthenticationBasicOutput values.
+// You can construct a concrete instance of `CompanyAuditWebhookConnectorAuthenticationBasicInput` via:
+//
+//	CompanyAuditWebhookConnectorAuthenticationBasicArgs{...}
+type CompanyAuditWebhookConnectorAuthenticationBasicInput interface {
+	pulumi.Input
+
+	ToCompanyAuditWebhookConnectorAuthenticationBasicOutput() CompanyAuditWebhookConnectorAuthenticationBasicOutput
+	ToCompanyAuditWebhookConnectorAuthenticationBasicOutputWithContext(context.Context) CompanyAuditWebhookConnectorAuthenticationBasicOutput
+}
+
+type CompanyAuditWebhookConnectorAuthenticationBasicArgs struct {
+	// Password for basic HTTP authentication.
+	Password pulumi.StringInput `pulumi:"password"`
+	// Username for basic HTTP authentication.
+	Username pulumi.StringInput `pulumi:"username"`
+}
+
+func (CompanyAuditWebhookConnectorAuthenticationBasicArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationBasic)(nil)).Elem()
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationBasicArgs) ToCompanyAuditWebhookConnectorAuthenticationBasicOutput() CompanyAuditWebhookConnectorAuthenticationBasicOutput {
+	return i.ToCompanyAuditWebhookConnectorAuthenticationBasicOutputWithContext(context.Background())
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationBasicArgs) ToCompanyAuditWebhookConnectorAuthenticationBasicOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationBasicOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyAuditWebhookConnectorAuthenticationBasicOutput)
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationBasicArgs) ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutput() CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput {
+	return i.ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutputWithContext(context.Background())
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationBasicArgs) ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyAuditWebhookConnectorAuthenticationBasicOutput).ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutputWithContext(ctx)
+}
+
+// CompanyAuditWebhookConnectorAuthenticationBasicPtrInput is an input type that accepts CompanyAuditWebhookConnectorAuthenticationBasicArgs, CompanyAuditWebhookConnectorAuthenticationBasicPtr and CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput values.
+// You can construct a concrete instance of `CompanyAuditWebhookConnectorAuthenticationBasicPtrInput` via:
+//
+//	        CompanyAuditWebhookConnectorAuthenticationBasicArgs{...}
+//
+//	or:
+//
+//	        nil
+type CompanyAuditWebhookConnectorAuthenticationBasicPtrInput interface {
+	pulumi.Input
+
+	ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutput() CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput
+	ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutputWithContext(context.Context) CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput
+}
+
+type companyAuditWebhookConnectorAuthenticationBasicPtrType CompanyAuditWebhookConnectorAuthenticationBasicArgs
+
+func CompanyAuditWebhookConnectorAuthenticationBasicPtr(v *CompanyAuditWebhookConnectorAuthenticationBasicArgs) CompanyAuditWebhookConnectorAuthenticationBasicPtrInput {
+	return (*companyAuditWebhookConnectorAuthenticationBasicPtrType)(v)
+}
+
+func (*companyAuditWebhookConnectorAuthenticationBasicPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyAuditWebhookConnectorAuthenticationBasic)(nil)).Elem()
+}
+
+func (i *companyAuditWebhookConnectorAuthenticationBasicPtrType) ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutput() CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput {
+	return i.ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutputWithContext(context.Background())
+}
+
+func (i *companyAuditWebhookConnectorAuthenticationBasicPtrType) ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput)
+}
+
+type CompanyAuditWebhookConnectorAuthenticationBasicOutput struct{ *pulumi.OutputState }
+
+func (CompanyAuditWebhookConnectorAuthenticationBasicOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationBasic)(nil)).Elem()
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationBasicOutput) ToCompanyAuditWebhookConnectorAuthenticationBasicOutput() CompanyAuditWebhookConnectorAuthenticationBasicOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationBasicOutput) ToCompanyAuditWebhookConnectorAuthenticationBasicOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationBasicOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationBasicOutput) ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutput() CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput {
+	return o.ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutputWithContext(context.Background())
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationBasicOutput) ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CompanyAuditWebhookConnectorAuthenticationBasic) *CompanyAuditWebhookConnectorAuthenticationBasic {
+		return &v
+	}).(CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput)
+}
+
+// Password for basic HTTP authentication.
+func (o CompanyAuditWebhookConnectorAuthenticationBasicOutput) Password() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthenticationBasic) string { return v.Password }).(pulumi.StringOutput)
+}
+
+// Username for basic HTTP authentication.
+func (o CompanyAuditWebhookConnectorAuthenticationBasicOutput) Username() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthenticationBasic) string { return v.Username }).(pulumi.StringOutput)
+}
+
+type CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput struct{ *pulumi.OutputState }
+
+func (CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyAuditWebhookConnectorAuthenticationBasic)(nil)).Elem()
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput) ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutput() CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput) ToCompanyAuditWebhookConnectorAuthenticationBasicPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput) Elem() CompanyAuditWebhookConnectorAuthenticationBasicOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationBasic) CompanyAuditWebhookConnectorAuthenticationBasic {
+		if v != nil {
+			return *v
+		}
+		var ret CompanyAuditWebhookConnectorAuthenticationBasic
+		return ret
+	}).(CompanyAuditWebhookConnectorAuthenticationBasicOutput)
+}
+
+// Password for basic HTTP authentication.
+func (o CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationBasic) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// Username for basic HTTP authentication.
+func (o CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationBasic) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Username
+	}).(pulumi.StringPtrOutput)
+}
+
+type CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials struct {
+	// How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+	AuthStyle *string `pulumi:"authStyle"`
+	// The token endpoint URL used to request an access token.
+	AuthUrl string `pulumi:"authUrl"`
+	// The OAuth 2.0 client ID used to authenticate against the token endpoint.
+	ClientId string `pulumi:"clientId"`
+	// The OAuth 2.0 client secret used to authenticate against the token endpoint.
+	ClientSecret string `pulumi:"clientSecret"`
+	// A space-separated list of OAuth scopes to request when fetching the access token.
+	Scopes *string `pulumi:"scopes"`
+	// Additional headers to include in the token request sent to the token endpoint.
+	TokenRequestHeaders map[string]string `pulumi:"tokenRequestHeaders"`
+}
+
+// CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsInput is an input type that accepts CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs and CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput values.
+// You can construct a concrete instance of `CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsInput` via:
+//
+//	CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs{...}
+type CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsInput interface {
+	pulumi.Input
+
+	ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput() CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput
+	ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutputWithContext(context.Context) CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput
+}
+
+type CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs struct {
+	// How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+	AuthStyle pulumi.StringPtrInput `pulumi:"authStyle"`
+	// The token endpoint URL used to request an access token.
+	AuthUrl pulumi.StringInput `pulumi:"authUrl"`
+	// The OAuth 2.0 client ID used to authenticate against the token endpoint.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The OAuth 2.0 client secret used to authenticate against the token endpoint.
+	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
+	// A space-separated list of OAuth scopes to request when fetching the access token.
+	Scopes pulumi.StringPtrInput `pulumi:"scopes"`
+	// Additional headers to include in the token request sent to the token endpoint.
+	TokenRequestHeaders pulumi.StringMapInput `pulumi:"tokenRequestHeaders"`
+}
+
+func (CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials)(nil)).Elem()
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs) ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput() CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput {
+	return i.ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutputWithContext(context.Background())
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs) ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput)
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs) ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput() CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return i.ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(context.Background())
+}
+
+func (i CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs) ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput).ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(ctx)
+}
+
+// CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrInput is an input type that accepts CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs, CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtr and CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput values.
+// You can construct a concrete instance of `CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrInput` via:
+//
+//	        CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs{...}
+//
+//	or:
+//
+//	        nil
+type CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrInput interface {
+	pulumi.Input
+
+	ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput() CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput
+	ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(context.Context) CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput
+}
+
+type companyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrType CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs
+
+func CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtr(v *CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs) CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrInput {
+	return (*companyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrType)(v)
+}
+
+func (*companyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials)(nil)).Elem()
+}
+
+func (i *companyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrType) ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput() CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return i.ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(context.Background())
+}
+
+func (i *companyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrType) ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput)
+}
+
+type CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput struct{ *pulumi.OutputState }
+
+func (CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials)(nil)).Elem()
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput) ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput() CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput) ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput) ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput() CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return o.ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(context.Background())
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput) ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) *CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials {
+		return &v
+	}).(CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput)
+}
+
+// How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput) AuthStyle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) *string { return v.AuthStyle }).(pulumi.StringPtrOutput)
+}
+
+// The token endpoint URL used to request an access token.
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput) AuthUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) string { return v.AuthUrl }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 client ID used to authenticate against the token endpoint.
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 client secret used to authenticate against the token endpoint.
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput) ClientSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) string {
+		return v.ClientSecret
+	}).(pulumi.StringOutput)
+}
+
+// A space-separated list of OAuth scopes to request when fetching the access token.
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput) Scopes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) *string { return v.Scopes }).(pulumi.StringPtrOutput)
+}
+
+// Additional headers to include in the token request sent to the token endpoint.
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput) TokenRequestHeaders() pulumi.StringMapOutput {
+	return o.ApplyT(func(v CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) map[string]string {
+		return v.TokenRequestHeaders
+	}).(pulumi.StringMapOutput)
+}
+
+type CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput struct{ *pulumi.OutputState }
+
+func (CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials)(nil)).Elem()
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput) ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput() CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput) ToCompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(ctx context.Context) CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return o
+}
+
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput) Elem() CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials {
+		if v != nil {
+			return *v
+		}
+		var ret CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials
+		return ret
+	}).(CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput)
+}
+
+// How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput) AuthStyle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthStyle
+	}).(pulumi.StringPtrOutput)
+}
+
+// The token endpoint URL used to request an access token.
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput) AuthUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AuthUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 2.0 client ID used to authenticate against the token endpoint.
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 2.0 client secret used to authenticate against the token endpoint.
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// A space-separated list of OAuth scopes to request when fetching the access token.
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput) Scopes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Scopes
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional headers to include in the token request sent to the token endpoint.
+func (o CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput) TokenRequestHeaders() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentials) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenRequestHeaders
+	}).(pulumi.StringMapOutput)
+}
+
+type CompanyOpentelemetryConnectorAuthentication struct {
+	// API key authentication configuration.
+	ApiKey *CompanyOpentelemetryConnectorAuthenticationApiKey `pulumi:"apiKey"`
+	// Basic authentication credentials (username and password).
+	Basic *CompanyOpentelemetryConnectorAuthenticationBasic `pulumi:"basic"`
+	// Bearer token for HTTP authentication.
+	BearerToken *string `pulumi:"bearerToken"`
+	// OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+	Oauth2ClientCredentials *CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials `pulumi:"oauth2ClientCredentials"`
+}
+
+// CompanyOpentelemetryConnectorAuthenticationInput is an input type that accepts CompanyOpentelemetryConnectorAuthenticationArgs and CompanyOpentelemetryConnectorAuthenticationOutput values.
+// You can construct a concrete instance of `CompanyOpentelemetryConnectorAuthenticationInput` via:
+//
+//	CompanyOpentelemetryConnectorAuthenticationArgs{...}
+type CompanyOpentelemetryConnectorAuthenticationInput interface {
+	pulumi.Input
+
+	ToCompanyOpentelemetryConnectorAuthenticationOutput() CompanyOpentelemetryConnectorAuthenticationOutput
+	ToCompanyOpentelemetryConnectorAuthenticationOutputWithContext(context.Context) CompanyOpentelemetryConnectorAuthenticationOutput
+}
+
+type CompanyOpentelemetryConnectorAuthenticationArgs struct {
+	// API key authentication configuration.
+	ApiKey CompanyOpentelemetryConnectorAuthenticationApiKeyPtrInput `pulumi:"apiKey"`
+	// Basic authentication credentials (username and password).
+	Basic CompanyOpentelemetryConnectorAuthenticationBasicPtrInput `pulumi:"basic"`
+	// Bearer token for HTTP authentication.
+	BearerToken pulumi.StringPtrInput `pulumi:"bearerToken"`
+	// OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+	Oauth2ClientCredentials CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrInput `pulumi:"oauth2ClientCredentials"`
+}
+
+func (CompanyOpentelemetryConnectorAuthenticationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyOpentelemetryConnectorAuthentication)(nil)).Elem()
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationArgs) ToCompanyOpentelemetryConnectorAuthenticationOutput() CompanyOpentelemetryConnectorAuthenticationOutput {
+	return i.ToCompanyOpentelemetryConnectorAuthenticationOutputWithContext(context.Background())
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationArgs) ToCompanyOpentelemetryConnectorAuthenticationOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyOpentelemetryConnectorAuthenticationOutput)
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationArgs) ToCompanyOpentelemetryConnectorAuthenticationPtrOutput() CompanyOpentelemetryConnectorAuthenticationPtrOutput {
+	return i.ToCompanyOpentelemetryConnectorAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationArgs) ToCompanyOpentelemetryConnectorAuthenticationPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyOpentelemetryConnectorAuthenticationOutput).ToCompanyOpentelemetryConnectorAuthenticationPtrOutputWithContext(ctx)
+}
+
+// CompanyOpentelemetryConnectorAuthenticationPtrInput is an input type that accepts CompanyOpentelemetryConnectorAuthenticationArgs, CompanyOpentelemetryConnectorAuthenticationPtr and CompanyOpentelemetryConnectorAuthenticationPtrOutput values.
+// You can construct a concrete instance of `CompanyOpentelemetryConnectorAuthenticationPtrInput` via:
+//
+//	        CompanyOpentelemetryConnectorAuthenticationArgs{...}
+//
+//	or:
+//
+//	        nil
+type CompanyOpentelemetryConnectorAuthenticationPtrInput interface {
+	pulumi.Input
+
+	ToCompanyOpentelemetryConnectorAuthenticationPtrOutput() CompanyOpentelemetryConnectorAuthenticationPtrOutput
+	ToCompanyOpentelemetryConnectorAuthenticationPtrOutputWithContext(context.Context) CompanyOpentelemetryConnectorAuthenticationPtrOutput
+}
+
+type companyOpentelemetryConnectorAuthenticationPtrType CompanyOpentelemetryConnectorAuthenticationArgs
+
+func CompanyOpentelemetryConnectorAuthenticationPtr(v *CompanyOpentelemetryConnectorAuthenticationArgs) CompanyOpentelemetryConnectorAuthenticationPtrInput {
+	return (*companyOpentelemetryConnectorAuthenticationPtrType)(v)
+}
+
+func (*companyOpentelemetryConnectorAuthenticationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyOpentelemetryConnectorAuthentication)(nil)).Elem()
+}
+
+func (i *companyOpentelemetryConnectorAuthenticationPtrType) ToCompanyOpentelemetryConnectorAuthenticationPtrOutput() CompanyOpentelemetryConnectorAuthenticationPtrOutput {
+	return i.ToCompanyOpentelemetryConnectorAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (i *companyOpentelemetryConnectorAuthenticationPtrType) ToCompanyOpentelemetryConnectorAuthenticationPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyOpentelemetryConnectorAuthenticationPtrOutput)
+}
+
+type CompanyOpentelemetryConnectorAuthenticationOutput struct{ *pulumi.OutputState }
+
+func (CompanyOpentelemetryConnectorAuthenticationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyOpentelemetryConnectorAuthentication)(nil)).Elem()
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationOutput) ToCompanyOpentelemetryConnectorAuthenticationOutput() CompanyOpentelemetryConnectorAuthenticationOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationOutput) ToCompanyOpentelemetryConnectorAuthenticationOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationOutput) ToCompanyOpentelemetryConnectorAuthenticationPtrOutput() CompanyOpentelemetryConnectorAuthenticationPtrOutput {
+	return o.ToCompanyOpentelemetryConnectorAuthenticationPtrOutputWithContext(context.Background())
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationOutput) ToCompanyOpentelemetryConnectorAuthenticationPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CompanyOpentelemetryConnectorAuthentication) *CompanyOpentelemetryConnectorAuthentication {
+		return &v
+	}).(CompanyOpentelemetryConnectorAuthenticationPtrOutput)
+}
+
+// API key authentication configuration.
+func (o CompanyOpentelemetryConnectorAuthenticationOutput) ApiKey() CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthentication) *CompanyOpentelemetryConnectorAuthenticationApiKey {
+		return v.ApiKey
+	}).(CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput)
+}
+
+// Basic authentication credentials (username and password).
+func (o CompanyOpentelemetryConnectorAuthenticationOutput) Basic() CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthentication) *CompanyOpentelemetryConnectorAuthenticationBasic {
+		return v.Basic
+	}).(CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput)
+}
+
+// Bearer token for HTTP authentication.
+func (o CompanyOpentelemetryConnectorAuthenticationOutput) BearerToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthentication) *string { return v.BearerToken }).(pulumi.StringPtrOutput)
+}
+
+// OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+func (o CompanyOpentelemetryConnectorAuthenticationOutput) Oauth2ClientCredentials() CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthentication) *CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials {
+		return v.Oauth2ClientCredentials
+	}).(CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput)
+}
+
+type CompanyOpentelemetryConnectorAuthenticationPtrOutput struct{ *pulumi.OutputState }
+
+func (CompanyOpentelemetryConnectorAuthenticationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyOpentelemetryConnectorAuthentication)(nil)).Elem()
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationPtrOutput) ToCompanyOpentelemetryConnectorAuthenticationPtrOutput() CompanyOpentelemetryConnectorAuthenticationPtrOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationPtrOutput) ToCompanyOpentelemetryConnectorAuthenticationPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationPtrOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationPtrOutput) Elem() CompanyOpentelemetryConnectorAuthenticationOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthentication) CompanyOpentelemetryConnectorAuthentication {
+		if v != nil {
+			return *v
+		}
+		var ret CompanyOpentelemetryConnectorAuthentication
+		return ret
+	}).(CompanyOpentelemetryConnectorAuthenticationOutput)
+}
+
+// API key authentication configuration.
+func (o CompanyOpentelemetryConnectorAuthenticationPtrOutput) ApiKey() CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthentication) *CompanyOpentelemetryConnectorAuthenticationApiKey {
+		if v == nil {
+			return nil
+		}
+		return v.ApiKey
+	}).(CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput)
+}
+
+// Basic authentication credentials (username and password).
+func (o CompanyOpentelemetryConnectorAuthenticationPtrOutput) Basic() CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthentication) *CompanyOpentelemetryConnectorAuthenticationBasic {
+		if v == nil {
+			return nil
+		}
+		return v.Basic
+	}).(CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput)
+}
+
+// Bearer token for HTTP authentication.
+func (o CompanyOpentelemetryConnectorAuthenticationPtrOutput) BearerToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthentication) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BearerToken
+	}).(pulumi.StringPtrOutput)
+}
+
+// OAuth 2.0 client credentials configuration used to fetch an access token before making requests.
+func (o CompanyOpentelemetryConnectorAuthenticationPtrOutput) Oauth2ClientCredentials() CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthentication) *CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials {
+		if v == nil {
+			return nil
+		}
+		return v.Oauth2ClientCredentials
+	}).(CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput)
+}
+
+type CompanyOpentelemetryConnectorAuthenticationApiKey struct {
+	// The API key.
+	Key string `pulumi:"key"`
+	// The API secret.
+	Token string `pulumi:"token"`
+}
+
+// CompanyOpentelemetryConnectorAuthenticationApiKeyInput is an input type that accepts CompanyOpentelemetryConnectorAuthenticationApiKeyArgs and CompanyOpentelemetryConnectorAuthenticationApiKeyOutput values.
+// You can construct a concrete instance of `CompanyOpentelemetryConnectorAuthenticationApiKeyInput` via:
+//
+//	CompanyOpentelemetryConnectorAuthenticationApiKeyArgs{...}
+type CompanyOpentelemetryConnectorAuthenticationApiKeyInput interface {
+	pulumi.Input
+
+	ToCompanyOpentelemetryConnectorAuthenticationApiKeyOutput() CompanyOpentelemetryConnectorAuthenticationApiKeyOutput
+	ToCompanyOpentelemetryConnectorAuthenticationApiKeyOutputWithContext(context.Context) CompanyOpentelemetryConnectorAuthenticationApiKeyOutput
+}
+
+type CompanyOpentelemetryConnectorAuthenticationApiKeyArgs struct {
+	// The API key.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The API secret.
+	Token pulumi.StringInput `pulumi:"token"`
+}
+
+func (CompanyOpentelemetryConnectorAuthenticationApiKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationApiKey)(nil)).Elem()
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationApiKeyArgs) ToCompanyOpentelemetryConnectorAuthenticationApiKeyOutput() CompanyOpentelemetryConnectorAuthenticationApiKeyOutput {
+	return i.ToCompanyOpentelemetryConnectorAuthenticationApiKeyOutputWithContext(context.Background())
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationApiKeyArgs) ToCompanyOpentelemetryConnectorAuthenticationApiKeyOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationApiKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyOpentelemetryConnectorAuthenticationApiKeyOutput)
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationApiKeyArgs) ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput() CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput {
+	return i.ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutputWithContext(context.Background())
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationApiKeyArgs) ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyOpentelemetryConnectorAuthenticationApiKeyOutput).ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutputWithContext(ctx)
+}
+
+// CompanyOpentelemetryConnectorAuthenticationApiKeyPtrInput is an input type that accepts CompanyOpentelemetryConnectorAuthenticationApiKeyArgs, CompanyOpentelemetryConnectorAuthenticationApiKeyPtr and CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput values.
+// You can construct a concrete instance of `CompanyOpentelemetryConnectorAuthenticationApiKeyPtrInput` via:
+//
+//	        CompanyOpentelemetryConnectorAuthenticationApiKeyArgs{...}
+//
+//	or:
+//
+//	        nil
+type CompanyOpentelemetryConnectorAuthenticationApiKeyPtrInput interface {
+	pulumi.Input
+
+	ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput() CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput
+	ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutputWithContext(context.Context) CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput
+}
+
+type companyOpentelemetryConnectorAuthenticationApiKeyPtrType CompanyOpentelemetryConnectorAuthenticationApiKeyArgs
+
+func CompanyOpentelemetryConnectorAuthenticationApiKeyPtr(v *CompanyOpentelemetryConnectorAuthenticationApiKeyArgs) CompanyOpentelemetryConnectorAuthenticationApiKeyPtrInput {
+	return (*companyOpentelemetryConnectorAuthenticationApiKeyPtrType)(v)
+}
+
+func (*companyOpentelemetryConnectorAuthenticationApiKeyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyOpentelemetryConnectorAuthenticationApiKey)(nil)).Elem()
+}
+
+func (i *companyOpentelemetryConnectorAuthenticationApiKeyPtrType) ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput() CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput {
+	return i.ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutputWithContext(context.Background())
+}
+
+func (i *companyOpentelemetryConnectorAuthenticationApiKeyPtrType) ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput)
+}
+
+type CompanyOpentelemetryConnectorAuthenticationApiKeyOutput struct{ *pulumi.OutputState }
+
+func (CompanyOpentelemetryConnectorAuthenticationApiKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationApiKey)(nil)).Elem()
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationApiKeyOutput) ToCompanyOpentelemetryConnectorAuthenticationApiKeyOutput() CompanyOpentelemetryConnectorAuthenticationApiKeyOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationApiKeyOutput) ToCompanyOpentelemetryConnectorAuthenticationApiKeyOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationApiKeyOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationApiKeyOutput) ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput() CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput {
+	return o.ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutputWithContext(context.Background())
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationApiKeyOutput) ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CompanyOpentelemetryConnectorAuthenticationApiKey) *CompanyOpentelemetryConnectorAuthenticationApiKey {
+		return &v
+	}).(CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput)
+}
+
+// The API key.
+func (o CompanyOpentelemetryConnectorAuthenticationApiKeyOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthenticationApiKey) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The API secret.
+func (o CompanyOpentelemetryConnectorAuthenticationApiKeyOutput) Token() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthenticationApiKey) string { return v.Token }).(pulumi.StringOutput)
+}
+
+type CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput struct{ *pulumi.OutputState }
+
+func (CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyOpentelemetryConnectorAuthenticationApiKey)(nil)).Elem()
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput) ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput() CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput) ToCompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput) Elem() CompanyOpentelemetryConnectorAuthenticationApiKeyOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationApiKey) CompanyOpentelemetryConnectorAuthenticationApiKey {
+		if v != nil {
+			return *v
+		}
+		var ret CompanyOpentelemetryConnectorAuthenticationApiKey
+		return ret
+	}).(CompanyOpentelemetryConnectorAuthenticationApiKeyOutput)
+}
+
+// The API key.
+func (o CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationApiKey) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Key
+	}).(pulumi.StringPtrOutput)
+}
+
+// The API secret.
+func (o CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationApiKey) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+type CompanyOpentelemetryConnectorAuthenticationBasic struct {
+	// Password for basic HTTP authentication.
+	Password string `pulumi:"password"`
+	// Username for basic HTTP authentication.
+	Username string `pulumi:"username"`
+}
+
+// CompanyOpentelemetryConnectorAuthenticationBasicInput is an input type that accepts CompanyOpentelemetryConnectorAuthenticationBasicArgs and CompanyOpentelemetryConnectorAuthenticationBasicOutput values.
+// You can construct a concrete instance of `CompanyOpentelemetryConnectorAuthenticationBasicInput` via:
+//
+//	CompanyOpentelemetryConnectorAuthenticationBasicArgs{...}
+type CompanyOpentelemetryConnectorAuthenticationBasicInput interface {
+	pulumi.Input
+
+	ToCompanyOpentelemetryConnectorAuthenticationBasicOutput() CompanyOpentelemetryConnectorAuthenticationBasicOutput
+	ToCompanyOpentelemetryConnectorAuthenticationBasicOutputWithContext(context.Context) CompanyOpentelemetryConnectorAuthenticationBasicOutput
+}
+
+type CompanyOpentelemetryConnectorAuthenticationBasicArgs struct {
+	// Password for basic HTTP authentication.
+	Password pulumi.StringInput `pulumi:"password"`
+	// Username for basic HTTP authentication.
+	Username pulumi.StringInput `pulumi:"username"`
+}
+
+func (CompanyOpentelemetryConnectorAuthenticationBasicArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationBasic)(nil)).Elem()
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationBasicArgs) ToCompanyOpentelemetryConnectorAuthenticationBasicOutput() CompanyOpentelemetryConnectorAuthenticationBasicOutput {
+	return i.ToCompanyOpentelemetryConnectorAuthenticationBasicOutputWithContext(context.Background())
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationBasicArgs) ToCompanyOpentelemetryConnectorAuthenticationBasicOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationBasicOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyOpentelemetryConnectorAuthenticationBasicOutput)
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationBasicArgs) ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutput() CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput {
+	return i.ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutputWithContext(context.Background())
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationBasicArgs) ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyOpentelemetryConnectorAuthenticationBasicOutput).ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutputWithContext(ctx)
+}
+
+// CompanyOpentelemetryConnectorAuthenticationBasicPtrInput is an input type that accepts CompanyOpentelemetryConnectorAuthenticationBasicArgs, CompanyOpentelemetryConnectorAuthenticationBasicPtr and CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput values.
+// You can construct a concrete instance of `CompanyOpentelemetryConnectorAuthenticationBasicPtrInput` via:
+//
+//	        CompanyOpentelemetryConnectorAuthenticationBasicArgs{...}
+//
+//	or:
+//
+//	        nil
+type CompanyOpentelemetryConnectorAuthenticationBasicPtrInput interface {
+	pulumi.Input
+
+	ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutput() CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput
+	ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutputWithContext(context.Context) CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput
+}
+
+type companyOpentelemetryConnectorAuthenticationBasicPtrType CompanyOpentelemetryConnectorAuthenticationBasicArgs
+
+func CompanyOpentelemetryConnectorAuthenticationBasicPtr(v *CompanyOpentelemetryConnectorAuthenticationBasicArgs) CompanyOpentelemetryConnectorAuthenticationBasicPtrInput {
+	return (*companyOpentelemetryConnectorAuthenticationBasicPtrType)(v)
+}
+
+func (*companyOpentelemetryConnectorAuthenticationBasicPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyOpentelemetryConnectorAuthenticationBasic)(nil)).Elem()
+}
+
+func (i *companyOpentelemetryConnectorAuthenticationBasicPtrType) ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutput() CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput {
+	return i.ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutputWithContext(context.Background())
+}
+
+func (i *companyOpentelemetryConnectorAuthenticationBasicPtrType) ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput)
+}
+
+type CompanyOpentelemetryConnectorAuthenticationBasicOutput struct{ *pulumi.OutputState }
+
+func (CompanyOpentelemetryConnectorAuthenticationBasicOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationBasic)(nil)).Elem()
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationBasicOutput) ToCompanyOpentelemetryConnectorAuthenticationBasicOutput() CompanyOpentelemetryConnectorAuthenticationBasicOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationBasicOutput) ToCompanyOpentelemetryConnectorAuthenticationBasicOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationBasicOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationBasicOutput) ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutput() CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput {
+	return o.ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutputWithContext(context.Background())
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationBasicOutput) ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CompanyOpentelemetryConnectorAuthenticationBasic) *CompanyOpentelemetryConnectorAuthenticationBasic {
+		return &v
+	}).(CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput)
+}
+
+// Password for basic HTTP authentication.
+func (o CompanyOpentelemetryConnectorAuthenticationBasicOutput) Password() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthenticationBasic) string { return v.Password }).(pulumi.StringOutput)
+}
+
+// Username for basic HTTP authentication.
+func (o CompanyOpentelemetryConnectorAuthenticationBasicOutput) Username() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthenticationBasic) string { return v.Username }).(pulumi.StringOutput)
+}
+
+type CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput struct{ *pulumi.OutputState }
+
+func (CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyOpentelemetryConnectorAuthenticationBasic)(nil)).Elem()
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput) ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutput() CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput) ToCompanyOpentelemetryConnectorAuthenticationBasicPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput) Elem() CompanyOpentelemetryConnectorAuthenticationBasicOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationBasic) CompanyOpentelemetryConnectorAuthenticationBasic {
+		if v != nil {
+			return *v
+		}
+		var ret CompanyOpentelemetryConnectorAuthenticationBasic
+		return ret
+	}).(CompanyOpentelemetryConnectorAuthenticationBasicOutput)
+}
+
+// Password for basic HTTP authentication.
+func (o CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationBasic) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// Username for basic HTTP authentication.
+func (o CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationBasic) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Username
+	}).(pulumi.StringPtrOutput)
+}
+
+type CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials struct {
+	// How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+	AuthStyle *string `pulumi:"authStyle"`
+	// The token endpoint URL used to request an access token.
+	AuthUrl string `pulumi:"authUrl"`
+	// The OAuth 2.0 client ID used to authenticate against the token endpoint.
+	ClientId string `pulumi:"clientId"`
+	// The OAuth 2.0 client secret used to authenticate against the token endpoint.
+	ClientSecret string `pulumi:"clientSecret"`
+	// A space-separated list of OAuth scopes to request when fetching the access token.
+	Scopes *string `pulumi:"scopes"`
+	// Additional headers to include in the token request sent to the token endpoint.
+	TokenRequestHeaders map[string]string `pulumi:"tokenRequestHeaders"`
+}
+
+// CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsInput is an input type that accepts CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs and CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput values.
+// You can construct a concrete instance of `CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsInput` via:
+//
+//	CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs{...}
+type CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsInput interface {
+	pulumi.Input
+
+	ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput() CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput
+	ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutputWithContext(context.Context) CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput
+}
+
+type CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs struct {
+	// How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+	AuthStyle pulumi.StringPtrInput `pulumi:"authStyle"`
+	// The token endpoint URL used to request an access token.
+	AuthUrl pulumi.StringInput `pulumi:"authUrl"`
+	// The OAuth 2.0 client ID used to authenticate against the token endpoint.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The OAuth 2.0 client secret used to authenticate against the token endpoint.
+	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
+	// A space-separated list of OAuth scopes to request when fetching the access token.
+	Scopes pulumi.StringPtrInput `pulumi:"scopes"`
+	// Additional headers to include in the token request sent to the token endpoint.
+	TokenRequestHeaders pulumi.StringMapInput `pulumi:"tokenRequestHeaders"`
+}
+
+func (CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials)(nil)).Elem()
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs) ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput() CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput {
+	return i.ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutputWithContext(context.Background())
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs) ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput)
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs) ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput() CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return i.ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(context.Background())
+}
+
+func (i CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs) ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput).ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(ctx)
+}
+
+// CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrInput is an input type that accepts CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs, CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtr and CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput values.
+// You can construct a concrete instance of `CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrInput` via:
+//
+//	        CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs{...}
+//
+//	or:
+//
+//	        nil
+type CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrInput interface {
+	pulumi.Input
+
+	ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput() CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput
+	ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(context.Context) CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput
+}
+
+type companyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrType CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs
+
+func CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtr(v *CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs) CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrInput {
+	return (*companyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrType)(v)
+}
+
+func (*companyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials)(nil)).Elem()
+}
+
+func (i *companyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrType) ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput() CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return i.ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(context.Background())
+}
+
+func (i *companyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrType) ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput)
+}
+
+type CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput struct{ *pulumi.OutputState }
+
+func (CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials)(nil)).Elem()
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput) ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput() CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput) ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput) ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput() CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return o.ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(context.Background())
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput) ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) *CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials {
+		return &v
+	}).(CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput)
+}
+
+// How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput) AuthStyle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) *string { return v.AuthStyle }).(pulumi.StringPtrOutput)
+}
+
+// The token endpoint URL used to request an access token.
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput) AuthUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) string { return v.AuthUrl }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 client ID used to authenticate against the token endpoint.
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The OAuth 2.0 client secret used to authenticate against the token endpoint.
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput) ClientSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) string {
+		return v.ClientSecret
+	}).(pulumi.StringOutput)
+}
+
+// A space-separated list of OAuth scopes to request when fetching the access token.
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput) Scopes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) *string { return v.Scopes }).(pulumi.StringPtrOutput)
+}
+
+// Additional headers to include in the token request sent to the token endpoint.
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput) TokenRequestHeaders() pulumi.StringMapOutput {
+	return o.ApplyT(func(v CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) map[string]string {
+		return v.TokenRequestHeaders
+	}).(pulumi.StringMapOutput)
+}
+
+type CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput struct{ *pulumi.OutputState }
+
+func (CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials)(nil)).Elem()
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput) ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput() CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput) ToCompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutputWithContext(ctx context.Context) CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput {
+	return o
+}
+
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput) Elem() CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials {
+		if v != nil {
+			return *v
+		}
+		var ret CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials
+		return ret
+	}).(CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput)
+}
+
+// How the client credentials are sent to the token endpoint. Either `header` to send them in the `Authorization` header, or `body` to send them in the request body.
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput) AuthStyle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthStyle
+	}).(pulumi.StringPtrOutput)
+}
+
+// The token endpoint URL used to request an access token.
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput) AuthUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AuthUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 2.0 client ID used to authenticate against the token endpoint.
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OAuth 2.0 client secret used to authenticate against the token endpoint.
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// A space-separated list of OAuth scopes to request when fetching the access token.
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput) Scopes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Scopes
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional headers to include in the token request sent to the token endpoint.
+func (o CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput) TokenRequestHeaders() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentials) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenRequestHeaders
+	}).(pulumi.StringMapOutput)
+}
+
 type CoralogixConnectorAuditFilter struct {
 	// The field name to filter on (either 'actions' or 'tenants').
 	Key string `pulumi:"key"`
@@ -6503,6 +7999,200 @@ func (o InboundAppSessionSettingsPtrOutput) UserTemplateId() pulumi.StringPtrOut
 		}
 		return v.UserTemplateId
 	}).(pulumi.StringPtrOutput)
+}
+
+type InboundAppTokenHookSettings struct {
+	// Whether to issue the token without the hook's changes when the flow fails or times out. By default the token request fails instead. A request the flow rejects always fails.
+	FailOpen *bool `pulumi:"failOpen"`
+	// The ID of an enabled management flow in the same project that runs before the access token is issued. An empty string removes the hook.
+	FlowId string `pulumi:"flowId"`
+	// The grant types the hook runs on, one or more of `clientCredentials`, `tokenExchange`, `jwtBearer` and `refreshToken`. Required to have at least one entry when `flowId` is set. Tokens issued by the authorization code, device code and CIBA grant types never run the hook.
+	Grants []string `pulumi:"grants"`
+	// How long the token request waits for the flow, in milliseconds, up to `5000`. The default value `0` waits for 2000 milliseconds.
+	TimeoutMs *int `pulumi:"timeoutMs"`
+}
+
+// InboundAppTokenHookSettingsInput is an input type that accepts InboundAppTokenHookSettingsArgs and InboundAppTokenHookSettingsOutput values.
+// You can construct a concrete instance of `InboundAppTokenHookSettingsInput` via:
+//
+//	InboundAppTokenHookSettingsArgs{...}
+type InboundAppTokenHookSettingsInput interface {
+	pulumi.Input
+
+	ToInboundAppTokenHookSettingsOutput() InboundAppTokenHookSettingsOutput
+	ToInboundAppTokenHookSettingsOutputWithContext(context.Context) InboundAppTokenHookSettingsOutput
+}
+
+type InboundAppTokenHookSettingsArgs struct {
+	// Whether to issue the token without the hook's changes when the flow fails or times out. By default the token request fails instead. A request the flow rejects always fails.
+	FailOpen pulumi.BoolPtrInput `pulumi:"failOpen"`
+	// The ID of an enabled management flow in the same project that runs before the access token is issued. An empty string removes the hook.
+	FlowId pulumi.StringInput `pulumi:"flowId"`
+	// The grant types the hook runs on, one or more of `clientCredentials`, `tokenExchange`, `jwtBearer` and `refreshToken`. Required to have at least one entry when `flowId` is set. Tokens issued by the authorization code, device code and CIBA grant types never run the hook.
+	Grants pulumi.StringArrayInput `pulumi:"grants"`
+	// How long the token request waits for the flow, in milliseconds, up to `5000`. The default value `0` waits for 2000 milliseconds.
+	TimeoutMs pulumi.IntPtrInput `pulumi:"timeoutMs"`
+}
+
+func (InboundAppTokenHookSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InboundAppTokenHookSettings)(nil)).Elem()
+}
+
+func (i InboundAppTokenHookSettingsArgs) ToInboundAppTokenHookSettingsOutput() InboundAppTokenHookSettingsOutput {
+	return i.ToInboundAppTokenHookSettingsOutputWithContext(context.Background())
+}
+
+func (i InboundAppTokenHookSettingsArgs) ToInboundAppTokenHookSettingsOutputWithContext(ctx context.Context) InboundAppTokenHookSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InboundAppTokenHookSettingsOutput)
+}
+
+func (i InboundAppTokenHookSettingsArgs) ToInboundAppTokenHookSettingsPtrOutput() InboundAppTokenHookSettingsPtrOutput {
+	return i.ToInboundAppTokenHookSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i InboundAppTokenHookSettingsArgs) ToInboundAppTokenHookSettingsPtrOutputWithContext(ctx context.Context) InboundAppTokenHookSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InboundAppTokenHookSettingsOutput).ToInboundAppTokenHookSettingsPtrOutputWithContext(ctx)
+}
+
+// InboundAppTokenHookSettingsPtrInput is an input type that accepts InboundAppTokenHookSettingsArgs, InboundAppTokenHookSettingsPtr and InboundAppTokenHookSettingsPtrOutput values.
+// You can construct a concrete instance of `InboundAppTokenHookSettingsPtrInput` via:
+//
+//	        InboundAppTokenHookSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type InboundAppTokenHookSettingsPtrInput interface {
+	pulumi.Input
+
+	ToInboundAppTokenHookSettingsPtrOutput() InboundAppTokenHookSettingsPtrOutput
+	ToInboundAppTokenHookSettingsPtrOutputWithContext(context.Context) InboundAppTokenHookSettingsPtrOutput
+}
+
+type inboundAppTokenHookSettingsPtrType InboundAppTokenHookSettingsArgs
+
+func InboundAppTokenHookSettingsPtr(v *InboundAppTokenHookSettingsArgs) InboundAppTokenHookSettingsPtrInput {
+	return (*inboundAppTokenHookSettingsPtrType)(v)
+}
+
+func (*inboundAppTokenHookSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**InboundAppTokenHookSettings)(nil)).Elem()
+}
+
+func (i *inboundAppTokenHookSettingsPtrType) ToInboundAppTokenHookSettingsPtrOutput() InboundAppTokenHookSettingsPtrOutput {
+	return i.ToInboundAppTokenHookSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *inboundAppTokenHookSettingsPtrType) ToInboundAppTokenHookSettingsPtrOutputWithContext(ctx context.Context) InboundAppTokenHookSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InboundAppTokenHookSettingsPtrOutput)
+}
+
+type InboundAppTokenHookSettingsOutput struct{ *pulumi.OutputState }
+
+func (InboundAppTokenHookSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InboundAppTokenHookSettings)(nil)).Elem()
+}
+
+func (o InboundAppTokenHookSettingsOutput) ToInboundAppTokenHookSettingsOutput() InboundAppTokenHookSettingsOutput {
+	return o
+}
+
+func (o InboundAppTokenHookSettingsOutput) ToInboundAppTokenHookSettingsOutputWithContext(ctx context.Context) InboundAppTokenHookSettingsOutput {
+	return o
+}
+
+func (o InboundAppTokenHookSettingsOutput) ToInboundAppTokenHookSettingsPtrOutput() InboundAppTokenHookSettingsPtrOutput {
+	return o.ToInboundAppTokenHookSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o InboundAppTokenHookSettingsOutput) ToInboundAppTokenHookSettingsPtrOutputWithContext(ctx context.Context) InboundAppTokenHookSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InboundAppTokenHookSettings) *InboundAppTokenHookSettings {
+		return &v
+	}).(InboundAppTokenHookSettingsPtrOutput)
+}
+
+// Whether to issue the token without the hook's changes when the flow fails or times out. By default the token request fails instead. A request the flow rejects always fails.
+func (o InboundAppTokenHookSettingsOutput) FailOpen() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InboundAppTokenHookSettings) *bool { return v.FailOpen }).(pulumi.BoolPtrOutput)
+}
+
+// The ID of an enabled management flow in the same project that runs before the access token is issued. An empty string removes the hook.
+func (o InboundAppTokenHookSettingsOutput) FlowId() pulumi.StringOutput {
+	return o.ApplyT(func(v InboundAppTokenHookSettings) string { return v.FlowId }).(pulumi.StringOutput)
+}
+
+// The grant types the hook runs on, one or more of `clientCredentials`, `tokenExchange`, `jwtBearer` and `refreshToken`. Required to have at least one entry when `flowId` is set. Tokens issued by the authorization code, device code and CIBA grant types never run the hook.
+func (o InboundAppTokenHookSettingsOutput) Grants() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v InboundAppTokenHookSettings) []string { return v.Grants }).(pulumi.StringArrayOutput)
+}
+
+// How long the token request waits for the flow, in milliseconds, up to `5000`. The default value `0` waits for 2000 milliseconds.
+func (o InboundAppTokenHookSettingsOutput) TimeoutMs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InboundAppTokenHookSettings) *int { return v.TimeoutMs }).(pulumi.IntPtrOutput)
+}
+
+type InboundAppTokenHookSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (InboundAppTokenHookSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InboundAppTokenHookSettings)(nil)).Elem()
+}
+
+func (o InboundAppTokenHookSettingsPtrOutput) ToInboundAppTokenHookSettingsPtrOutput() InboundAppTokenHookSettingsPtrOutput {
+	return o
+}
+
+func (o InboundAppTokenHookSettingsPtrOutput) ToInboundAppTokenHookSettingsPtrOutputWithContext(ctx context.Context) InboundAppTokenHookSettingsPtrOutput {
+	return o
+}
+
+func (o InboundAppTokenHookSettingsPtrOutput) Elem() InboundAppTokenHookSettingsOutput {
+	return o.ApplyT(func(v *InboundAppTokenHookSettings) InboundAppTokenHookSettings {
+		if v != nil {
+			return *v
+		}
+		var ret InboundAppTokenHookSettings
+		return ret
+	}).(InboundAppTokenHookSettingsOutput)
+}
+
+// Whether to issue the token without the hook's changes when the flow fails or times out. By default the token request fails instead. A request the flow rejects always fails.
+func (o InboundAppTokenHookSettingsPtrOutput) FailOpen() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InboundAppTokenHookSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.FailOpen
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The ID of an enabled management flow in the same project that runs before the access token is issued. An empty string removes the hook.
+func (o InboundAppTokenHookSettingsPtrOutput) FlowId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InboundAppTokenHookSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.FlowId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The grant types the hook runs on, one or more of `clientCredentials`, `tokenExchange`, `jwtBearer` and `refreshToken`. Required to have at least one entry when `flowId` is set. Tokens issued by the authorization code, device code and CIBA grant types never run the hook.
+func (o InboundAppTokenHookSettingsPtrOutput) Grants() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *InboundAppTokenHookSettings) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Grants
+	}).(pulumi.StringArrayOutput)
+}
+
+// How long the token request waits for the flow, in milliseconds, up to `5000`. The default value `0` waits for 2000 milliseconds.
+func (o InboundAppTokenHookSettingsPtrOutput) TimeoutMs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InboundAppTokenHookSettings) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TimeoutMs
+	}).(pulumi.IntPtrOutput)
 }
 
 type InboundAppWorkloadClientAssertion struct {
@@ -12141,6 +13831,22 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AwsS3ConnectorAuditFilterArrayInput)(nil)).Elem(), AwsS3ConnectorAuditFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AzureMonitorConnectorAuditFilterInput)(nil)).Elem(), AzureMonitorConnectorAuditFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AzureMonitorConnectorAuditFilterArrayInput)(nil)).Elem(), AzureMonitorConnectorAuditFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationInput)(nil)).Elem(), CompanyAuditWebhookConnectorAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationPtrInput)(nil)).Elem(), CompanyAuditWebhookConnectorAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationApiKeyInput)(nil)).Elem(), CompanyAuditWebhookConnectorAuthenticationApiKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationApiKeyPtrInput)(nil)).Elem(), CompanyAuditWebhookConnectorAuthenticationApiKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationBasicInput)(nil)).Elem(), CompanyAuditWebhookConnectorAuthenticationBasicArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationBasicPtrInput)(nil)).Elem(), CompanyAuditWebhookConnectorAuthenticationBasicArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsInput)(nil)).Elem(), CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrInput)(nil)).Elem(), CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationInput)(nil)).Elem(), CompanyOpentelemetryConnectorAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationPtrInput)(nil)).Elem(), CompanyOpentelemetryConnectorAuthenticationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationApiKeyInput)(nil)).Elem(), CompanyOpentelemetryConnectorAuthenticationApiKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationApiKeyPtrInput)(nil)).Elem(), CompanyOpentelemetryConnectorAuthenticationApiKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationBasicInput)(nil)).Elem(), CompanyOpentelemetryConnectorAuthenticationBasicArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationBasicPtrInput)(nil)).Elem(), CompanyOpentelemetryConnectorAuthenticationBasicArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsInput)(nil)).Elem(), CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrInput)(nil)).Elem(), CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CoralogixConnectorAuditFilterInput)(nil)).Elem(), CoralogixConnectorAuditFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CoralogixConnectorAuditFilterArrayInput)(nil)).Elem(), CoralogixConnectorAuditFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CriblConnectorAuditFilterInput)(nil)).Elem(), CriblConnectorAuditFilterArgs{})
@@ -12201,6 +13907,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*InboundAppScopeClaimMappingArrayInput)(nil)).Elem(), InboundAppScopeClaimMappingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InboundAppSessionSettingsInput)(nil)).Elem(), InboundAppSessionSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InboundAppSessionSettingsPtrInput)(nil)).Elem(), InboundAppSessionSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InboundAppTokenHookSettingsInput)(nil)).Elem(), InboundAppTokenHookSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InboundAppTokenHookSettingsPtrInput)(nil)).Elem(), InboundAppTokenHookSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InboundAppWorkloadClientAssertionInput)(nil)).Elem(), InboundAppWorkloadClientAssertionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InboundAppWorkloadClientAssertionArrayInput)(nil)).Elem(), InboundAppWorkloadClientAssertionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagementKeyRebacInput)(nil)).Elem(), ManagementKeyRebacArgs{})
@@ -12299,6 +14007,22 @@ func init() {
 	pulumi.RegisterOutputType(AwsS3ConnectorAuditFilterArrayOutput{})
 	pulumi.RegisterOutputType(AzureMonitorConnectorAuditFilterOutput{})
 	pulumi.RegisterOutputType(AzureMonitorConnectorAuditFilterArrayOutput{})
+	pulumi.RegisterOutputType(CompanyAuditWebhookConnectorAuthenticationOutput{})
+	pulumi.RegisterOutputType(CompanyAuditWebhookConnectorAuthenticationPtrOutput{})
+	pulumi.RegisterOutputType(CompanyAuditWebhookConnectorAuthenticationApiKeyOutput{})
+	pulumi.RegisterOutputType(CompanyAuditWebhookConnectorAuthenticationApiKeyPtrOutput{})
+	pulumi.RegisterOutputType(CompanyAuditWebhookConnectorAuthenticationBasicOutput{})
+	pulumi.RegisterOutputType(CompanyAuditWebhookConnectorAuthenticationBasicPtrOutput{})
+	pulumi.RegisterOutputType(CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsOutput{})
+	pulumi.RegisterOutputType(CompanyAuditWebhookConnectorAuthenticationOauth2ClientCredentialsPtrOutput{})
+	pulumi.RegisterOutputType(CompanyOpentelemetryConnectorAuthenticationOutput{})
+	pulumi.RegisterOutputType(CompanyOpentelemetryConnectorAuthenticationPtrOutput{})
+	pulumi.RegisterOutputType(CompanyOpentelemetryConnectorAuthenticationApiKeyOutput{})
+	pulumi.RegisterOutputType(CompanyOpentelemetryConnectorAuthenticationApiKeyPtrOutput{})
+	pulumi.RegisterOutputType(CompanyOpentelemetryConnectorAuthenticationBasicOutput{})
+	pulumi.RegisterOutputType(CompanyOpentelemetryConnectorAuthenticationBasicPtrOutput{})
+	pulumi.RegisterOutputType(CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsOutput{})
+	pulumi.RegisterOutputType(CompanyOpentelemetryConnectorAuthenticationOauth2ClientCredentialsPtrOutput{})
 	pulumi.RegisterOutputType(CoralogixConnectorAuditFilterOutput{})
 	pulumi.RegisterOutputType(CoralogixConnectorAuditFilterArrayOutput{})
 	pulumi.RegisterOutputType(CriblConnectorAuditFilterOutput{})
@@ -12359,6 +14083,8 @@ func init() {
 	pulumi.RegisterOutputType(InboundAppScopeClaimMappingArrayOutput{})
 	pulumi.RegisterOutputType(InboundAppSessionSettingsOutput{})
 	pulumi.RegisterOutputType(InboundAppSessionSettingsPtrOutput{})
+	pulumi.RegisterOutputType(InboundAppTokenHookSettingsOutput{})
+	pulumi.RegisterOutputType(InboundAppTokenHookSettingsPtrOutput{})
 	pulumi.RegisterOutputType(InboundAppWorkloadClientAssertionOutput{})
 	pulumi.RegisterOutputType(InboundAppWorkloadClientAssertionArrayOutput{})
 	pulumi.RegisterOutputType(ManagementKeyRebacOutput{})

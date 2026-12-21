@@ -25,6 +25,7 @@ class GoogleCloudLoggingConnectorArgs:
                  service_account_key: pulumi.Input[_builtins.str],
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['GoogleCloudLoggingConnectorAuditFilterArgs']]]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -36,6 +37,7 @@ class GoogleCloudLoggingConnectorArgs:
         :param pulumi.Input[_builtins.str] service_account_key: A Service Account Key JSON file created from a service account on your Google Cloud project. This file is used to authenticate and authorize the connector to access Google Cloud Logging. The service account this key belongs to must have the appropriate permissions to write logs.
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input['GoogleCloudLoggingConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
@@ -47,6 +49,8 @@ class GoogleCloudLoggingConnectorArgs:
             pulumi.set(__self__, "audit_enabled", audit_enabled)
         if audit_filters is not None:
             pulumi.set(__self__, "audit_filters", audit_filters)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if disabled is not None:
@@ -105,6 +109,18 @@ class GoogleCloudLoggingConnectorArgs:
         pulumi.set(self, "audit_filters", value)
 
     @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -158,6 +174,7 @@ class _GoogleCloudLoggingConnectorState:
     def __init__(__self__, *,
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input['GoogleCloudLoggingConnectorAuditFilterArgs']]]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -169,6 +186,7 @@ class _GoogleCloudLoggingConnectorState:
 
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input['GoogleCloudLoggingConnectorAuditFilterArgs']]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
@@ -180,6 +198,8 @@ class _GoogleCloudLoggingConnectorState:
             pulumi.set(__self__, "audit_enabled", audit_enabled)
         if audit_filters is not None:
             pulumi.set(__self__, "audit_filters", audit_filters)
+        if company_audits_disabled is not None:
+            pulumi.set(__self__, "company_audits_disabled", company_audits_disabled)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if disabled is not None:
@@ -216,6 +236,18 @@ class _GoogleCloudLoggingConnectorState:
     @audit_filters.setter
     def audit_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GoogleCloudLoggingConnectorAuditFilterArgs']]]]):
         pulumi.set(self, "audit_filters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
+
+    @company_audits_disabled.setter
+    def company_audits_disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "company_audits_disabled", value)
 
     @_builtins.property
     @pulumi.getter
@@ -298,6 +330,7 @@ class GoogleCloudLoggingConnector(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GoogleCloudLoggingConnectorAuditFilterArgs', 'GoogleCloudLoggingConnectorAuditFilterArgsDict', 'outputs.GoogleCloudLoggingConnectorAuditFilter']]]]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -313,6 +346,7 @@ class GoogleCloudLoggingConnector(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GoogleCloudLoggingConnectorAuditFilterArgs', 'GoogleCloudLoggingConnectorAuditFilterArgsDict', 'outputs.GoogleCloudLoggingConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
@@ -347,6 +381,7 @@ class GoogleCloudLoggingConnector(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GoogleCloudLoggingConnectorAuditFilterArgs', 'GoogleCloudLoggingConnectorAuditFilterArgsDict', 'outputs.GoogleCloudLoggingConnectorAuditFilter']]]]] = None,
+                 company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -364,6 +399,7 @@ class GoogleCloudLoggingConnector(pulumi.CustomResource):
 
             __props__.__dict__["audit_enabled"] = audit_enabled
             __props__.__dict__["audit_filters"] = audit_filters
+            __props__.__dict__["company_audits_disabled"] = company_audits_disabled
             __props__.__dict__["description"] = description
             __props__.__dict__["disabled"] = disabled
             __props__.__dict__["name"] = name
@@ -388,6 +424,7 @@ class GoogleCloudLoggingConnector(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             audit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             audit_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GoogleCloudLoggingConnectorAuditFilterArgs', 'GoogleCloudLoggingConnectorAuditFilterArgsDict', 'outputs.GoogleCloudLoggingConnectorAuditFilter']]]]] = None,
+            company_audits_disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             disabled: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -403,6 +440,7 @@ class GoogleCloudLoggingConnector(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] audit_enabled: Whether to enable streaming of audit events.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GoogleCloudLoggingConnectorAuditFilterArgs', 'GoogleCloudLoggingConnectorAuditFilterArgsDict', 'outputs.GoogleCloudLoggingConnectorAuditFilter']]]] audit_filters: Specify which events will be sent to the external audit service (including tenant selection).
+        :param pulumi.Input[_builtins.bool] company_audits_disabled: Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
         :param pulumi.Input[_builtins.str] description: A description of what your connector is used for.
         :param pulumi.Input[_builtins.bool] disabled: Whether the connector is disabled. This can be used to temporarily stop a connector from executing without fully deleting it.
         :param pulumi.Input[_builtins.str] name: A custom name for your connector.
@@ -416,6 +454,7 @@ class GoogleCloudLoggingConnector(pulumi.CustomResource):
 
         __props__.__dict__["audit_enabled"] = audit_enabled
         __props__.__dict__["audit_filters"] = audit_filters
+        __props__.__dict__["company_audits_disabled"] = company_audits_disabled
         __props__.__dict__["description"] = description
         __props__.__dict__["disabled"] = disabled
         __props__.__dict__["name"] = name
@@ -439,6 +478,14 @@ class GoogleCloudLoggingConnector(pulumi.CustomResource):
         Specify which events will be sent to the external audit service (including tenant selection).
         """
         return pulumi.get(self, "audit_filters")
+
+    @_builtins.property
+    @pulumi.getter(name="companyAuditsDisabled")
+    def company_audits_disabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+        """
+        return pulumi.get(self, "company_audits_disabled")
 
     @_builtins.property
     @pulumi.getter

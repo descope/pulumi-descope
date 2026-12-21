@@ -83,6 +83,10 @@ export class RecaptchaEnterpriseConnector extends pulumi.CustomResource {
      * The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
      */
     declare public readonly siteKey: pulumi.Output<string>;
+    /**
+     * Whether the connector should send all requests from specific static IPs.
+     */
+    declare public readonly useStaticIps: pulumi.Output<boolean>;
 
     /**
      * Create a RecaptchaEnterpriseConnector resource with the given unique name, arguments, and options.
@@ -109,6 +113,7 @@ export class RecaptchaEnterpriseConnector extends pulumi.CustomResource {
             resourceInputs["overrideAssessment"] = state?.overrideAssessment;
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["siteKey"] = state?.siteKey;
+            resourceInputs["useStaticIps"] = state?.useStaticIps;
         } else {
             const args = argsOrState as RecaptchaEnterpriseConnectorArgs | undefined;
             if (args?.apiKey === undefined && !opts.urn) {
@@ -135,6 +140,7 @@ export class RecaptchaEnterpriseConnector extends pulumi.CustomResource {
             resourceInputs["overrideAssessment"] = args?.overrideAssessment;
             resourceInputs["projectId"] = args?.projectId;
             resourceInputs["siteKey"] = args?.siteKey;
+            resourceInputs["useStaticIps"] = args?.useStaticIps;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["apiKey"] };
@@ -195,6 +201,10 @@ export interface RecaptchaEnterpriseConnectorState {
      * The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
      */
     siteKey?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the connector should send all requests from specific static IPs.
+     */
+    useStaticIps?: pulumi.Input<boolean | undefined>;
 }
 
 /**
@@ -249,4 +259,8 @@ export interface RecaptchaEnterpriseConnectorArgs {
      * The site key is used to invoke reCAPTCHA Enterprise service on your site or mobile application.
      */
     siteKey: pulumi.Input<string>;
+    /**
+     * Whether the connector should send all requests from specific static IPs.
+     */
+    useStaticIps?: pulumi.Input<boolean | undefined>;
 }

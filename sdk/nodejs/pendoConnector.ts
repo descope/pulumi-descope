@@ -50,6 +50,10 @@ export class PendoConnector extends pulumi.CustomResource {
      */
     declare public readonly baseUrl: pulumi.Output<string>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    declare public readonly companyAuditsDisabled: pulumi.Output<boolean>;
+    /**
      * A description of what your connector is used for.
      */
     declare public readonly description: pulumi.Output<string>;
@@ -62,7 +66,7 @@ export class PendoConnector extends pulumi.CustomResource {
      */
     declare public readonly integrationKey: pulumi.Output<string>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     declare public readonly maskPii: pulumi.Output<boolean>;
     /**
@@ -94,6 +98,7 @@ export class PendoConnector extends pulumi.CustomResource {
             resourceInputs["auditEnabled"] = state?.auditEnabled;
             resourceInputs["auditFilters"] = state?.auditFilters;
             resourceInputs["baseUrl"] = state?.baseUrl;
+            resourceInputs["companyAuditsDisabled"] = state?.companyAuditsDisabled;
             resourceInputs["description"] = state?.description;
             resourceInputs["disabled"] = state?.disabled;
             resourceInputs["integrationKey"] = state?.integrationKey;
@@ -112,6 +117,7 @@ export class PendoConnector extends pulumi.CustomResource {
             resourceInputs["auditEnabled"] = args?.auditEnabled;
             resourceInputs["auditFilters"] = args?.auditFilters;
             resourceInputs["baseUrl"] = args?.baseUrl;
+            resourceInputs["companyAuditsDisabled"] = args?.companyAuditsDisabled;
             resourceInputs["description"] = args?.description;
             resourceInputs["disabled"] = args?.disabled;
             resourceInputs["integrationKey"] = args?.integrationKey ? pulumi.secret(args.integrationKey) : undefined;
@@ -144,6 +150,10 @@ export interface PendoConnectorState {
      */
     baseUrl?: pulumi.Input<string | undefined>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
+    /**
      * A description of what your connector is used for.
      */
     description?: pulumi.Input<string | undefined>;
@@ -156,7 +166,7 @@ export interface PendoConnectorState {
      */
     integrationKey?: pulumi.Input<string | undefined>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     maskPii?: pulumi.Input<boolean | undefined>;
     /**
@@ -190,6 +200,10 @@ export interface PendoConnectorArgs {
      */
     baseUrl: pulumi.Input<string>;
     /**
+     * Stop sending company-level audit events, such as console logins and management key changes, to this connector. Stream them once for the whole company with the company audit connector in Company Settings instead. Ignored for companies created on or after November 29, 2026, which stream company-level audit events only through the company audit connector.
+     */
+    companyAuditsDisabled?: pulumi.Input<boolean | undefined>;
+    /**
      * A description of what your connector is used for.
      */
     description?: pulumi.Input<string | undefined>;
@@ -202,7 +216,7 @@ export interface PendoConnectorArgs {
      */
     integrationKey?: pulumi.Input<string | undefined>;
     /**
-     * Whether to mask personally identifiable information in the logs.
+     * Whether to mask personally identifiable information in the logs. Learn more about what is masked: https://docs.descope.com/audit-trails-and-integrations/masking-pii-in-audit-logs
      */
     maskPii?: pulumi.Input<boolean | undefined>;
     /**
